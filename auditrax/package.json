@@ -9,12 +9,18 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@pinecone-database/pinecone": "^3.0.0",
+    "mammoth": "^1.12.0",
     "next": "16.2.3",
+    "openai": "^6.34.0",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "unpdf": "^1.6.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@types/pdf-parse": "^1.1.5",
+    "@types/react": "19.2.14",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.2.3",
