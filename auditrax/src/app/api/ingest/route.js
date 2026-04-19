@@ -55,6 +55,7 @@ function chunkText(text) {
 //   });
 //   return response.data.map((d) => d.embedding);
 // }
+
 // --- Local Embedding ---
 async function embedChunks(chunks) {
   const embeddings = [];
