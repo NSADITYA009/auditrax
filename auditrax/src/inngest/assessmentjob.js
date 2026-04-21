@@ -12,6 +12,12 @@ async function queryPinecone(orgId, queryText) {
     body: JSON.stringify({ model: "nomic-embed-text", prompt: queryText }),
   });
   const data = await res.json();
+
+  // return null if no result
+  if (!data.embedding) {
+    return null;
+  }
+
   const queryEmbedding = Array.from(data.embedding).map(Number);
 
   const index = pinecone.index(process.env.PINECONE_INDEX_NAME).namespace(orgId);
@@ -50,7 +56,13 @@ async function queryPinecone(orgId, queryText) {
 // }
 
 async function assessControl(control, evidenceChunks) {
-  const evidence = evidenceChunks.join("\n\n---\n\n");
+  // if evidence is null
+  const evidence = "";
+  if (!evidenceChunks || evidenceChunks.length === 0) {
+    const evidence = "No relevant evidence found.";
+  } else {
+      const evidence = evidenceChunks.join("\n\n---\n\n");
+    }
 
   // Open ai 
 //   const res = await fetch("https://api.openai.com/v1/chat/completions", {
@@ -106,7 +118,7 @@ ${evidence || "No relevant evidence found."}
 
 Based on the evidence above, determine compliance status. Respond ONLY with a JSON object in this exact format:
 {
-  "status": "compliant" | "partially_compliant" | "non_compliant" | "insufficient_evidence",
+  "status": "compliant" | "partially_compliant" | "non_compliant",
   "rationale": "Brief explanation of your decision based on the evidence",
   "evidence_used": "Direct quote or reference from the evidence that supports your decision"
 }
