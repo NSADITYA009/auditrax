@@ -57,12 +57,12 @@ async function queryPinecone(orgId, queryText) {
 
 async function assessControl(control, evidenceChunks) {
   // if evidence is null
-  const evidence = "";
+  let evidence = "";
   if (!evidenceChunks || evidenceChunks.length === 0) {
-    const evidence = "No relevant evidence found.";
+    evidence = "No relevant evidence found.";
   } else {
-      const evidence = evidenceChunks.join("\n\n---\n\n");
-    }
+    evidence = evidenceChunks.join("\n\n---\n\n");
+  }
 
   // Open ai 
 //   const res = await fetch("https://api.openai.com/v1/chat/completions", {
@@ -189,7 +189,6 @@ export const runAssessment = inngest.createFunction(
           assessedAt: new Date(),
         };
       });
-      console.log(result)
 
       results.push(result);
     }
