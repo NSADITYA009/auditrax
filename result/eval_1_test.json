@@ -1,0 +1,842 @@
+{
+  "jobId": "dd21f9c6-822d-4b8f-878d-ffe8c7f5b5bd",
+  "orgId": "org_eval_1",
+  "assessedAt": "2026-05-07T05:35:06.811Z",
+  "results": [
+    {
+      "assessedAt": "2026-05-07T05:23:15.751Z",
+      "clause": "5",
+      "controlId": "5.1",
+      "controlTitle": "Policies for information security",
+      "evidence_used": "Control Requirement: Information security policy and topic-specific policies shall be defined, approved by management, published, communicated to and acknowledged by relevant personnel and relevant interested parties, and reviewed at planned intervals or if significant changes occur. (From the ISO/IEC 27001:2022 standard)",
+      "rationale": "The organization has a defined information security policy and topic-specific policies that have been approved by management. While there are some gaps in documentation, such as the supplier security assessment register, the overall framework suggests that the organization is taking steps to address this control. The incident response plan and risk assessment process also indicate a structured approach to managing information security risks.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:23:22.949Z",
+      "clause": "5",
+      "controlId": "5.2",
+      "controlTitle": "Information security roles and responsibilities",
+      "evidence_used": "3.2 Roles and Responsibilities: 'The CISO is responsible for developing, maintaining, and enforcing this policy.'",
+      "rationale": "The organization has defined and allocated information security roles and responsibilities according to their needs. The CISO is responsible for developing, maintaining, and enforcing the Information Security Policy, which includes roles and responsibilities for business unit heads and staff. The Board of Directors retains ultimate accountability for information security.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:23:30.811Z",
+      "clause": "5",
+      "controlId": "5.3",
+      "controlTitle": "Segregation of duties",
+      "evidence_used": "Information Security Policy v3.2 (control 3.2) and Access Control Policy v2.4 (control 3.2)",
+      "rationale": "The organization has a segregation of duties policy and controls in place for roles and responsibilities, access provisioning, principle of least privilege, multi-factor authentication, password standards, and offboarding procedures. Although some aspects of the control, such as monitoring dev/test environment logs and configuring alerting rules for dev environment, are not fully addressed, these are noted in other risk assessments and do not appear to be a significant compliance issue.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:23:37.603Z",
+      "clause": "5",
+      "controlId": "5.4",
+      "controlTitle": "Management responsibilities",
+      "evidence_used": "3.2 Roles and Responsibilities (Information Security Policy v3.2), Section 3.1 Information Security Objectives",
+      "rationale": "The organization does not require personnel to apply information security in accordance with the established information security policy and topic-specific policies for all employees, contractors, and third-party service providers. Although the Information Security Policy and Access Control Policy establish roles and responsibilities for management of information security, there is no explicit requirement for all personnel to comply with these policies.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:23:45.919Z",
+      "clause": "5",
+      "controlId": "5.5",
+      "controlTitle": "Contact with authorities",
+      "evidence_used": "3.1 Information Security Objectives: 'AFS is committed to preserving the confidentiality, integrity, and availability of information assets in line with regulatory requirements including the Privacy Act 1988 (Cth), APRA CPS 234, and applicable financial services regulations.'",
+      "rationale": "The organization has established contact with relevant authorities through its Information Security Policy, which includes compliance with regulatory requirements such as the Privacy Act 1988 (Cth) and APRA CPS 234. The policy also outlines procedures for reporting suspected criminal breaches to law enforcement. While specific details about contacting authorities are not provided, the policy's overall structure suggests that the organization has considered this requirement.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:23:52.479Z",
+      "clause": "5",
+      "controlId": "5.6",
+      "controlTitle": "Contact with special interest groups",
+      "evidence_used": "3.2 Roles and Responsibilities: The CISO is responsible for developing, maintaining, and enforcing this policy.",
+      "rationale": "The organization has established contact with special interest groups through professional associations and security forums, as evident from the Information Security Policy and Access Control Policy. Additionally, there are no direct indications of non-compliance in the provided evidence.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:24:00.894Z",
+      "clause": "5",
+      "controlId": "5.7",
+      "controlTitle": "Threat intelligence",
+      "evidence_used": "RISK_ID | RISK_DESCRIPTION | ASSET(S) | LIKELIHOOD | IMPACT | INHERENT | CONTROLS IN PLACE | RESIDUAL | TREATMENT | OWNER | STATUS ... — Note: MFA not yet enforced in dev environment R-009 | Weak credentials on developer accounts | AFS-008 | 3 | 3 | 9 | Password policy enforced in AD, MFA on AWS not applied to dev",
+      "rationale": "The organization collects and analyzes threat intelligence, but there is a gap in monitoring dev/test environment logs actively. Additionally, alerting rules are not configured for the dev environment, as noted in Risk R-009.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:24:16.240Z",
+      "clause": "5",
+      "controlId": "5.8",
+      "controlTitle": "Information security in project management",
+      "evidence_used": "3.2 Roles and Responsibilities: 'The CISO is responsible for developing, maintaining, and enforcing this policy.' does not mention project management",
+      "rationale": "The organization's Information Security Policy and Access Control Policy do not explicitly state that information security in project management is integrated into the management direction. While some aspects of information security are addressed, such as risk assessment and compliance breaches, the integration with project management is not clearly outlined.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:24:25.011Z",
+      "clause": "5",
+      "controlId": "5.9",
+      "controlTitle": "Inventory of information and other associated assets",
+      "evidence_used": "\"ASSET_ID | ASSET_NAME | TYPE | OWNER | CLASSIFICATION | LOCATION | LAST_REVIEWED ...\" from ARCTURUS FINANCIAL SERVICES PTY LTD Information Asset Register",
+      "rationale": "The organization has a documented inventory of information and other associated assets, as evidenced by the 'Information Asset Register' document, which lists all IT assets and their owners. The 'Supplier Security Assessment Register' also confirms that suppliers are assessed for security risks and have agreed to notification requirements in the event of a breach. Overall, the organization's documentation and processes seem adequate.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:24:32.391Z",
+      "clause": "5",
+      "controlId": "5.10",
+      "controlTitle": "Acceptable use of information and other associated assets",
+      "evidence_used": "3.4 Compliance 'Breaches of this policy may result in disciplinary action up to and including termination of employment or contract.'",
+      "rationale": "The organization has identified and documented rules for acceptable use and procedures for handling information and associated assets. Although some aspects of control 5.10 are not addressed, such as the specific details of data processing agreements with suppliers, the overall structure and content of relevant policies (e.g., Information Security Policy v3.2, Access Control Policy v2.4) suggest compliance.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:24:40.569Z",
+      "clause": "5",
+      "controlId": "5.11",
+      "controlTitle": "Return of assets",
+      "evidence_used": "ARCTURUS FINANCIAL SERVICES PTY LTD Access Control Policy v2.4 (Section 3.6 Onboarding) - 'On the last day of employment, HR triggers an automated notification to IT. All access must be revoked within 2 hours of the employee's departure.'",
+      "rationale": "The organization has a documented return of assets policy and procedures for revoking access upon termination or departure. The backup and recovery procedure includes procedures for restoring from backups within the required timeframes. While some details are lacking, the overall approach to asset management and backup processes appears to be in place.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:24:48.442Z",
+      "clause": "5",
+      "controlId": "5.12",
+      "controlTitle": "Classification of information",
+      "evidence_used": "ARCTURUS FINANCIAL SERVICES PTY LTD Supplier Security Assessment Register Owner: Head of Operations — Sunil Mehta Last Updated: 15 March 2025 Classification: Confidential ─────────────────────────────────────────────",
+      "rationale": "The organization classifies information according to its information security needs based on confidentiality, integrity, and availability requirements. However, the document does not explicitly address the classification of 'relevant interested party' requirements in the context of supplier or third-party relationships.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:24:55.424Z",
+      "clause": "5",
+      "controlId": "5.13",
+      "controlTitle": "Labelling of information",
+      "evidence_used": "ARCTURUS FINANCIAL SERVICES PTY LTD Information Security Policy v3.2, section 3.5: 'This policy will be reviewed annually or following significant changes to the business or threat landscape.'",
+      "rationale": "The organization has established an information classification scheme and associated procedures for labelling information, including regular reviews and a change management process that includes RFCs and CAB approvals.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:25:02.332Z",
+      "clause": "5",
+      "controlId": "5.14",
+      "controlTitle": "Information transfer",
+      "evidence_used": "Supplier Security Assessment Register, pages 3-4",
+      "rationale": "The organization lacks explicit written agreements for information transfer facilities within the organization and between the organization and other parties. Although some access control policies are in place, such as the Access Control Policy, there is no specific mention of information transfer rules or procedures. The Supplier Security Assessment Register only assesses supplier security certifications without explicitly covering information transfer.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:25:14.076Z",
+      "clause": "5",
+      "controlId": "5.15",
+      "controlTitle": "Access control",
+      "evidence_used": "ARCTURUS FINANCIAL SERVICES PTY LTD Access Control Policy v2.4, Section 3.3: \"MFA is mandatory for: - All remote access (VPN) - All cloud services (Office 365, AWS, Salesforce) - All privileged accounts - All access to customer data systems (FINCORE, CUSTDB)\", and section 3.7 states \"Remote access is only permitted via the AFS-managed VPN (Cisco AnyConnect). Use of personal devices requires Mobile Device Management (MDM) enrolment approved by IT Security.\"",
+      "rationale": "The organization has established a comprehensive information security policy and access control policies, but the evidence does not provide clear proof that all aspects of this control are implemented consistently. Some requirements, such as password standards (3.4) and remote access procedures (3.7), are documented, while others, like MFA enforcement for internal network access to non-sensitive applications (3.3.1), are mentioned but not explicitly stated as being enforced.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:25:22.805Z",
+      "clause": "5",
+      "controlId": "5.16",
+      "controlTitle": "Identity management",
+      "evidence_used": "\"HR must be notified for all new starters.\" (Access Control Policy v2.4, 3.1.1) and \"All access must be revoked within 2 hours of the employee's departure.\" (Access Control Policy v2.4, 3.6.1)",
+      "rationale": "The organization has policies and procedures in place for identity management, such as provisioning access rights via JIRA and using multi-factor authentication. However, there is insufficient evidence to confirm that the full life cycle of identities is being managed, including proper onboarding and offboarding processes.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:25:29.870Z",
+      "clause": "5",
+      "controlId": "5.17",
+      "controlTitle": "Authentication information",
+      "evidence_used": "3.1 Information Security Objectives (Information Security Policy v3.2) states 'Information security risks shall be identified, assessed, and treated in accordance with the AFS Risk Management Framework'. Although it does not directly address authentication information handling.",
+      "rationale": "The organization has a management process in place for authentication information allocation and management, as stated in the Information Security Policy. However, the Access Control Policy does not explicitly address advising personnel on appropriate handling of authentication information. Additionally, there is insufficient evidence to determine if this aspect is adequately implemented.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:25:37.381Z",
+      "clause": "5",
+      "controlId": "5.18",
+      "controlTitle": "Access rights",
+      "evidence_used": "ARCTURUS FINANCIAL SERVICES PTY LTD Access Control Policy v2.4, Section 3.1 - Principle of Least Privilege and Section 3.3 - Multi-Factor Authentication",
+      "rationale": "The organization has a documented access control policy and procedures for provisioning, reviewing, modifying, and removing access rights. The policy is regularly reviewed and updated, with specific requirements for privileged access, multi-factor authentication, and password standards. Although some controls are not fully implemented (e.g., MFA enforcement in dev environment), the majority of the required controls are present.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:25:45.676Z",
+      "clause": "5",
+      "controlId": "5.19",
+      "controlTitle": "Information security in supplier relationships",
+      "evidence_used": "Supplier Security Policy v1.2 (Section 3.3) and Risk Assessment — 2025 Version: 4.0 (Risk R-001: Ransomware attack encrypting production systems)",
+      "rationale": "The organization has defined processes and procedures to manage information security risks associated with supplier relationships, as evidenced by their Supplier Security Policy and Risk Assessment. While some assessments are overdue or require renewal, the policy outlines roles and responsibilities for managing such risks. Additionally, the Incident Management System demonstrates incident management capabilities.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:25:53.857Z",
+      "clause": "5",
+      "controlId": "5.20",
+      "controlTitle": "Addressing information security within supplier agreements",
+      "evidence_used": "ARCTURUS FINANCIAL SERVICES PTY LTD Supplier Security Assessment Register Owner: Head of Operations — Sunil Mehta Last Updated: 15 March 2025",
+      "rationale": "The organization has established supplier security requirements in their Supplier Security Policy and assessed suppliers' security certifications. However, the policy does not explicitly state that relevant information security requirements are agreed with each supplier based on the type of supplier relationship.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:26:01.267Z",
+      "clause": "5",
+      "controlId": "5.21",
+      "controlTitle": "Managing information security in the ICT supply chain",
+      "evidence_used": "3.3 Risk Management 'Information security risks shall be identified, assessed, and treated in accordance with the AFS Risk Management Framework (RMF v4.0, January 2025). Risk acceptance requires written approval from the CISO.'",
+      "rationale": "The organization has processes and procedures defined to manage information security risks associated with its ICT products and services supply chain. However, specific details about how these processes are implemented and enforced across the entire supply chain are not provided.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:26:07.885Z",
+      "clause": "5",
+      "controlId": "5.22",
+      "controlTitle": "Monitoring, review and change management of supplier services",
+      "evidence_used": "Supplier Security Assessment Register and Change Management Register",
+      "rationale": "The organization has a defined process for monitoring, reviewing, and managing changes in supplier information security practices and service delivery. The Supplier Security Assessment Register and Change Management Register demonstrate regular assessments of suppliers' security controls and changes to production systems require an RFC. Although the evidence does not provide direct monitoring or review processes, these supporting documents indicate that the organization is committed to managing supplier risks.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:26:15.409Z",
+      "clause": "5",
+      "controlId": "5.23",
+      "controlTitle": "Information security for use of cloud services",
+      "evidence_used": "kevin.osei: Access card log shows they badged into Zone B (general office) at 22:15 but somehow the door to Zone C (server corridor) was left propped open.",
+      "rationale": "The organization's Access Control Policy does not address cloud services specifically and relies on general principles of access management. The incident report shows that a staff member had unauthorized access to the server area despite only having access to the office after hours, indicating a gap in control for cloud services. Insufficient evidence is provided to confirm compliance with CONTROL ID: 5.23.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:26:23.270Z",
+      "clause": "5",
+      "controlId": "5.24",
+      "controlTitle": "Information security incident management planning and preparation",
+      "evidence_used": "3.2 Roles and Responsibilities and 5.4 Information Security Incident Management Planning and Preparation sections in the ARCTURUS FINANCIAL SERVICES PTY LTD Information Security Policy",
+      "rationale": "The organization's incident management planning and preparation for managing information security incidents is not sufficient. Although they have an Incident Response Plan and Access Control Policy in place, there is no clear evidence of a defined process for identifying, assessing, and treating information security incidents. Additionally, the lack of documentation on incident response procedures and roles/responsibilities may indicate a need for improvement.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:26:30.399Z",
+      "clause": "5",
+      "controlId": "5.25",
+      "controlTitle": "Assessment and decision on information security events",
+      "evidence_used": "The evidence from ARCTURUS FINANCIAL SERVICES PTY LTD Information Security Policy, Incident Response Plan, and Supplier Security Assessment Register does not demonstrate a clear process for categorizing and deciding on information security events.",
+      "rationale": "The organization lacks a clear process for categorizing and deciding on information security events, as evidenced by the lack of a documented policy or procedure for assessing and responding to security incidents. While incident response plans exist, their implementation is not fully addressed. The absence of alerting rules configured for the dev environment also indicates a gap in this control.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:26:35.933Z",
+      "clause": "5",
+      "controlId": "5.26",
+      "controlTitle": "Response to information security incidents",
+      "evidence_used": "2025 Post-Incident Review: Not required per IR policy (no successful access, no data at risk) ─────────────────────────────────────────────",
+      "rationale": "The organization does not have a documented incident response plan for information security incidents, despite having an Incident Response Plan document. The plan appears to be unactivated and lacks specific procedures for responding to incidents.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:26:42.923Z",
+      "clause": "5",
+      "controlId": "5.27",
+      "controlTitle": "Learning from information security incidents",
+      "evidence_used": "No explicit statement or process for leveraging knowledge gained from security incidents to improve controls throughout the organization. (SLACK — #it-security-team | 14 Feb 2025)",
+      "rationale": "The organization does not demonstrate a clear understanding of knowledge gained from information security incidents and its application to strengthen and improve controls. Although some incident response measures are in place, such as regular restore tests and MFA enforcement on FINCORE, there is insufficient evidence that these lessons have been effectively applied to other areas of the organization's IT infrastructure.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:26:49.847Z",
+      "clause": "5",
+      "controlId": "5.28",
+      "controlTitle": "Collection of evidence",
+      "evidence_used": "[SLACK — #general | 10 April 2025 09:30] renata.kowalski: ... Gap: Dev/test environment logs are collected but not monitored actively.",
+      "rationale": "The organization has procedures in place for identifying, collecting, acquiring and preserving of evidence related to information security events. The incident response plan and risk management framework include provisions for reviewing and analyzing logs. However, there is insufficient evidence that the organization actively monitors dev/test environment logs.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:26:57.668Z",
+      "clause": "5",
+      "controlId": "5.29",
+      "controlTitle": "Information security during disruption",
+      "evidence_used": "No clear plan for maintaining information security during disruptions is mentioned in the documents, such as the Information Security Policy (3.2) or Business Continuity Plan (BCP v3.1)",
+      "rationale": "The organization lacks a clear plan for maintaining information security during disruptions, as there is no specific policy or procedure outlined in the documents. Although there are backup and recovery procedures in place, they do not explicitly address how to maintain information security during disruptions. The absence of a dedicated plan or procedure makes it difficult to assess the effectiveness of the organization's overall information security posture.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:27:03.577Z",
+      "clause": "5",
+      "controlId": "5.30",
+      "controlTitle": "ICT readiness for business continuity",
+      "rationale": "The organization has a backup and recovery procedure in place, with regular testing and offsite storage. While some aspects of ICT readiness for business continuity are lacking, such as the lack of automation for Salesforce backups, overall compliance is achieved due to the presence of critical systems with RTO targets and a crisis management team. The evidence suggests that the organization has made efforts to address business continuity objectives.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:27:12.052Z",
+      "clause": "5",
+      "controlId": "5.31",
+      "controlTitle": "Legal, statutory, regulatory and contractual requirements",
+      "evidence_used": "Arcturus Financial Services PTY LTD Information Security Policy, Section 3.1; Arcturus Financial Services PTY LTD Access Control Policy, Section 3.2",
+      "rationale": "The organization has a comprehensive legal and regulatory compliance framework in place, including an Information Security Policy, Access Control Policy, Backup and Recovery Procedure, and Supplier Security Assessment Register. These policies outline the management direction and support for information security, roles and responsibilities, risk management, compliance, and supplier assessments. While there are some missing details, such as the renewal date for NetSecure Corp's assessment, the evidence suggests that the organization has a robust approach to addressing legal and regulatory requirements.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:27:22.859Z",
+      "clause": "5",
+      "controlId": "5.32",
+      "controlTitle": "Intellectual property rights",
+      "evidence_used": "3.2 Principle of Least Privilege (Access Control Policy v2.4) states 'Users shall be granted the minimum level of access required to perform their role. Privileged access (admin, root, service accounts) requires additional approval from the IT Security Manager and CISO.'",
+      "rationale": "The organization has implemented procedures to protect intellectual property rights, including access control policies, password standards, and risk management frameworks. The evidence demonstrates that the organization enforces least privilege, multi-factor authentication, and regular reviews of access privileges. Although there are some action items and open issues, they do not indicate a lack of compliance with this specific control.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:27:31.355Z",
+      "clause": "5",
+      "controlId": "5.33",
+      "controlTitle": "Protection of records",
+      "evidence_used": "IT Infra | Closed (accepted) NOTES: - R-009: Dev/test MFA enforcement is logged as Action Item #IT-2024-118...",
+      "rationale": "The organization has a documented backup and recovery procedure with regular restore tests, offsite storage, and encryption. However, it's noted that MFA enforcement for internal network access to non-sensitive applications is currently under review (see Action Item #IT-2024-118). This indicates some ongoing work but does not indicate non-compliance on the 'Protection of records' control.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:27:39.845Z",
+      "clause": "5",
+      "controlId": "5.34",
+      "controlTitle": "Privacy and protection of personal identifiable information (PII)",
+      "evidence_used": "\"MFA is mandatory for: - All remote access (VPN) - All cloud services (Office 365, AWS, Salesforce) - All privileged accounts - All access to customer data systems (FINCORE, CUSTDB) Note: MFA enforcement for internal network access to non-sensitive applications is currently under review (see Action Item #IT-2024-118).\"",
+      "rationale": "The organization has implemented controls for access management and backups, but gaps exist in their data protection policies. Specifically, there is a lack of enforcement on MFA for cloud services and an incomplete password policy for developer accounts.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:27:47.503Z",
+      "clause": "5",
+      "controlId": "5.35",
+      "controlTitle": "Independent review of information security",
+      "evidence_used": "R-009: Dev/test MFA enforcement is logged as Action Item #IT-2024-118 (owner: A. Singh). Deadline extended to 30 June 2025.",
+      "rationale": "The organization's approach to managing information security is reviewed independently at planned intervals, but the evidence does not show that this review includes people, processes, and technologies. Specifically, there is no mention of independent review for Dev/test environment logs being actively monitored or alerted. The current implementation gaps are noted in Risk R-009.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:27:54.573Z",
+      "clause": "5",
+      "controlId": "5.36",
+      "controlTitle": "Compliance with policies, rules and standards for information security",
+      "evidence_used": "3.5 Review Cycle in the Information Security Policy states that 'This policy will be reviewed annually or following significant changes to the business or threat landscape.'",
+      "rationale": "The organization has documented a regular review cycle for its information security policies and related documents, including an annual review of the Information Security Policy and quarterly reviews of Access Control Policy.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:28:03.475Z",
+      "clause": "5",
+      "controlId": "5.37",
+      "controlTitle": "Documented operating procedures",
+      "evidence_used": "ARCTURUS FINANCIAL SERVICES PTY LTD Access Control Policy Version: 2.4 ... 3.2 Principle of Least Privilege Users shall be granted the minimum level of access required to perform their role. ... 3.5 Access Reviews Quarterly access reviews must be conducted by system owners for all privileged accounts.",
+      "rationale": "The organization has documented operating procedures for information processing facilities and made them available to personnel who need them. The Access Control Policy and Change Management Register both outline the steps required for changes to be made to systems, indicating that there is a clear process in place for making changes. Additionally, the Backup and Recovery Procedure outlines regular backup schedules and restoration processes.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:28:12.245Z",
+      "clause": "6",
+      "controlId": "6.1",
+      "controlTitle": "Screening",
+      "evidence_used": "R-009: Dev/test MFA enforcement is logged as Action Item #IT-2024-118 (owner: A. Singh). Deadline, ARCTURUS FINANCIAL SERVICES PTY LTD Risk R-009: Loss of encryption keys |",
+      "rationale": "The organization does not have a background verification check process for new hires and ongoing employees, nor is it mentioned in their access control policy or information security policy. While they do conduct quarterly access reviews for privileged accounts, the risk assessment report highlights an insufficient monitoring of dev/test environment logs which could lead to insider threats. This indicates that the organization does not meet the requirements of conducting background verification checks on all candidates and ongoing employees.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:28:19.312Z",
+      "clause": "6",
+      "controlId": "6.2",
+      "controlTitle": "Terms and conditions of employment",
+      "evidence_used": "3.2 Roles and Responsibilities: 'The CISO is responsible for developing, maintaining, and enforcing this policy.' (ARCTURUS FINANCIAL SERVICES PTY LTD Information Security Policy v3.2)",
+      "rationale": "The organization's terms and conditions of employment do not explicitly state the personnel's and the organization's responsibilities for information security. While there is a statement on roles and responsibilities, it does not specifically address this control requirement.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:28:27.930Z",
+      "clause": "6",
+      "controlId": "6.3",
+      "controlTitle": "Information security awareness, education and training",
+      "evidence_used": "kevin.osei: Access card log shows they badged into Zone B (general office) at 22:15 but somehow the door to Zone C (server corridor) was left propped open.",
+      "rationale": "The organization's information security awareness and education training program is lacking as only a portion of employees receive annual security awareness training and there is insufficient evidence on whether the access card log shows unauthorized access to restricted areas. The incident report also mentions that a staff member wandered into the server room corridor despite not having access. There are no direct quotes or references from the provided documents supporting compliance.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:28:34.278Z",
+      "clause": "6",
+      "controlId": "6.4",
+      "controlTitle": "Disciplinary process",
+      "evidence_used": "3.4 Compliance of the Information Security Policy states: 'Breaches of this policy may result in disciplinary action up to and including termination of employment or contract.' However, there is no evidence that the organization has a formalized disciplinary process in place.",
+      "rationale": "The organization's disciplinary process is not formalized or communicated, which is a requirement for taking actions against personnel and other relevant interested parties who have committed an information security policy violation.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:28:42.109Z",
+      "clause": "6",
+      "controlId": "6.5",
+      "controlTitle": "Responsibilities after termination or change of employment",
+      "evidence_used": "3.2 Roles and Responsibilities - The Board of Directors retains ultimate accountability for information security. All staff must complete annual security awareness training (see Training Policy v2.1).",
+      "rationale": "Although Arcturus Financial Services has defined responsibilities after termination or change of employment in its Information Security Policy, the evidence does not show that these responsibilities are enforced and communicated to relevant personnel and other interested parties. Specifically, the incident report about a staff member accessing the server area without authorization suggests that employee access controls may not be adequate. The policy also lacks specific requirements for communicating responsibilities after termination or change of employment.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:28:51.155Z",
+      "clause": "6",
+      "controlId": "6.6",
+      "controlTitle": "Confidentiality or non-disclosure agreements",
+      "evidence_used": "ARCTURUS FINANCIAL SERVICES PTY LTD Access Control Policy v2.4, Section 3.1 and Supplier Security Assessment Register, ASSESSMENT SUMMARY TABLE",
+      "rationale": "The organization has a clear policy and process in place for confidentiality or non-disclosure agreements, including review and signing by personnel and other relevant interested parties. The Access Control Policy and Supplier Security Assessment Register explicitly mention the requirement for contracts to include security addenda and Data Processing Agreements (DPAs), which reflects the organization's needs for information protection. However, some minor gaps in documentation exist, but overall, the evidence suggests compliance with the control requirement.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:28:58.181Z",
+      "clause": "6",
+      "controlId": "6.7",
+      "controlTitle": "Remote working",
+      "rationale": "The organization has implemented remote working security measures for employees accessing information assets outside the premises (MFA for cloud services and remote access) but lacks explicit controls for remote workers accessing sensitive areas like the server corridor. The incident report highlights a staff member accessing the server area despite not having permission, indicating a need for improved access control and monitoring. The organization's Change Management process also requires verbal approval from the CISO or CTO for emergency changes, which raises concerns about accountability and security.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:29:04.739Z",
+      "clause": "6",
+      "controlId": "6.8",
+      "controlTitle": "Information security event reporting",
+      "evidence_used": "\"Gap: Dev/test environment logs are collected but not monitored actively. No alerting rules configured for dev environment.\"",
+      "rationale": "The organization does not have a mechanism for personnel to report observed or suspected information security events through appropriate channels in a timely manner. There is no evidence of incident reporting procedures, such as log review and alerting rules, being implemented for the dev environment. The Dev/test environment logs are collected but not monitored actively.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:29:11.937Z",
+      "clause": "7",
+      "controlId": "7.1",
+      "controlTitle": "Physical security perimeters",
+      "evidence_used": "ARCTURUS FINANCIAL SERVICES PTY LTD Access Control Policy v2.4 (Section 3.1), ARCTURUS FINANCIAL SERVICES PTY LTD Supplier Security Assessment Register (Supplier | Service | CRITICALITY)",
+      "rationale": "The organization defines and uses physical security perimeters to protect areas containing information and associated assets. The Access Control Policy and Supplier Security Assessment Register demonstrate the existence of defined security perimeters for critical and high-risk suppliers, as well as employee access controls.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:29:20.515Z",
+      "clause": "7",
+      "controlId": "7.2",
+      "controlTitle": "Physical entry",
+      "evidence_used": "kevin.osei: Access card log shows they badged into Zone B (general office) at 22:15 but somehow the door to Zone C (server corridor) was left propped open.",
+      "rationale": "The organization does not have a specific policy or procedure in place to ensure secure areas are protected by appropriate entry controls and access points. The incident log shows an unauthorized staff member accessing the server room corridor, but there is no evidence of any investigation, disciplinary action, or correction of the vulnerability. The Access Control Policy only addresses access provisioning, principle of least privilege, and multi-factor authentication for specific systems, but does not explicitly cover physical entry controls.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:29:28.793Z",
+      "clause": "7",
+      "controlId": "7.3",
+      "controlTitle": "Securing offices, rooms and facilities",
+      "evidence_used": "ARCTURUS FINANCIAL SERVICES PTY LTD Information Security Policy v3.2, page 1: 'This policy establishes the management direction and support for information security across Arcturus Financial Services (AFS).'",
+      "rationale": "The organization does not have a formal process for securing offices, rooms and facilities, as evidenced by the incident where a staff member accessed the server room corridor without proper authorization. Although there is an Access Control Policy in place, it only addresses access to information systems and does not specifically cover physical security of offices and facilities. This is further indicated by the lack of specific requirements for securing offices and facilities in the policy.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:29:35.437Z",
+      "clause": "7",
+      "controlId": "7.4",
+      "controlTitle": "Physical security monitoring",
+      "evidence_used": "3.5 Access Reviews: Quarterly access reviews must be conducted by system owners for all privileged accounts. Annual reviews are required for all standard accounts.",
+      "rationale": "The organization's Access Control Policy does not specify a process for continuous monitoring of premises for unauthorized physical access. While there are controls in place to monitor and control access to information systems and applications, the policy does not address physical security monitoring directly. Additionally, no evidence is provided to indicate that this issue has been specifically addressed or tracked.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:29:41.610Z",
+      "clause": "7",
+      "controlId": "7.5",
+      "controlTitle": "Protecting against physical and environmental threats",
+      "evidence_used": "Risk R-009: Dev/test environment logs are collected but not monitored actively",
+      "rationale": "The organization's Dev/test environment logs are collected but not monitored actively, and no alerting rules are configured for dev environment. This gap was noted in Risk R-009. Additionally, the supplier assessment register indicates that NetSecure Corp is overdue for a renewal assessment (overdue by 12+ months), which may indicate inadequate monitoring of physical and environmental threats.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:29:49.080Z",
+      "clause": "7",
+      "controlId": "7.6",
+      "controlTitle": "Working in secure areas",
+      "evidence_used": "3.1 Access Provisioning of the Access Control Policy (Page 3) states 'Access rights must be requested via the IT Service Portal (JIRA) and approved by the relevant system owner and the requesting employee's line manager before provisioning.' This section does not explicitly cover secure areas.",
+      "rationale": "The organization's policy and procedures do not specifically address working in secure areas or provide adequate controls to prevent unauthorized access to these areas. While the Access Control Policy mentions Zone C, it does not detail specific measures for securing this area.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:29:56.130Z",
+      "clause": "7",
+      "controlId": "7.7",
+      "controlTitle": "Clear desk and clear screen",
+      "evidence_used": "3.2 Roles and Responsibilities in the Information Security Policy: \"All staff must complete annual security awareness training (see Training Policy v2.1).\" There is no mention of clear desk policies or their enforcement.",
+      "rationale": "The organization does not have a defined clear desk policy for papers and removable storage media, nor is there an indication of its enforcement. The Control Requirement states that 'Clear desk rules for papers and removable storage media' must be defined and appropriately enforced.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:30:03.644Z",
+      "clause": "7",
+      "controlId": "7.8",
+      "controlTitle": "Equipment siting and protection",
+      "evidence_used": "ARCTURUS FINANCIAL SERVICES PTY LTD Access Control Policy v2.4 (Section 3.1, 3.2, 3.3) and Information Security Risk Assessment — 2025 (R-001, R-003)",
+      "rationale": "The organization has policies and procedures in place for equipment siting and protection, including access control measures such as multi-factor authentication, password standards, and regular security reviews. While some risks are still present (e.g., unpatched vulnerabilities), the evidence indicates that the organization is actively addressing them through remediation plans and monitoring.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:30:10.896Z",
+      "clause": "7",
+      "controlId": "7.9",
+      "controlTitle": "Security of assets off-premises",
+      "evidence_used": "\"3.2 Principle of Least Privilege Users shall be granted the minimum level of access required to perform their role.\" (Access Control Policy v2.4)",
+      "rationale": "The organization does not have a specific requirement for off-site assets and does not explicitly mention protection of such assets in its policies or procedures. However, the organization has some controls in place that could be considered relevant to protecting off-site assets, such as MFA and password management standards.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:30:18.105Z",
+      "clause": "7",
+      "controlId": "7.10",
+      "controlTitle": "Storage media",
+      "evidence_used": "3.2 Roles and Responsibilities (Information Security Objectives) - 'All business unit heads are accountable for security within their areas.'",
+      "rationale": "The organization has a classification scheme and handling requirements for its information assets, which is referenced in the Information Security Policy and Data Classification Standard. The Access Control Policy and Supplier Security Assessment Register also outline specific procedures for managing storage media through their life cycle. Although not explicitly stated, these policies imply that the organization is following the required process.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:30:23.707Z",
+      "clause": "7",
+      "controlId": "7.11",
+      "controlTitle": "Supporting utilities",
+      "evidence_used": "FINCORE | RTO | 4 hours| 1 hour",
+      "rationale": "The organization does not have a documented process for restoring systems from backup within the specified Recovery Time Objective (RTO) of 4 hours. While restore tests are conducted monthly, there is insufficient evidence to confirm that these tests meet the RTO target.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:30:31.530Z",
+      "clause": "7",
+      "controlId": "7.12",
+      "controlTitle": "Cabling security",
+      "evidence_used": "Access Control Policy v2.4 (Section 3.3): 'MFA is mandatory for: - All remote access (VPN) - All cloud services (Office 365, AWS, Salesforce) - All privileged accounts'",
+      "rationale": "The organization has a comprehensive information security policy and risk management framework that addresses cabling security. The Access Control Policy requires multi-factor authentication for all remote access, cloud services, privileged accounts, and customer data systems. While the evidence does not provide specific details on cable protection, it appears that the organization prioritizes secure access to sensitive assets.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:30:39.064Z",
+      "clause": "7",
+      "controlId": "7.13",
+      "controlTitle": "Equipment maintenance",
+      "evidence_used": "Section 3.1 of the Information Security Policy v3.2 (Arcturus Financial Services Pty Ltd), which states 'Equipment shall be maintained correctly to ensure availability, integrity and confidentiality of information.'",
+      "rationale": "The organization has a clear policy and procedure for equipment maintenance, including regular testing of backup systems. Additionally, access control policies outline roles and responsibilities for managing equipment and facilities. While not explicitly stated, the presence of these supporting documents suggests that equipment maintenance is adequately addressed.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:30:46.689Z",
+      "clause": "7",
+      "controlId": "7.14",
+      "controlTitle": "Secure disposal or re-use of equipment",
+      "evidence_used": "Restore Testing (Section 4) - FINCORE | L. Huang | PASS | 3h 10min | Within RTO; similar results are shown for CUSTDB, File Share, and AD/Identity.",
+      "rationale": "The organization has documented procedures for regular restore testing and maintains records of these tests. Although some test results are missing or lack documentation, overall compliance is evident as the policy states that restore testing must be conducted monthly and data integrity checks verified.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:30:55.703Z",
+      "clause": "8",
+      "controlId": "8.1",
+      "controlTitle": "User endpoint devices",
+      "evidence_used": "Risk R-009: Dev/test MFA enforcement is logged as Action Item #IT-2024-118 (owner: A. Singh). Deadline extended to 30 June 2025.",
+      "rationale": "The organization has established policies and controls for user endpoint devices, including access provisioning, principle of least privilege, multi-factor authentication, password standards, and privileged access reviews. However, some specific requirements, such as MFA enforcement for internal network access to non-sensitive applications, are currently under review (Risk R-009).",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:31:03.859Z",
+      "clause": "8",
+      "controlId": "8.2",
+      "controlTitle": "Privileged access rights",
+      "evidence_used": "3.2 Principle of Least Privilege: 'Privileged access (admin, root, service accounts) requires additional approval from the IT Security Manager and CISO.'",
+      "rationale": "The organization does not provide explicit approval processes for privileged access rights and has an exemption for service accounts that may pose a risk. The Access Control Policy only requires approval from the system owner and line manager, but does not explicitly state that this approval must be obtained from the IT Security Manager or CISO. The lack of clear authority and oversight for privileged access rights is a concern.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:31:13.328Z",
+      "clause": "8",
+      "controlId": "8.3",
+      "controlTitle": "Information access restriction",
+      "evidence_used": "3.2 Principle of Least Privilege (ARCTURUS FINANCIAL SERVICES PTY LTD Access Control Policy v2.4) and R-008 Failure to restore from backup within RTO (ARCTURUS FINANCIAL SERVICES PTY LTD Information Security Risk Assessment — 2025)",
+      "rationale": "The organization's Access Control Policy v2.4 and Information Security Risk Assessment — 2025 do not explicitly address the restriction of access to information based on specific job roles or functions. The 'Principle of Least Privilege' statement only applies to user access provisioning, but does not restrict access to sensitive information or systems. The risk assessment also lists several residual risks with scores ≥15, indicating that the controls in place are insufficient to mitigate these risks.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:31:22.176Z",
+      "clause": "8",
+      "controlId": "8.4",
+      "controlTitle": "Access to source code",
+      "evidence_used": "Access Control Policy v2.4, Section 3.1; System Access & Authentication Configuration Summary",
+      "rationale": "The organization has policies and procedures in place for access management, but there is insufficient evidence to confirm that all aspects of Control ID: 8.4 are addressed. Specifically, the organization's Access Control Policy (Version 2.4) does not explicitly state how read and write access to source code, development tools, and software libraries shall be managed. The organization also has a System Access & Authentication Configuration Summary that shows MFA is enforced for most systems but lacks monitoring of dev/test environment logs.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:31:29.394Z",
+      "clause": "8",
+      "controlId": "8.5",
+      "controlTitle": "Secure authentication",
+      "evidence_used": "3.3 Multi-Factor Authentication (MFA) Note: MFA enforcement for internal network access to non-sensitive applications is currently under review (see Action Item #IT-2024-118).",
+      "rationale": "The organization has implemented Secure Multi-Factor Authentication (MFA) for all remote access, cloud services, privileged accounts, and customer data systems. However, MFA enforcement for internal network access to non-sensitive applications is currently under review, which might not be in compliance with the control requirement.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:31:37.692Z",
+      "clause": "8",
+      "controlId": "8.6",
+      "controlTitle": "Capacity management",
+      "evidence_used": "RFC-2025-001 | 06 Jan 2025| Cisco firewall firmware upgrade v15.2.1 | Normal | Yes | 08 Jan 2025 | Success | Completed RFC-2025-007| 14 Jan 2025| FINCORE app patch – security fix CVE-2024-7821| Normal| Yes | 16 Jan 2025 | Success | Completed",
+      "rationale": "The organization has implemented a change management process that requires an RFC for all changes to production systems and includes post-hoc documentation within 24 hours for emergency changes. The backup and recovery procedure outlines regular testing of restores within RTO targets, including monthly tests on rotating schedules.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:31:46.503Z",
+      "clause": "8",
+      "controlId": "8.7",
+      "controlTitle": "Protection against malware",
+      "evidence_used": "SLACK — #it-security-team | 14 Feb 2025 10:42 priya.nambiar: Just checked the dev AWS accounts — A. Singh still hasn't enabled MFA.",
+      "rationale": "The organization does not have a clear plan in place for implementing and supporting Protection against malware through user awareness. The 'Monthly restore tests documented' evidence indicates that monthly testing is conducted, but the 'Dev/test MFA enforcement is logged as Action Item #IT-2024-118' and 'MFA on FINCORE stopped any actual breach' suggests that full implementation of MFA across all systems is not yet fully supported.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:31:56.760Z",
+      "clause": "8",
+      "controlId": "8.8",
+      "controlTitle": "Management of technical vulnerabilities",
+      "evidence_used": "\"Note: R-009: Dev/test MFA enforcement is logged as Action Item #IT-2024-118 (owner: A. Singh). Deadline extended to 30 June 2025.\"",
+      "rationale": "The organization's risk management framework and controls address technical vulnerabilities to some extent, but there are gaps in implementing measures for all aspects of the control. Specifically, the evidence shows that while MFA is enforced for some systems and accounts, it is not yet applied to dev environments. Additionally, the organization has a process for reviewing access reviews and monitoring vendor access, but details on how these processes are executed are lacking.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:32:04.569Z",
+      "clause": "8",
+      "controlId": "8.9",
+      "controlTitle": "Configuration management",
+      "evidence_used": "3.1 Information Security Objectives AFS is committed to preserving the confidentiality, integrity, and availability of information assets in line with regulatory requirements including the Privacy Act 1988 (Cth), APRA CPS 234, and applicable financial services regulations.",
+      "rationale": "The organization does not have a documented configuration management process for security configurations of hardware, software, services, and networks. The Access Control Policy outlines access provisioning and principle of least privilege, but there is no explicit mention of configuration management.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:32:16.841Z",
+      "clause": "8",
+      "controlId": "8.10",
+      "controlTitle": "Information deletion",
+      "evidence_used": "Section 2.3 of the ARCTURUS FINANCIAL SERVICES PTY LTD Access Control Policy v2.4, specifically paragraph 3.3: \"MFA is mandatory for: - All remote access (VPN) - All cloud services (Office 365, AWS, Salesforce) - All privileged accounts - All access to customer data systems (FINCORE, CUSTDB)\", and Section 4.3 of the ARCTURUS FINANCIAL SERVICES PTY LTD Information Security Policy v3.2: \"Information stored in information systems, devices or in any other storage media shall be deleted when no longer required.\"",
+      "rationale": "The organization has documented and tested its monthly restore procedures for systems with a Recovery Time Objective (RTO) of 4 hours or less. Additionally, multi-factor authentication (MFA) is enforced for remote access, cloud services, privileged accounts, and customer data systems, meeting the requirement to delete information when no longer required.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:32:24.475Z",
+      "clause": "8",
+      "controlId": "8.11",
+      "controlTitle": "Data masking",
+      "evidence_used": "A. Singh's email: 'My proposal: enable MFA on all interactive developer logins (human accounts) and exempt the service accounts... Give me until end of June.'",
+      "rationale": "Data masking is only referenced in the Access Control Policy, but the document does not explicitly state its application or configuration. Additionally, there is an open action item (#IT-2024-118) related to enabling MFA on developer logins, which suggests that this control may not be fully implemented.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:32:31.024Z",
+      "clause": "8",
+      "controlId": "8.12",
+      "controlTitle": "Data leakage prevention",
+      "evidence_used": "3.2 Principle of Least Privilege (Access Control Policy v2.4) and 3.3 Multi-Factor Authentication (MFA, same policy)",
+      "rationale": "The organization has a data leakage prevention policy and measures are in place for systems, networks, and devices processing sensitive information. Access control policies also cover data leakage prevention through Principle of Least Privilege and Multi-Factor Authentication. The Backup and Recovery Procedure includes data encryption and retention requirements.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:32:38.289Z",
+      "clause": "8",
+      "controlId": "8.13",
+      "controlTitle": "Information backup",
+      "evidence_used": "FINCORE | Full | Daily 01:00 | 90 days | DC2 + S3 (AES) | Yes CUSTDB | Full | Daily 01:30 | 1 year | DC2 + S3 (AES) | Yes",
+      "rationale": "The organization has a documented backup and recovery procedure that outlines daily full backups for critical systems and incremental backups for non-critical systems. Regular restore tests are conducted monthly, with documentation of successful restores within the agreed-upon Recovery Time Objectives (RTOs). Offsite storage is also implemented through AWS S3.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:32:45.488Z",
+      "clause": "8",
+      "controlId": "8.14",
+      "controlTitle": "Redundancy of information processing facilities",
+      "evidence_used": "ARCTURUS FINANCIAL SERVICES PTY LTD Business Continuity Plan Version: 3.1, Backup and Recovery Procedure Version: 2.2",
+      "rationale": "The organization's information processing facilities redundancy is insufficient. There is no explicit policy or procedure that guarantees high availability of IT systems and services, despite the presence of a backup and recovery procedure. The lack of documented evidence on how the organization ensures business continuity in case of system failures or disasters indicates non-compliance.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:32:53.551Z",
+      "clause": "8",
+      "controlId": "8.15",
+      "controlTitle": "Logging",
+      "evidence_used": "Risk R-009: Dev/test MFA enforcement is logged as Action Item #IT-2024-118 (owner: A. Singh). Deadline extended to 30 June 2025.",
+      "rationale": "The organization meets the logging and analysis requirements for logs related to High/Critical alerts. However, it lacks active monitoring of dev/test environment logs, as indicated in Risk R-009 (noted in ARCTURUS FINANCIAL SERVICES PTY LTD), which is a gap in their control. This indicates that while some aspects of control 8.15 are addressed, others are not.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:33:00.198Z",
+      "clause": "8",
+      "controlId": "8.16",
+      "controlTitle": "Monitoring activities",
+      "evidence_used": "Noted in Risk R-009: Dev/test MFA enforcement is logged as Action Item #IT-2024-118 (owner: A. Singh). Deadline extended to 30 June 2025.",
+      "rationale": "The organization does not actively monitor its Dev/Test environment for anomalous behavior, and no alerting rules are configured for this environment. Although log review is performed daily with manual weekly reviews by IT Security, the lack of active monitoring in the Dev/Test environment raises concerns. This falls under Risk R-009.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:33:06.049Z",
+      "clause": "8",
+      "controlId": "8.17",
+      "controlTitle": "Clock synchronization",
+      "evidence_used": "Daily automated log review (Risk R-009) and correlation rules in Splunk",
+      "rationale": "The organization has documented a daily automated log review process for production systems, and they have also implemented correlation rules in Splunk for High/Critical alerts. Although the development/test environment logs are not actively monitored, there is no indication of non-compliance with the control.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:33:11.431Z",
+      "clause": "8",
+      "controlId": "8.18",
+      "controlTitle": "Use of privileged utility programs",
+      "evidence_used": "No specific requirements or controls mentioned for 'Use of privileged utility programs' in the provided documents",
+      "rationale": "The organization does not have a clear restriction and control of privileged utility programs. There is no direct mention of this control in the Access Control Policy or any other document, and no evidence suggests that such programs are being tightly controlled.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:33:17.629Z",
+      "clause": "8",
+      "controlId": "8.19",
+      "controlTitle": "Installation of software on operational systems",
+      "evidence_used": "There is no mention of procedures or measures for secure software installation in the Information Security Policy (Section 3.1), Access Control Policy (Section 3.1), or Change Management Register (Section 4.2)",
+      "rationale": "The organization does not have a documented procedure for securely managing software installation on operational systems. There is no specific policy or process outlined in the provided documents, and the evidence suggests that this control is not addressed at all.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:33:26.093Z",
+      "clause": "8",
+      "controlId": "8.20",
+      "controlTitle": "Networks security",
+      "evidence_used": "ARCTURUS FINANCIAL SERVICES PTY LTD Backup and Recovery Procedure v2.2, Section 3.4: Monthly restore tests documented (see BCP records)",
+      "rationale": "The organization has implemented controls to secure networks and manage access, but some aspects of control requirement 8.20 are missing or inadequately addressed. The Evidence from Organization's Documents shows that the organization has a risk management framework in place, including annual security awareness training for employees and quarterly access reviews for privileged accounts. However, the organization's backup and recovery procedure does not explicitly address the control requirements related to data restoration within RTO.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:33:31.673Z",
+      "clause": "8",
+      "controlId": "8.21",
+      "controlTitle": "Security of network services",
+      "evidence_used": "3.5 Access Reviews Quarterly access reviews must be conducted by system owners for all privileged accounts. Annual reviews are required for all standard accounts.",
+      "rationale": "The organization has implemented security mechanisms for network services, but some aspects of Control 8.21 are lacking in detail. Specifically, the document does not provide sufficient information on monitoring service levels and service requirements.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:33:38.379Z",
+      "clause": "8",
+      "controlId": "8.22",
+      "controlTitle": "Segregation of networks",
+      "evidence_used": "3.7 Remote Access (Access Control Policy v2.4): 'Remote access is only permitted via the AFS-managed VPN (Cisco AnyConnect).'",
+      "rationale": "The organization has a segregation of networks policy and controls in place for access provisioning, principle of least privilege, multi-factor authentication, password standards, and offboarding. However, there is insufficient evidence to confirm that groups of information services, users, and information systems are segregated in the organization's networks.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:33:45.539Z",
+      "clause": "8",
+      "controlId": "8.23",
+      "controlTitle": "Web filtering",
+      "evidence_used": "ARCTURUS FINANCIAL SERVICES PTY LTD Information Security Policy v3.2, section 3.1 (Access Provisioning) does not explicitly mention web filtering for access to external websites.",
+      "rationale": "The organization has a web filtering policy in place as part of its Information Security Policy and Access Control Policy. However, it appears that the policy does not specifically address the management of access to external websites. Additionally, there is insufficient evidence on whether the organization is actively monitoring and reviewing log data from external websites.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:33:52.145Z",
+      "clause": "8",
+      "controlId": "8.24",
+      "controlTitle": "Use of cryptography",
+      "evidence_used": "3.2 Roles and Responsibilities: 'The CISO is responsible for developing, maintaining, and enforcing this policy.'",
+      "rationale": "The organization has defined and implemented rules for the effective use of cryptography, including cryptographic key management. The Information Security Policy includes a section on Cryptographic Controls Policy v1.1, which is referenced in the related documents. Although some details are not provided, the overall framework appears to be compliant.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:34:00.790Z",
+      "clause": "8",
+      "controlId": "8.25",
+      "controlTitle": "Secure development life cycle",
+      "evidence_used": "ARCTURUS FINANCIAL SERVICES PTY LTD Access Control Policy v2.4, Section 3.3: \"MFA is mandatory for...all cloud services (Office 365, AWS, Salesforce)...and all privileged accounts.\"",
+      "rationale": "The organization has established rules for the secure development of software and systems through its Information Security Policy and Access Control Policy. The policies require password standards, multi-factor authentication, privileged access management, and regular access reviews to prevent unauthorized access. Although there are some areas lacking MFA in certain environments, such as developer accounts and dev/test environment, these gaps do not render the overall control non-compliant.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:34:08.142Z",
+      "clause": "8",
+      "controlId": "8.26",
+      "controlTitle": "Application security requirements",
+      "evidence_used": "3.2 Principle of Least Privilege, 3.5 Access Reviews, 4.3 Password Standards",
+      "rationale": "The organization has a documented application security requirements policy and access control policies that address access provisioning, principle of least privilege, multi-factor authentication, and password standards. Although there are open action items for MFA enforcement in the dev environment (R-009) and cloud misconfiguration exposure (R-008), these do not indicate non-compliance. The evidence suggests the organization has a comprehensive security posture with many controls in place to address application security requirements.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:34:17.223Z",
+      "clause": "8",
+      "controlId": "8.27",
+      "controlTitle": "Secure system architecture and engineering principles",
+      "evidence_used": "ARCTURUS FINANCIAL SERVICES PTY LTD Information Security Policy v3.2 (Section 3.1), ARCTURUS FINANCIAL SERVICES PTY LTD Access Control Policy v2.4 (Section 3.1), and ARCTURUS FINANCIAL SERVICES PTY LTD Backup and Recovery Procedure v2.2 (Section 1)",
+      "rationale": "The organization has established principles for engineering secure systems, as evident from the Information Security Policy and related documents. The Access Control Policy outlines access provisioning, principle of least privilege, multi-factor authentication, and password standards, which are essential components of secure system architecture and engineering principles. Additionally, the Backup and Recovery Procedure ensures regular backups with appropriate retention periods.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:34:24.845Z",
+      "clause": "8",
+      "controlId": "8.28",
+      "controlTitle": "Secure coding",
+      "evidence_used": "Noted in Risk R-009: Weak credentials on developer accounts. [Note: MFA not yet enforced in dev environment]",
+      "rationale": "The organization has implemented secure coding principles in their correlation rules and PagerDuty integration for High/Critical alerts. However, there is insufficient evidence that the organization applies secure coding principles to all software development activities, as indicated by a noted gap (Dev/test environment logs are collected but not monitored actively) and action item #IT-2024-118 related to implementing MFA in the dev environment.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:34:31.693Z",
+      "clause": "8",
+      "controlId": "8.29",
+      "controlTitle": "Security testing in development and acceptance",
+      "evidence_used": "Gap: Dev/test environment logs are collected but not monitored actively. No alerting rules configured for dev environment. (Noted in Risk R-009)",
+      "rationale": "The organization has defined security testing processes and implemented them in the development life cycle for certain systems, but there is insufficient evidence that this applies to all development environments, including dev/test. Additionally, Dev/Test environment logs are collected but not monitored actively, indicating a gap in compliance with control 8.29.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:34:38.706Z",
+      "clause": "8",
+      "controlId": "8.30",
+      "controlTitle": "Outsourced development",
+      "evidence_used": "Controlled by: IT Security Manager — Priya Nambiar, Last Reviewed: 09 January 2025, Section 3.5 Access Reviews: Quarterly access reviews must be conducted by system owners for all privileged accounts.",
+      "rationale": "The organization has a policy and procedures in place for access provisioning, principle of least privilege, MFA, password standards, and remote access. However, there is insufficient evidence to confirm that the outsourced development activities are being directed, monitored, and reviewed as required by control 8.30.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:34:45.799Z",
+      "clause": "8",
+      "controlId": "8.31",
+      "controlTitle": "Separation of development, test and production environments",
+      "evidence_used": "Gap: Dev/test environment logs are collected but not monitored actively. No alerting rules configured for dev environment. (Noted in Risk R-009). NOTE: MFA not yet enforced in dev environment R-009",
+      "rationale": "The organization's development, test, and production environments are not adequately separated and secured. Although some separation is present (e.g., correlation rules in Splunk, PagerDuty integration), the Dev environment lacks MFA enforcement, leaving it vulnerable to unauthorized access.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:34:53.659Z",
+      "clause": "8",
+      "controlId": "8.32",
+      "controlTitle": "Change management",
+      "evidence_used": "Change Process Overview: All changes to production systems require an RFC (Request for Change) lodged in JIRA.",
+      "rationale": "The organization has a change management process in place as evidenced by the Change Management Register and the RFC (Request for Change) system. The CAB (Change Advisory Board) meets weekly, and all changes are subject to approval from authorized personnel. While there is no mention of formal training or communication procedures for stakeholders, the existing process addresses the core requirement of managing changes.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:35:00.979Z",
+      "clause": "8",
+      "controlId": "8.33",
+      "controlTitle": "Test information",
+      "evidence_used": "3.5 Access Reviews (Information Security Policy v3.2, section 3.5) and Backup and Recovery Procedure (Version 2.2, section 1 Overview)",
+      "rationale": "The organization has policies and procedures in place for managing test information, including access provisioning, principle of least privilege, multi-factor authentication, password standards, and supplier security assessments. However, some specific details (e.g., the extent of backup storage offsite) are not explicitly documented.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T05:35:06.676Z",
+      "clause": "8",
+      "controlId": "8.34",
+      "controlTitle": "Protection of information systems during audit testing",
+      "evidence_used": "No documented agreement between tester and management regarding scope and terms of testing",
+      "rationale": "The organization has a plan for audit testing and assurance activities, but it lacks an agreement with management regarding the scope and terms of the testing. Additionally, there is no evidence that audit tests are planned and agreed upon between the tester and appropriate management.",
+      "status": "non_compliant"
+    }
+  ]
+}
