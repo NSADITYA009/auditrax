@@ -1,0 +1,844 @@
+{
+  "jobId": "cad3bc3a-bd7e-4615-86ad-76175e7f05ae",
+  "orgId": "org_eval_3",
+  "assessedAt": "2026-05-07T12:00:52.398Z",
+  "results": [
+    {
+      "assessedAt": "2026-05-07T11:55:54.134Z",
+      "clause": "5",
+      "controlId": "5.1",
+      "controlTitle": "Policies for information security",
+      "evidence_used": "Note from Sandra Budd, January 2025: \"Mark asked me to 'update the IT policy' for the tender we're bidding on. I've dug this out — it's the original from 2020.\"",
+      "rationale": "The evidence shows some implementation of an information security policy through the IT policy dated March 2020, which outlines basic IT rules. However, there is an indication that this policy has not been updated since 2020 and lacks thorough documentation or communication strategies regarding security practices as evidenced by the note from Sandra indicating a need for an update.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:55:58.501Z",
+      "clause": "5",
+      "controlId": "5.2",
+      "controlTitle": "Information security roles and responsibilities",
+      "evidence_used": "1. All staff must use their own login. Do not share passwords. 2. Handwritten note: \"S:\\ drive — username: redrock_shared / password: Redrock2020! Use this if you can't log in with your own account. — Sandra\"",
+      "rationale": "The provided evidence shows that there is an IT policy in place which states that all staff must use their own login and not share passwords, indicating that roles and responsibilities related to information security are somewhat defined. However, there are inconsistencies, such as the sharing of a shared account credential found in a note, and a lack of formal IT security requirements in supplier contracts, indicating that the implementation is not fully comprehensive or enforced.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:56:06.985Z",
+      "clause": "5",
+      "controlId": "5.3",
+      "controlTitle": "Segregation of duties",
+      "evidence_used": "Handwritten note: \"S:\\ drive — username: redrock_shared / password: Redrock2020! Use this if you can't log in with your own account. — Sandra\"",
+      "rationale": "The evidence indicates a lack of proper segregation of duties, particularly demonstrated by the discovery of shared credentials for the S:\\ drive. This practice contradicts the requirement for conflicting duties to be segregated as sharing passwords poses risks to accountability and security.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:56:10.617Z",
+      "clause": "5",
+      "controlId": "5.4",
+      "controlTitle": "Management responsibilities",
+      "evidence_used": "Note from Sandra: 'The IT policy handout hasn't been updated. We hand them the 2020 version. Should probably update it.'",
+      "rationale": "The evidence shows that there are established IT policies and management communications addressing some aspects of information security. However, there are gaps in enforcement, such as not updating the IT policy and the lack of formal IT security requirements for suppliers, which suggests that personnel may not be fully applying the information security practices as required.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:56:13.158Z",
+      "clause": "5",
+      "controlId": "5.5",
+      "controlTitle": "Contact with authorities",
+      "evidence_used": "Note from Sandra: 'There are no formal IT security requirements in any of our supplier contracts that I know of.'",
+      "rationale": "The evidence indicates a lack of formal procedures for establishing and maintaining contact with relevant authorities. For example, there is no documentation showing proactive engagement or communication protocols with authorities regarding cybersecurity incidents or actions taken during security breaches.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:56:14.581Z",
+      "clause": "5",
+      "controlId": "5.6",
+      "controlTitle": "Contact with special interest groups",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The evidence provided contains no relevant information regarding the establishment and maintenance of contact with special interest groups or specialist security forums. There are no documented interactions, memberships, or communications that pertain to this control requirement.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:56:18.302Z",
+      "clause": "5",
+      "controlId": "5.7",
+      "controlTitle": "Threat intelligence",
+      "evidence_used": "Steve says we need to enable two-factor for all Xero users.",
+      "rationale": "The communications regarding a security incident indicate that threat intelligence is being considered. However, there is no formal threat intelligence program or documented analysis of threats observed from incidents like the attempted credential stuffing in Xero. The email communications show a reactive approach rather than a proactive threat intelligence framework.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:56:21.952Z",
+      "clause": "5",
+      "controlId": "5.8",
+      "controlTitle": "Information security in project management",
+      "evidence_used": "The IT policy handout hasn't been updated. We hand them the 2020 version. Should probably update it. — Sandra 2024",
+      "rationale": "The provided documents show some awareness of information security considerations in project management (e.g., requirement to monitor email scams and security incidents), but there are significant gaps in formal procedures, risk assessments, and overall integration of security measures into project management processes. Notably, the IT policy is outdated (from 2020) and lacks essential elements for current cybersecurity practices, indicating incomplete security integration in project management.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:56:25.337Z",
+      "clause": "5",
+      "controlId": "5.9",
+      "controlTitle": "Inventory of information and other associated assets",
+      "evidence_used": "Sandra's notes: 'Honestly I'm not sure what's on each computer or what software is installed. The boys on site sometimes install things themselves.'",
+      "rationale": "The organization has begun to document its inventory of information and associated assets but lacks detailed verification and clear ownership. For instance, Sandra's notes mention uncertainty about the exact contents of each computer and some employees installing unauthorized software, indicating gaps in the inventory's accuracy and completeness.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:56:28.800Z",
+      "clause": "5",
+      "controlId": "5.10",
+      "controlTitle": "Acceptable use of information and other associated assets",
+      "evidence_used": "The IT policy handout hasn't been updated. We hand them the 2020 version. Should probably update it. — Sandra 2024",
+      "rationale": "The organization has an IT policy that outlines some acceptable use rules for information and associated assets, such as not sharing passwords and locking computers. However, the IT policy has not been updated since March 2020 and is acknowledged as insufficient by the staff. Additionally, there is no verification or enforcement of two-factor authentication for all critical systems like Xero, which was flagged as a necessary improvement.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:56:32.743Z",
+      "clause": "5",
+      "controlId": "5.11",
+      "controlTitle": "Return of assets",
+      "evidence_used": "Sandra's notes: 'Honestly I'm not sure what's on each computer or what software is installed.' and 'Subject: Security documentation for tender... Is that enough?'",
+      "rationale": "The evidence indicates a lack of procedures for returning assets upon termination of employment or contracts. Sandra's notes imply that asset management and return protocols are not formally established, as seen in the statements about unclear software installations and incomplete asset tracking.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:56:35.245Z",
+      "clause": "5",
+      "controlId": "5.12",
+      "controlTitle": "Classification of information",
+      "evidence_used": "There are no formal IT security requirements in any of our supplier contracts that I know of.",
+      "rationale": "The evidence indicates that there is no formal classification of information based on the security needs of the organization. Specifically, the note from Sandra mentions a lack of updated IT policy and formal security requirements for suppliers, which suggests a lack of established processes for information classification.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:56:37.847Z",
+      "clause": "5",
+      "controlId": "5.13",
+      "controlTitle": "Labelling of information",
+      "evidence_used": "The IT policy handout hasn't been updated. We hand them the 2020 version. Should probably update it. — Sandra 2024",
+      "rationale": "The documentation indicates a lack of appropriate procedures for information labeling. Specifically, the IT policy does not mention an information classification scheme or clear procedures for labeling information, and there is a noted intention to update the policy indicating that it is outdated and does not meet current requirements.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:56:40.574Z",
+      "clause": "5",
+      "controlId": "5.14",
+      "controlTitle": "Information transfer",
+      "evidence_used": "Note from Sandra: \"There are no formal IT security requirements in any of our supplier contracts that I know of.\"",
+      "rationale": "The evidence indicates that there are no formal IT security requirements in any of the supplier contracts and that subcontractors do not have access to the organization's systems. Additionally, the note from Sandra Budd mentions that the IT policy handout hasn't been updated since 2020, suggesting a lack of proper information transfer rules and procedures to manage risks associated with information transfer.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:56:43.464Z",
+      "clause": "5",
+      "controlId": "5.15",
+      "controlTitle": "Access control",
+      "evidence_used": "Handwritten note: \"S:\\ drive — username: redrock_shared / password: Redrock2020!\" and \"the subcontractors don't really have access to our systems anyway.\"",
+      "rationale": "The evidence shows that while an IT policy exists, it is outdated and the established requirement for access control is not followed effectively. Specifically, the use of a shared account for accessing files and the lack of enforced two-factor authentication for all users indicate that there are significant gaps in the control implementation.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:56:46.030Z",
+      "clause": "5",
+      "controlId": "5.16",
+      "controlTitle": "Identity management",
+      "evidence_used": "All staff must use their own login. Do not share passwords.",
+      "rationale": "The organization has a process for onboarding new staff which includes setting up individual user accounts and providing access to necessary tools, showing some level of identity management. However, the absence of formal security measures such as documented procedures for user management, accountability for account sharing, and vulnerability exposure indicates that the implementation is not fully comprehensive.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:56:49.802Z",
+      "clause": "5",
+      "controlId": "5.17",
+      "controlTitle": "Authentication information",
+      "evidence_used": "Handwritten note: \"S:\\ drive — username: redrock_shared / password: Redrock2020! Use this if you can't log in with your own account. — Sandra\"",
+      "rationale": "The evidence shows that while there is an IT policy stating that staff must use their own login and not share passwords, there is an instance of a shared account credential found in Sandra's desk drawer, indicating a violation of the policy. Furthermore, there's no indication of a formal management process for the allocation and management of authentication information, and the requirement for two-factor authentication has not been universally enforced as recommended in emails.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:56:53.044Z",
+      "clause": "5",
+      "controlId": "5.18",
+      "controlTitle": "Access rights",
+      "evidence_used": "Handwritten note: 'S:\\ drive — username: redrock_shared / password: Redrock2020! Use this if you can't log in with your own account. — Sandra'",
+      "rationale": "The evidence indicates that access control measures are inadequate as shown by the sharing of login credentials, specifically the shared account note found during the documentation review. Additionally, there is no indication in the evidence that two-factor authentication has been implemented for all users as recommended, indicating a failure to provision and review access rights effectively.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:56:56.007Z",
+      "clause": "5",
+      "controlId": "5.19",
+      "controlTitle": "Information security in supplier relationships",
+      "evidence_used": "There are no formal IT security requirements in any of our supplier contracts that I know of.",
+      "rationale": "The evidence indicates that there are no formal IT security requirements in any of the supplier contracts, which highlights a lack of processes and procedures to manage information security risks associated with suppliers. Sandra explicitly mentions, 'There are no formal IT security requirements in any of our supplier contracts that I know of,' indicating non-compliance with the control requirement.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:56:58.407Z",
+      "clause": "5",
+      "controlId": "5.20",
+      "controlTitle": "Addressing information security within supplier agreements",
+      "evidence_used": "Note from Sandra: \"There are no formal IT security requirements in any of our supplier contracts that I know of.\"",
+      "rationale": "The provided evidence indicates there are no formal IT security requirements in any of the supplier contracts, as noted by Sandra Budd in the Supplier/Subcontractor List. Additionally, it is stated that subcontractors do not have access to the organization's systems, which suggests a lack of established information security requirements for supplier agreements.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:57:02.978Z",
+      "clause": "5",
+      "controlId": "5.21",
+      "controlTitle": "Managing information security in the ICT supply chain",
+      "evidence_used": "'There are no formal IT security requirements in any of our supplier contracts that I know of.'",
+      "rationale": "The evidence indicates that there are no formal IT security requirements in supplier contracts and no documented procedures to manage information security risks associated with the ICT supply chain. Sandra notes, 'There are no formal IT security requirements in any of our supplier contracts that I know of,' highlighting a lack of process for managing supply chain risks.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:57:07.146Z",
+      "clause": "5",
+      "controlId": "5.22",
+      "controlTitle": "Monitoring, review and change management of supplier services",
+      "evidence_used": "Note from Sandra: \"There are no formal IT security requirements in any of our supplier contracts that I know of. The subcontractors don't really have access to our systems anyway.\"",
+      "rationale": "The evidence indicates that there are no formal IT security requirements in any of the supplier contracts, which demonstrates a lack of oversight in monitoring and managing supplier information security practices. Furthermore, Sandra's note highlights uncertainty about the security measures in place, such as the VPN status for Remote Desktop access, indicating that proper change management processes are not followed.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:57:10.527Z",
+      "clause": "5",
+      "controlId": "5.23",
+      "controlTitle": "Information security for use of cloud services",
+      "evidence_used": "The IT policy is outdated and states, 'This document sets out basic IT rules for all Redrock staff.' Also, Sandra notes that there are no formal IT security requirements in any of our supplier contracts that I know of.",
+      "rationale": "The organization has established an IT policy that outlines basic IT rules, but it lacks comprehensive documentation on the management of cloud services, specifically regarding security controls and formal processes for procurement and exit strategies. Additionally, there are concerns regarding the lack of enforced two-factor authentication and potential security weaknesses in remote access configurations.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:57:13.800Z",
+      "clause": "5",
+      "controlId": "5.24",
+      "controlTitle": "Information security incident management planning and preparation",
+      "evidence_used": "The IT policy handout hasn't been updated. We hand them the 2020 version. Should probably update it. — Sandra 2024",
+      "rationale": "The organization has demonstrated some level of incident management planning and preparation through ongoing communications regarding security incidents. However, there is a lack of formalized documentation specifically outlining incident management processes, roles, and responsibilities. The IT policy is outdated and does not reflect current security requirements, indicating a gap in the preparation aspect.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:57:17.056Z",
+      "clause": "5",
+      "controlId": "5.25",
+      "controlTitle": "Assessment and decision on information security events",
+      "evidence_used": "Steve says we need to enable two-factor for all Xero users. Can you log in to Xero admin and do that?",
+      "rationale": "The organization has assessed the information security event related to an attempted unauthorized access to an account in Xero, and actions were taken, such as changing the password and enabling 2FA for a specific user. However, there is no evidence that the 2FA was enforced for all users in Xero, indicating that the control is not fully implemented across the organization.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:57:19.692Z",
+      "clause": "5",
+      "controlId": "5.26",
+      "controlTitle": "Response to information security incidents",
+      "evidence_used": "We've enabled 2FA on Rachel's account and I'd recommend enabling it for all Xero users.",
+      "rationale": "While there are documented procedures for responding to information security incidents, such as resetting passwords and enabling two-factor authentication (2FA) after a security incident, there is no formal documentation that confirms 2FA has been enforced for all Xero users. Additionally, the organization has acknowledged the need to update their IT policy and enhance their security measures, indicating that not all aspects of the incident response process are fully formalized.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:57:24.041Z",
+      "clause": "5",
+      "controlId": "5.27",
+      "controlTitle": "Learning from information security incidents",
+      "evidence_used": "Steve says we need to enable two-factor for all Xero users.",
+      "rationale": "The evidence implies that knowledge gained from the incident involving the Xero login attempt prompted recommendations such as enabling 2FA for all users, yet there is no confirmation that this recommendation was fully implemented. Additionally, while there are communications regarding the incidents, there is insufficient documentation demonstrating a systematic approach to learning from these incidents across the organization.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:57:28.103Z",
+      "clause": "5",
+      "controlId": "5.28",
+      "controlTitle": "Collection of evidence",
+      "evidence_used": "Note from Sandra: \"The IT policy handout hasn't been updated. We hand them the 2020 version. Should probably update it.\"",
+      "rationale": "The evidence provided includes several security incidents and discussions about evidence collection but does not indicate the existence of formal procedures for the identification, collection, acquisition, and preservation of evidence. Specifically, notes from Sandra indicate an absence of updated IT policies and a lack of formal IT security requirements in supplier contracts.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:57:31.642Z",
+      "clause": "5",
+      "controlId": "5.29",
+      "controlTitle": "Information security during disruption",
+      "evidence_used": "Note from Sandra: \"There are no formal IT security requirements in any of our supplier contracts that I know of. The subcontractors don't really have access to our systems anyway.\"",
+      "rationale": "The organization's documentation indicates a lack of formal IT security requirements in supplier contracts, and there is no documented plan to maintain information security during disruptions. Additionally, the presence of shared credentials and outdated IT policies highlights inadequate measures to ensure information security during potential disruptions.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:57:34.130Z",
+      "clause": "5",
+      "controlId": "5.30",
+      "controlTitle": "ICT readiness for business continuity",
+      "evidence_used": "Note from Sandra: \"There are no formal IT security requirements in any of our supplier contracts that I know of.\"",
+      "rationale": "The evidence indicates a lack of formal IT security requirements in supplier contracts, which is essential for ICT readiness in business continuity. Additionally, there is no clear evidence of regular testing or maintenance of the ICT systems, and the IT policy has not been updated since March 2020, reflecting a gap in established procedures.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:57:36.827Z",
+      "clause": "5",
+      "controlId": "5.31",
+      "controlTitle": "Legal, statutory, regulatory and contractual requirements",
+      "evidence_used": "Note from Sandra: 'There are no formal IT security requirements in any of our supplier contracts that I know of.'",
+      "rationale": "The evidence indicates a lack of formal identification and documentation of legal, statutory, regulatory, and contractual requirements related to information security. Sandra notes that 'There are no formal IT security requirements in any of our supplier contracts' and the IT policy has not been updated since 2020, which suggests deficiencies in meeting required guidelines.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:57:39.666Z",
+      "clause": "5",
+      "controlId": "5.32",
+      "controlTitle": "Intellectual property rights",
+      "evidence_used": "Note from Sandra: \"There are no formal IT security requirements in any of our supplier contracts that I know of. The subcontractors don't really have access to our systems anyway.\"",
+      "rationale": "The evidence indicates that necessary procedures for protecting intellectual property rights are not properly implemented or formalized. Specifically, there is no indication of documented procedures related to intellectual property protection in the context of supplier/subcontractor contracts or existing IT policies, which could jeopardize this vital aspect of compliance.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:57:42.522Z",
+      "clause": "5",
+      "controlId": "5.33",
+      "controlTitle": "Protection of records",
+      "evidence_used": "Handwritten note: \"S:\\ drive — username: redrock_shared / password: Redrock2020! Use this if you can't log in with your own account. — Sandra\"",
+      "rationale": "The evidence presents a potential vulnerability as passwords are shared among users, and a shared password note was found, indicating a lack of control over access to records. Additionally, the absence of confirmed implementation for two-factor authentication for all users, despite recommendations from IT, further demonstrates a failure to fully protect records from unauthorized access.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:57:44.952Z",
+      "clause": "5",
+      "controlId": "5.34",
+      "controlTitle": "Privacy and protection of personal identifiable information (PII)",
+      "evidence_used": "Note from Sandra: 'The IT policy handout hasn't been updated. We hand them the 2020 version. Should probably update it. — Sandra 2024'",
+      "rationale": "The evidence indicates a lack of updated policies and insufficient security protocols concerning the protection of personal identifiable information (PII). Specifically, there is no formal IT security requirement in supplier contracts, and the organization admits to not updating its IT policy or implementing adequate measures such as two-factor authentication across all systems that handle PII.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:57:47.309Z",
+      "clause": "5",
+      "controlId": "5.35",
+      "controlTitle": "Independent review of information security",
+      "evidence_used": "Mark asked me to 'update the IT policy' for the tender we're bidding on. I've dug this out — it's the original from 2020.",
+      "rationale": "The evidence indicates a lack of a structured and independent review process for information security practices. For instance, the IT policy used is outdated (from 2020) and has not been updated as suggested by the author. Additionally, there is no evidence of regular independent audits or reviews of security incidents beyond reactive measures.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:57:50.161Z",
+      "clause": "5",
+      "controlId": "5.36",
+      "controlTitle": "Compliance with policies, rules and standards for information security",
+      "evidence_used": "The IT policy handout hasn't been updated. We hand them the 2020 version. Should probably update it. — Sandra 2024",
+      "rationale": "The evidence indicates that the IT policy from 2020 is outdated and has not been revised or consistently enforced, as noted by Sandra's comments about the need for updates and the use of old documentation. Furthermore, there is no formal review process established for ensuring compliance with policies and procedures as required in the control. However, there are indications of some adherence to security practices, such as the activation of two-factor authentication following a security incident.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:57:54.078Z",
+      "clause": "5",
+      "controlId": "5.37",
+      "controlTitle": "Documented operating procedures",
+      "evidence_used": "The IT policy from March 2020 is the only documented operating procedure provided, and there is a note indicating, 'Not sure what else we're supposed to have.'",
+      "rationale": "The organization has documented an IT policy; however, it is from 2020 and has not been updated despite there being indications that it needs to be. Additionally, staff onboarding documents reference giving new employees an outdated IT policy without a clear procedure for review and update.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:57:56.569Z",
+      "clause": "6",
+      "controlId": "6.1",
+      "controlTitle": "Screening",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The evidence lacks any formal background verification process for personnel, which is a critical requirement of control 6.1. The onboarding checklist and IT policy indicate that while password sharing is prohibited, there is no mention of background checks or verification processes prior to employment.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:57:58.980Z",
+      "clause": "6",
+      "controlId": "6.2",
+      "controlTitle": "Terms and conditions of employment",
+      "evidence_used": "Note from Sandra: 'There are no formal IT security requirements in any of our supplier contracts that I know of.'",
+      "rationale": "The provided evidence indicates that there are no formal IT security requirements included in the employment contractual agreements. Additionally, the IT policy is outdated and does not explicitly state the personnel's and the organization's responsibilities for information security as required by the control.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:58:01.982Z",
+      "clause": "6",
+      "controlId": "6.3",
+      "controlTitle": "Information security awareness, education and training",
+      "evidence_used": "The IT policy handout hasn't been updated. We hand them the 2020 version. Should probably update it. — Sandra 2024",
+      "rationale": "The evidence indicates that the IT policy provided to staff is outdated, being from 2020, and explicitly states that 'the IT policy handout hasn't been updated' which shows that personnel are not receiving appropriate information security training and updates. Additionally, there is a lack of formal IT security requirements in supplier contracts and a noted absence of enforcing two-factor authentication for all users, which reflects inadequate control implementation.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:58:03.820Z",
+      "clause": "6",
+      "controlId": "6.4",
+      "controlTitle": "Disciplinary process",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided documents do not reference a formal disciplinary process related to information security policy violations. There is also no indication of policies or procedures explicitly addressing disciplinary actions for such violations.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:58:06.310Z",
+      "clause": "6",
+      "controlId": "6.5",
+      "controlTitle": "Responsibilities after termination or change of employment",
+      "evidence_used": "Note from Sandra: 'The IT policy handout hasn't been updated. We hand them the 2020 version. Should probably update it.'",
+      "rationale": "The evidence indicates a lack of documentation and enforcement of post-employment responsibilities. Specifically, the IT policy has not been updated since 2020, and there are no formal IT security requirements in supplier contracts, which implies that security responsibilities after termination are not formally defined or communicated.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:58:08.486Z",
+      "clause": "6",
+      "controlId": "6.6",
+      "controlTitle": "Confidentiality or non-disclosure agreements",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided documents do not contain any evidence or references related to confidentiality or non-disclosure agreements. Without any mention of such agreements, it is not possible to assess compliance with the control requirement.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:58:12.251Z",
+      "clause": "6",
+      "controlId": "6.7",
+      "controlTitle": "Remote working",
+      "evidence_used": "Steve mentioned something once about RDP not being very secure. He said something about adding a VPN. Not sure if anything was done about that. I should ask him.",
+      "rationale": "The organization has measures in place for remote access through Windows Remote Desktop Services, allowing staff to access shared drives. However, there is no evidence of a secure implementation, such as a VPN, and the IT policy is outdated. Additionally, staff have shared credentials for accessing resources, which poses a security risk.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:58:15.440Z",
+      "clause": "6",
+      "controlId": "6.8",
+      "controlTitle": "Information security event reporting",
+      "evidence_used": "Steve mentioned something once about RDP not being very secure. He said something about adding a VPN. Not sure if anything was done about that.",
+      "rationale": "The organization has mechanisms for reporting security incidents as evidenced by multiple email communications regarding security issues, such as phishing attempts and unauthorized logins. However, the evidence does not show a formal, documented procedure for event reporting or the enforcement of security measures like two-factor authentication for all users.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:58:18.116Z",
+      "clause": "7",
+      "controlId": "7.1",
+      "controlTitle": "Physical security perimeters",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The evidence provided does not address the requirements of the control related to physical security perimeters. There are no documented policies, procedures, or communications regarding the establishment or maintenance of security perimeters within the organization's documents.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:58:20.076Z",
+      "clause": "7",
+      "controlId": "7.2",
+      "controlTitle": "Physical entry",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The evidence provided does not address the topic of physical entry controls and access points. There is no mention of entry controls for secure areas or procedures for protecting physical access within the organization's documentation.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:58:23.875Z",
+      "clause": "7",
+      "controlId": "7.3",
+      "controlTitle": "Securing offices, rooms and facilities",
+      "evidence_used": "Handwritten note: \"S:\\ drive — username: redrock_shared / password: Redrock2020! Use this if you can't log in with your own account. — Sandra\"",
+      "rationale": "The evidence provided indicates that physical security measures for offices, rooms, and facilities are not properly implemented. For example, there are notes indicating that there are no formal IT security requirements in supplier contracts and password sharing is noted with a shared account, which poses a risk to physical security protocols.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:58:26.773Z",
+      "clause": "7",
+      "controlId": "7.4",
+      "controlTitle": "Physical security monitoring",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided evidence indicates that there are significant gaps in the implementation of physical security monitoring. Specifically, there is no documented evidence of continuous monitoring for unauthorized physical access, and the emails suggest that staff members may not be fully informed or trained about the need for security measures like two-factor authentication, which is a part of physical security protocols.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:58:29.850Z",
+      "clause": "7",
+      "controlId": "7.5",
+      "controlTitle": "Protecting against physical and environmental threats",
+      "evidence_used": "The NAS is on-site. If the office burnt down, the backup would be there too.",
+      "rationale": "The evidence indicates that physical and environmental threats are not adequately addressed, particularly regarding the backup of critical data. The current setup has the NAS on-site, meaning that if a natural disaster occurred, the backup would also be lost, indicating a lack of offsite storage solutions. Additionally, there is uncertainty about whether the backup actually works, as it has not been verified.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:58:31.786Z",
+      "clause": "7",
+      "controlId": "7.6",
+      "controlTitle": "Working in secure areas",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided evidence does not contain any relevant information that directly addresses the control requirement for working in secure areas. There is no mention of security measures specifically for secure areas, nor any associated documentation that discusses this control.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:58:34.697Z",
+      "clause": "7",
+      "controlId": "7.7",
+      "controlTitle": "Clear desk and clear screen",
+      "evidence_used": "6. Lock your computer when you leave your desk.",
+      "rationale": "The IT policy outlines the requirement for staff to lock their computers when leaving their desks, which is a key aspect of 'clear desk and clear screen' procedures. However, there is no explicit mention of procedures for clear desk rules for papers and removable storage media, nor is there evidence of enforcement or auditing of these practices.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:58:39.844Z",
+      "clause": "7",
+      "controlId": "7.8",
+      "controlTitle": "Equipment siting and protection",
+      "evidence_used": "Laptops should not be left in cars overnight.",
+      "rationale": "The evidence indicates that equipment is in place and has basic security measures, such as the IT policy outlining that laptops should not be left in cars overnight. However, there is no detailed information about protections in place for the laptops or how their physical security is ensured, leaving significant gaps in information.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:58:44.647Z",
+      "clause": "7",
+      "controlId": "7.9",
+      "controlTitle": "Security of assets off-premises",
+      "evidence_used": "No evidence 2FA was enforced for Xero users",
+      "rationale": "The evidence indicates that multi-factor authentication (MFA) has not been enforced for Xero users despite a recommendation to do so. Furthermore, there is indication that critical security updates and proper remote access procedures may not have been fully implemented or verified, as seen in the notes regarding remote desktop security.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:58:47.264Z",
+      "clause": "7",
+      "controlId": "7.10",
+      "controlTitle": "Storage media",
+      "evidence_used": "Handwritten note: \"S:\\ drive — username: redrock_shared / password: Redrock2020! Use this if you can't log in with your own account. — Sandra\"",
+      "rationale": "The evidence indicates poor management of storage media, including potential security weaknesses like the use of shared account credentials. Specifically, the handwritten note indicating password sharing shows a lack of adherence to secure handling and disposal practices for access to stored data.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:58:50.611Z",
+      "clause": "7",
+      "controlId": "7.11",
+      "controlTitle": "Supporting utilities",
+      "evidence_used": "The NAS is on-site. If the office burnt down, the backup would be there too.",
+      "rationale": "The evidence reveals that the organization's backup solution is on-site and does not provide sufficient protection against power failures or other disruptions, explicitly noted by the absence of offsite backups or disaster recovery plans. Additionally, the IT policy and staff onboarding checklist do not address the need for continuity in supporting utilities, such as power and internet failures.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:58:53.250Z",
+      "clause": "7",
+      "controlId": "7.12",
+      "controlTitle": "Cabling security",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The evidence provided does not include any information related to cabling security or measures taken to protect cables from interception, interference, or damage. Consequently, I cannot assess the compliance for this control as there are no references addressing cabling security.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:58:56.457Z",
+      "clause": "7",
+      "controlId": "7.13",
+      "controlTitle": "Equipment maintenance",
+      "evidence_used": "Note from Sandra Budd: 'The IT policy handout hasn't been updated. We hand them the 2020 version. Should probably update it.'",
+      "rationale": "The evidence shows that while there is an existing IT policy outlining basic IT rules, it is outdated (dated March 2020) and lacks specifics about equipment maintenance procedures. Additionally, documents indicate that there are no formal IT security requirements in supplier contracts and that backup procedures have not been verified, suggesting insufficient maintenance practices for IT equipment.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:58:58.402Z",
+      "clause": "7",
+      "controlId": "7.14",
+      "controlTitle": "Secure disposal or re-use of equipment",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The evidence provided does not contain any information specifically addressing the secure disposal or re-use of equipment as required by the control. There are no documented procedures or references to the verification of sensitive data removal or secure overwriting prior to disposal or re-use of devices.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:59:01.003Z",
+      "clause": "8",
+      "controlId": "8.1",
+      "controlTitle": "User endpoint devices",
+      "evidence_used": "\"All staff must use their own login. Do not share passwords.\" and \"I've never personally verified the backups work.\"",
+      "rationale": "The organization has established an IT policy that emphasizes the importance of using personal logins and not sharing passwords, which indicates some level of implementation. However, there is significant uncertainty regarding the security of user endpoint devices, with notes mentioning potential issues such as unsecured installations and the lack of verified backing processes, indicating that not all aspects of the control are fully implemented.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:59:03.413Z",
+      "clause": "8",
+      "controlId": "8.2",
+      "controlTitle": "Privileged access rights",
+      "evidence_used": "Handwritten note: \"S:\\ drive — username: redrock_shared / password: Redrock2020! Use this if you can't log in with your own account. — Sandra\"",
+      "rationale": "The evidence indicates that password sharing is occurring within the organization, as evidenced by the handwritten note found in Sandra's desk drawer detailing shared login credentials for the S:\\",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:59:05.930Z",
+      "clause": "8",
+      "controlId": "8.3",
+      "controlTitle": "Information access restriction",
+      "evidence_used": "Handwritten note: 'S:\\ drive — username: redrock_shared / password: Redrock2020! Use this if you can't log in with your own account. — Sandra'",
+      "rationale": "The evidence demonstrates multiple issues related to access control, including the discovery of a shared account credential among staff, which violates the principle of personal login usage stated in the IT policy. Furthermore, there is no clear documentation or implementation of two-factor authentication for all users after an identified security incident, as indicated by emails regarding the Xero incident.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:59:08.538Z",
+      "clause": "8",
+      "controlId": "8.4",
+      "controlTitle": "Access to source code",
+      "evidence_used": "The boys on site sometimes install things themselves (games, random utilities). I've asked Datafix to do a full audit but they haven't got back to me on pricing.",
+      "rationale": "The control requirement for managing access to source code and development tools is not clearly implemented. Evidence suggests that staff may install unauthorized software on their machines, and there's no mention of defined access controls or procedures for source code management. Additionally, the shared account credential raises significant security concerns regarding access control.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:59:11.031Z",
+      "clause": "8",
+      "controlId": "8.5",
+      "controlTitle": "Secure authentication",
+      "evidence_used": "Steve says we need to enable two-factor for all Xero users. Can you log in to Xero admin and do that?",
+      "rationale": "The evidence indicates that there is some implementation of secure authentication methods, such as the usage of passwords and enabling two-factor authentication (2FA) for individual users. However, there is no documented enforcement of 2FA for all users, and shared account credentials raise concerns about overall compliance with secure authentication practices.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:59:13.804Z",
+      "clause": "8",
+      "controlId": "8.6",
+      "controlTitle": "Capacity management",
+      "evidence_used": "Honestly I'm not sure what's on each computer or what software is installed. The boys on site sometimes install things themselves (games, random utilities).",
+      "rationale": "The organization does not have a clear capacity management process in place. Evidence shows that there is a lack of monitoring and adjustments to IT resources, as well as uncertainty regarding the security and effectiveness of backup solutions and whether all staff are following capacity management guidelines. The existing documentation indicates limited awareness and control over the installed resources and their management.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:59:16.518Z",
+      "clause": "8",
+      "controlId": "8.7",
+      "controlTitle": "Protection against malware",
+      "evidence_used": "Hi team, Just a heads up — a few of you have received emails pretending to be from me asking you to buy gift cards. This is a scam.",
+      "rationale": "The evidence indicates awareness of the need for protection against malware, such as Mark Redrock's email warning about phishing scams and the incident with Tim's laptop being checked for a possible virus. However, there is no comprehensive user awareness training documented and no consistent enforcement of security measures like two-factor authentication, which limits overall compliance.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:59:19.863Z",
+      "clause": "8",
+      "controlId": "8.8",
+      "controlTitle": "Management of technical vulnerabilities",
+      "evidence_used": "However I don't have admin access to Xero to do this globally — you'd need to ask your Xero admin (Mark?) to enforce it for all users.",
+      "rationale": "The organization has identified the need to address vulnerabilities, as seen in the email exchanges regarding the security incident with Xero and the subsequent recommendation to enable two-factor authentication (2FA). However, there is no evidence that 2FA was enforced for all Xero users, which shows a gap in the implementation of measures to mitigate vulnerabilities. Additionally, the IT policy has not been updated to reflect current security practices.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:59:24.049Z",
+      "clause": "8",
+      "controlId": "8.9",
+      "controlTitle": "Configuration management",
+      "evidence_used": "Sandra's notes indicate, 'I don't know what's on each computer or what software is installed' and 'I've asked Datafix to do a full audit but they haven't got back to me on pricing.'",
+      "rationale": "The evidence provided shows some configuration management practices, such as an IT policy in place and an understanding of the systems used. However, it indicates significant gaps, such as the uncertainty about software installed on devices and the lack of a formal audit of configurations, which are critical for thorough configuration management.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:59:26.531Z",
+      "clause": "8",
+      "controlId": "8.10",
+      "controlTitle": "Information deletion",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided evidence does not contain any information or documentation directly addressing the control requirement of information deletion when no longer required. Specifically, there are no procedures, policies, or evidence related to the handling or deletion of information within Redrock Construction Services.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:59:29.841Z",
+      "clause": "8",
+      "controlId": "8.11",
+      "controlTitle": "Data masking",
+      "evidence_used": "Handwritten note: \"S:\\ drive — username: redrock_shared / password: Redrock2020! Use this if you can't log in with your own account. — Sandra\"",
+      "rationale": "The collected evidence reveals that the organization has not implemented data masking in accordance with their policies, specifically with regard to the lack of two-factor authentication in Xero. Furthermore, a shared password was found, indicating a breach of secure access control practices.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:59:33.555Z",
+      "clause": "8",
+      "controlId": "8.12",
+      "controlTitle": "Data leakage prevention",
+      "evidence_used": "Note from Sandra: 'The IT policy handout hasn't been updated... Should probably update it. — Sandra 2024' and 'Handwritten note: \"S:\\ drive — username: redrock_shared / password: Redrock2020! Use this if you can't log in with your own account. — Sandra\"",
+      "rationale": "The evidence indicates that there are no formal IT security requirements in supplier contracts, and there is a shared account credential for accessing sensitive information, which contravenes data leakage prevention measures. Additionally, Sandra's note suggests uncertainty regarding the security of remote desktop services and the lack of a verified backup solution presents further risks.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:59:36.656Z",
+      "clause": "8",
+      "controlId": "8.13",
+      "controlTitle": "Information backup",
+      "evidence_used": "Last time I asked him he said 'yeah it should be fine.' I've never personally verified the backups work.",
+      "rationale": "Although there is mention of a backup procedure involving the NAS file server and expectations that cloud services handle backups, there is insufficient verification of the backup process effectiveness. The statement, 'I've never personally verified the backups work,' indicates a lack of testing, which is essential for compliance.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:59:38.734Z",
+      "clause": "8",
+      "controlId": "8.14",
+      "controlTitle": "Redundancy of information processing facilities",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided evidence does not mention redundancy measures or information processing facilities related to control ID 8.14. There is no documentation or notes that address the implementation of redundancy to meet availability requirements, making it impossible to evaluate compliance.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:59:41.768Z",
+      "clause": "8",
+      "controlId": "8.15",
+      "controlTitle": "Logging",
+      "evidence_used": "Note from Sandra: 'There are no formal IT security requirements in any of our supplier contracts that I know of.'",
+      "rationale": "The evidence indicates that the organization has not implemented the necessary logging and security measures as required by control ID 8.15. Specifically, Sandra Budd's note reveals that 'There's no formal IT security requirements in any of our supplier contracts that I know of' and the IT policy from 2020 does not refer to logs or incident handling procedures.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:59:44.274Z",
+      "clause": "8",
+      "controlId": "8.16",
+      "controlTitle": "Monitoring activities",
+      "evidence_used": "No evidence 2FA was enforced for Xero users",
+      "rationale": "The evidence indicates that there was a security incident related to a suspicious login attempt on the Xero accounting system, but it is clear that two-factor authentication (2FA) was not enforced for all users, which is critical for monitoring anomalous behavior. Additionally, there is no documented procedure reflecting ongoing monitoring for anomalous activities or incident response protocols that have been successfully implemented.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:59:47.003Z",
+      "clause": "8",
+      "controlId": "8.17",
+      "controlTitle": "Clock synchronization",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The evidence provided does not include any information regarding clock synchronization or how the organization's information processing systems maintain time accuracy. There are no documents or notes that address synchronization to approved time sources.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:59:49.965Z",
+      "clause": "8",
+      "controlId": "8.18",
+      "controlTitle": "Use of privileged utility programs",
+      "evidence_used": "The boys on site sometimes install things themselves (games, random utilities).",
+      "rationale": "The evidence indicates that there are no strict controls over the installation of utility programs, as Sandra mentions that staff sometimes install software themselves including 'games, random utilities.' Furthermore, the password sharing note reveals a lack of individual accountability for access to sensitive resources. This practice violates the requirement to restrict the use of privileged utility programs.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:59:52.742Z",
+      "clause": "8",
+      "controlId": "8.19",
+      "controlTitle": "Installation of software on operational systems",
+      "evidence_used": "Sandra's notes: 'The boys on site sometimes install things themselves (games, random utilities).'",
+      "rationale": "The evidence indicates that there are no formal procedures in place for managing software installation on operational systems, as noted by Sandra who expressed uncertainty about installed software and the lack of oversight on software installations by staff. Additionally, there is documentation indicating that staff sometimes install unauthorized software themselves, which is a significant security risk.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:59:56.033Z",
+      "clause": "8",
+      "controlId": "8.20",
+      "controlTitle": "Networks security",
+      "evidence_used": "The IT policy states 'All staff must use their own login. Do not share passwords.' However, a handwritten note found indicates shared account credentials, which suggests non-compliance with password practices.",
+      "rationale": "The organization has implemented some control measures such as having an IT policy that stipulates rules regarding the use of company computers and password sharing. However, there are significant gaps in overall network security management, such as the lack of formal IT security requirements for suppliers, uncertainties about the VPN usage, and the potential security issues with password sharing noted in the documentation.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:59:58.397Z",
+      "clause": "8",
+      "controlId": "8.21",
+      "controlTitle": "Security of network services",
+      "evidence_used": "Note from Sandra: \"There are no formal IT security requirements in any of our supplier contracts that I know of. The subcontractors don't really have access to our systems anyway.\"",
+      "rationale": "While the organization has a basic IT policy and has set up remote desktop access, there are significant gaps in security measures. For instance, there is no mention of formal IT security requirements in supplier contracts, and the IT policy is outdated, lacking critical current security practices like two-factor authentication. Additionally, the note on password sharing presents a significant security risk.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:00:01.569Z",
+      "clause": "8",
+      "controlId": "8.22",
+      "controlTitle": "Segregation of networks",
+      "evidence_used": "Handwritten note: \"S:\\ drive — username: redrock_shared / password: Redrock2020! Use this if you can't log in with your own account. — Sandra\"",
+      "rationale": "The provided evidence shows that there is a shared account credential for accessing the file server, which indicates a lack of proper network segregation and user authentication practices. Additionally, the note found about password sharing further confirms insecure practices that directly contradict the requirement for segregating networks for groups of information services and users.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:00:06.399Z",
+      "clause": "8",
+      "controlId": "8.23",
+      "controlTitle": "Web filtering",
+      "evidence_used": "2. Do not visit websites that are not work-related on company computers.",
+      "rationale": "The IT policy explicitly states that staff must not visit non-work-related websites on company computers, indicating some level of control over web filtering. However, there is insufficient information regarding the implementation of web filtering technology or ongoing monitoring to reduce exposure to malicious content, which leaves gaps in ensuring complete compliance.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:00:10.909Z",
+      "clause": "8",
+      "controlId": "8.24",
+      "controlTitle": "Use of cryptography",
+      "evidence_used": "we need to enable two-factor for all Xero users. Can you log in to Xero admin and do that?",
+      "rationale": "The evidence indicates that two-factor authentication (2FA) was recommended but not enforced for all Xero users, demonstrating a lack of complete implementation of cryptographic protections. Furthermore, the organization's IT policy from 2020 does not address cryptographic key management or the effective use of cryptography comprehensively and lacks updates.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:00:13.815Z",
+      "clause": "8",
+      "controlId": "8.25",
+      "controlTitle": "Secure development life cycle",
+      "evidence_used": "The IT policy handout hasn't been updated. We hand them the 2020 version.",
+      "rationale": "The evidence indicates a lack of formal rules for secure software development practices. The IT policy is outdated and does not encompass guidelines for secure development, and the mention of staff installing software without oversight further highlights this deficiency.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:00:17.159Z",
+      "clause": "8",
+      "controlId": "8.26",
+      "controlTitle": "Application security requirements",
+      "evidence_used": "Note from Sandra: 'The IT policy handout hasn't been updated. We hand them the 2020 version. Should probably update it. — Sandra 2024'",
+      "rationale": "The evidence indicates that there are no formal IT security requirements in any of the supplier contracts, and the IT policy has not been updated since 2020. Furthermore, Sandra mentions that the IT policy handout given to new staff is outdated, suggesting a lack of proper specification and approval for security requirements during the application development or acquisition process.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:00:20.666Z",
+      "clause": "8",
+      "controlId": "8.27",
+      "controlTitle": "Secure system architecture and engineering principles",
+      "evidence_used": "The IT policy handout hasn't been updated. We hand them the 2020 version. Should probably update it. — Sandra 2024",
+      "rationale": "There are some documented procedures regarding IT policy and security practices, such as a password policy and reminders for staff to keep Windows updated. However, the IT policy is outdated (from 2020), and there is inconsistent application of the security measures, including a lack of enforced two-factor authentication for Xero users as highlighted in the email communications.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:00:30.496Z",
+      "clause": "8",
+      "controlId": "8.28",
+      "controlTitle": "Secure coding",
+      "evidence_used": "Sandra's notes: 'The boys on site sometimes install things themselves (games, random utilities).'",
+      "rationale": "The evidence shows that secure coding principles are not being systematically applied in software development at Redrock Construction Services. Staff members have the autonomy to install software on their machines without oversight, indicating a lack of formal secure coding practices. Additionally, the IT policy from 2020 does not address secure coding or provide guidelines for software development.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:00:34.185Z",
+      "clause": "8",
+      "controlId": "8.29",
+      "controlTitle": "Security testing in development and acceptance",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The evidence indicates that while there is an IT policy in place, it does not specifically include security testing processes defined for development and acceptance phases. Additionally, there is evidence suggesting a lack of understanding and implementation of security measures, such as uncertainty about VPN usage and the need for 2FA that has not been enforced across all users.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:00:38.521Z",
+      "clause": "8",
+      "controlId": "8.30",
+      "controlTitle": "Outsourced development",
+      "evidence_used": "Note from Sandra: 'There are no formal IT security requirements in any of our supplier contracts that I know of.'",
+      "rationale": "The evidence indicates that there are no formal IT security requirements in supplier contracts, and the IT policy has not been updated since 2020, which means there is no proper direction, monitoring, or review of outsourced development activities. Additionally, reliance on informal communications regarding security practices highlights a lack of structured oversight.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:00:42.035Z",
+      "clause": "8",
+      "controlId": "8.31",
+      "controlTitle": "Separation of development, test and production environments",
+      "evidence_used": "Handwritten note: \"S:\\ drive — username: redrock_shared / password: Redrock2020! Use this if you can't log in with your own account. — Sandra\"",
+      "rationale": "The evidence indicates a lack of separation between development, testing, and production environments. Specifically, the presence of a shared account for file access ('redrock_shared') suggests that security measures for distinguishing these environments are not adequately implemented, as this could allow unauthorized access to production data.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:00:45.512Z",
+      "clause": "8",
+      "controlId": "8.32",
+      "controlTitle": "Change management",
+      "evidence_used": "Note from Sandra: 'The IT policy handout hasn't been updated. We hand them the 2020 version. Should probably update it. — Sandra 2024'",
+      "rationale": "The evidence indicates that there are no formal IT security requirements in any of the supplier contracts, and key aspects of change management appear to be overlooked, such as the lack of documented procedures for IT changes and inconsistent practices among staff. For instance, Sandra noted, 'The IT policy handout hasn't been updated. We hand them the 2020 version,' indicating outdated practices.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:00:48.615Z",
+      "clause": "8",
+      "controlId": "8.33",
+      "controlTitle": "Test information",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The evidence addresses the need for securing user accounts, particularly regarding the implementation of two-factor authentication (2FA). However, it is explicitly stated that 2FA was not enforced for all users, indicated by Steve Pham's recommendation and Sandra's subsequent note stating, 'I'd recommend enabling it for all Xero users,' which shows a lack of compliance with the control's requirements.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:00:52.187Z",
+      "clause": "8",
+      "controlId": "8.34",
+      "controlTitle": "Protection of information systems during audit testing",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided documents do not contain any information regarding the planning or agreement process for audit tests and assurance activities related to operational systems, nor do they indicate that an agreement has been made between the tester and management. Therefore, there is insufficient evidence to assess compliance with control ID 8.34.",
+      "status": "insufficient_evidence"
+    }
+  ]
+}
