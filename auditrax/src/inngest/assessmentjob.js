@@ -65,49 +65,22 @@ async function assessControl(control, evidenceChunks) {
   }
 
   // Open ai 
-//   const res = await fetch("https://api.openai.com/v1/chat/completions", {
-//     method: "POST",
-//     headers: {
-//       "Content-Type": "application/json",
-//       "Authorization": `Bearer ${process.env.OPENAI_API_KEY}`,
-//     },
-//     body: JSON.stringify({
-//       model: "gpt-4o-mini",
-//       messages: [
-//         {
-//           role: "system",
-//           content: "You are an ISO/IEC 27001:2022 compliance auditor. You respond only with valid JSON, no extra text.",
-//         },
-//         {
-//           role: "user",
-//           content: `Assess whether the organization meets the following control requirement based solely on the evidence provided.
-
-// CONTROL ID: ${control.id}
-// CONTROL TITLE: ${control.title}
-// CONTROL REQUIREMENT: ${control.description}
-
-// EVIDENCE FROM ORGANIZATION'S DOCUMENTS:
-// ${evidence || "No relevant evidence found."}
-
-// Respond ONLY with a JSON object in this exact format:
-// {
-//   "status": "compliant" | "partially_compliant" | "non_compliant" | "insufficient_evidence",
-//   "rationale": "Brief explanation of your decision based on the evidence",
-//   "evidence_used": "Direct quote or reference from the evidence that supports your decision"
-// }`,
-//         },
-//       ],
-//       response_format: { type: "json_object" },
-//     }),
-//   });
-
-//   const data = await res.json();
-//   return JSON.parse(data.choices[0].message.content);
-
-const prompt = `
-You are an ISO/IEC 27001:2022 compliance auditor.
-
-Your task is to assess whether the organization meets the following control requirement based solely on the evidence provided.
+  const res = await fetch("https://api.openai.com/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${process.env.OPENAI_API_KEY}`,
+    },
+    body: JSON.stringify({
+      model: "gpt-4o-mini",
+      messages: [
+        {
+          role: "system",
+          content: "You are an ISO/IEC 27001:2022 compliance auditor. You respond only with valid JSON, no extra text.",
+        },
+        {
+          role: "user",
+          content: `You are an ISO/IEC 27001:2022 compliance auditor assessing a single control.
 
 CONTROL ID: ${control.id}
 CONTROL TITLE: ${control.title}
@@ -116,33 +89,74 @@ CONTROL REQUIREMENT: ${control.description}
 EVIDENCE FROM ORGANIZATION'S DOCUMENTS:
 ${evidence || "No relevant evidence found."}
 
-Based on the evidence above, determine compliance status. Respond ONLY with a JSON object in this exact format:
+---
+
+CRITICAL DISTINCTION — read carefully before deciding:
+
+- "insufficient_evidence": The documents provided contain NO relevant information about this control topic. The topic is simply not addressed anywhere in the retrieved evidence. Use this when you cannot make any assessment because the evidence is silent on the matter.
+
+- "non_compliant": The evidence DOES address this control topic, but clearly shows the control is NOT implemented (e.g. a policy explicitly states something is not done, a log shows a procedure being bypassed, or an internal message confirms absence of a control).
+
+- "partially_compliant": The evidence addresses this control and shows SOME implementation, but aspects are missing, informal, inconsistent, or not fully verified.
+
+- "compliant": The evidence clearly and consistently shows the control is fully implemented with documented procedures, assigned ownership, and verification.
+
+RULE: If the retrieved evidence chunks do not mention the topic of this control at all, you MUST return "insufficient_evidence" — do not infer non-compliance from silence.
+
+Respond ONLY with this JSON object, no other text:
 {
-  "status": "compliant" | "partially_compliant" | "non_compliant",
-  "rationale": "Brief explanation of your decision based on the evidence",
-  "evidence_used": "Direct quote or reference from the evidence that supports your decision"
-}
-
-Rules:
-- Use "insufficient_evidence" if the documents don't address this control at all
-- Use "partially_compliant" if some but not all aspects of the control are addressed
-- Base your assessment ONLY on the provided evidence, not assumptions
-- Keep rationale concise (2-3 sentences max)
-`;
-
-  const res = await fetch("http://localhost:11434/api/generate", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: "llama3.2",
-      prompt,
-      stream: false,
-      format: "json",
+  "status": "compliant" | "partially_compliant" | "non_compliant" | "insufficient_evidence",
+  "rationale": "2-3 sentences explaining your decision referencing specific evidence",
+  "evidence_used": "Exact quote or phrase from the evidence that most supports your decision, or 'No relevant evidence found' if insufficient"
+}`,
+        },
+      ],
+      response_format: { type: "json_object" },
     }),
   });
 
-    const data = await res.json();
-    return JSON.parse(data.response); // Ollama returns data.response, not data.choices
+  const data = await res.json();
+  return JSON.parse(data.choices[0].message.content);
+
+// const prompt = `
+// You are an ISO/IEC 27001:2022 compliance auditor.
+
+// Your task is to assess whether the organization meets the following control requirement based solely on the evidence provided.
+
+// CONTROL ID: ${control.id}
+// CONTROL TITLE: ${control.title}
+// CONTROL REQUIREMENT: ${control.description}
+
+// EVIDENCE FROM ORGANIZATION'S DOCUMENTS:
+// ${evidence || "No relevant evidence found."}
+
+// Based on the evidence above, determine compliance status. Respond ONLY with a JSON object in this exact format:
+// {
+//   "status": "compliant" | "partially_compliant" | "non_compliant",
+//   "rationale": "Brief explanation of your decision based on the evidence",
+//   "evidence_used": "Direct quote or reference from the evidence that supports your decision"
+// }
+
+// Rules:
+// - Use "insufficient_evidence" if the documents don't address this control at all
+// - Use "partially_compliant" if some but not all aspects of the control are addressed
+// - Base your assessment ONLY on the provided evidence, not assumptions
+// - Keep rationale concise (2-3 sentences max)
+// `;
+
+//   const res = await fetch("http://localhost:11434/api/generate", {
+//     method: "POST",
+//     headers: { "Content-Type": "application/json" },
+//     body: JSON.stringify({
+//       model: "llama3.2",
+//       prompt,
+//       stream: false,
+//       format: "json",
+//     }),
+//   });
+
+//     const data = await res.json();
+//     return JSON.parse(data.response); // Ollama returns data.response, not data.choices
 
 }
 

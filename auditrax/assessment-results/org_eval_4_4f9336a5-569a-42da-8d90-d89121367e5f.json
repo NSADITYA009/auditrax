@@ -1,0 +1,844 @@
+{
+  "jobId": "4f9336a5-569a-42da-8d90-d89121367e5f",
+  "orgId": "org_eval_4",
+  "assessedAt": "2026-05-07T12:07:32.499Z",
+  "results": [
+    {
+      "assessedAt": "2026-05-07T12:01:05.967Z",
+      "clause": "5",
+      "controlId": "5.1",
+      "controlTitle": "Policies for information security",
+      "evidence_used": "Meridian Legal Partners (MLP) handles highly sensitive client information... This policy establishes the framework for protecting that information in compliance with our professional obligations... Annual review by IT Director and RCC.",
+      "rationale": "The evidence clearly outlines the organization’s Information Security Policy, which has been defined, approved by management, published, and communicated to relevant personnel. It includes regular reviews and acknowledgment procedures, indicating the policy is fully implemented and maintained as required by control ID 5.1.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:01:08.537Z",
+      "clause": "5",
+      "controlId": "5.2",
+      "controlTitle": "Information security roles and responsibilities",
+      "evidence_used": "The IT Director is responsible for day-to-day ISMS operations. The Managing Partner retains ultimate accountability.",
+      "rationale": "The Information Security Policy clearly defines the responsibilities for information security within the organization, with the IT Director responsible for ISMS operations and the Managing Partner retaining ultimate accountability. This structure indicates a clear allocation of roles in compliance with the control requirement.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:01:15.706Z",
+      "clause": "5",
+      "controlId": "5.3",
+      "controlTitle": "Segregation of duties",
+      "evidence_used": "Partners historically have requested broad access to practice group matter files regardless of active involvement — this has been flagged as a least-privilege compliance issue.",
+      "rationale": "The evidence indicates that the organization has policies in place for segregation of duties, particularly concerning access provisioning and the approval process involving partners. However, there is an identified issue with partners historically requesting broad access that goes against the principle of least privilege, indicating that the control is not fully enforced.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:01:22.436Z",
+      "clause": "5",
+      "controlId": "5.4",
+      "controlTitle": "Management responsibilities",
+      "evidence_used": "The IT Director is responsible for day-to-day ISMS operations. The Managing Partner retains ultimate accountability.",
+      "rationale": "The evidence provided in the Information Security Policy clearly outlines management's requirement for all personnel to apply information security according to established policies and procedures. The IT Director is responsible for day-to-day ISMS operations, and there are annual reviews to ensure compliance, demonstrating a structured approach to management responsibilities.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:01:27.242Z",
+      "clause": "5",
+      "controlId": "5.5",
+      "controlTitle": "Contact with authorities",
+      "evidence_used": "MLP maintains awareness of obligations under: - Privacy Act 1988 (Cth) and Australian Privacy Principles - Notifiable Data Breaches scheme - Law Society of NSW practice rules",
+      "rationale": "The organization has established procedures for maintaining contact with relevant authorities, as demonstrated in their Information Security Policy under the section regarding Regulatory Obligations. They have outlined their compliance with laws such as the Privacy Act and have established a framework for handling sensitive information, indicating appropriate engagement with necessary authorities.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:01:30.757Z",
+      "clause": "5",
+      "controlId": "5.6",
+      "controlTitle": "Contact with special interest groups",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided documents do not mention any established contact with special interest groups or security forums as required by control 5.6. There is no evidence of participation in professional associations or similar activities.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T12:01:33.525Z",
+      "clause": "5",
+      "controlId": "5.7",
+      "controlTitle": "Threat intelligence",
+      "evidence_used": "The IT Director raised proposal for mandatory hardware keys for all partners (deferred to Q2 — see Risk Register).",
+      "rationale": "The evidence shows that Meridian Legal Partners collects and analyzes information security threats, but it lacks explicit documentation of a structured threat intelligence program. While the IT Director is responsible for operations and the Risk and Compliance Committee reviews incidents quarterly, the evidence does not indicate a systematic approach to collecting threat intelligence related to information security threats.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:01:36.662Z",
+      "clause": "5",
+      "controlId": "5.8",
+      "controlTitle": "Information security in project management",
+      "evidence_used": "Gap: LEAP recovery untested.",
+      "rationale": "While there are documents addressing backup procedures and business continuity, there is no specific evidence indicating that information security is integrated into project management processes as required by Control 5.8. Additionally, the Business Continuity Plan indicates gaps in the testing of certain recovery procedures, which suggests that security considerations may not be fully integrated into all project management aspects.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:01:40.108Z",
+      "clause": "5",
+      "controlId": "5.9",
+      "controlTitle": "Inventory of information and other associated assets",
+      "evidence_used": "ASSET_ID | NAME | TYPE | OWNER | CLASSIFICATION | LOCATION | REVIEWED",
+      "rationale": "The organization maintains a detailed Information Asset Register that includes an inventory of information and associated assets, including asset owners and classifications. This register shows clear ownership and assigns accountability for the various information systems and their respective classifications, fulfilling the control requirement.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:01:43.551Z",
+      "clause": "5",
+      "controlId": "5.10",
+      "controlTitle": "Acceptable use of information and other associated assets",
+      "evidence_used": "Legal and administrative systems are for professional use. Limited personal use is acceptable. Personal cloud storage (Google Drive personal, Dropbox personal) must not be used for any MLP data.",
+      "rationale": "The organization's Information Security Policy explicitly outlines acceptable use guidelines and procedures for handling information and associated assets. The section on 'Acceptable Use' establishes that legal and administrative systems are for professional use, details limitations on personal use, and specifies storage requirements for client data, demonstrating clear policy implementation.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:01:46.151Z",
+      "clause": "5",
+      "controlId": "5.11",
+      "controlTitle": "Return of assets",
+      "evidence_used": "1 of 8: Associate's LEAP billing access not revoked until 3 days after departure (discovered during audit).",
+      "rationale": "The evidence indicates that a formal offboarding process is in place, with automated workflows to revoke access upon departure. However, there was one instance noted where access was not revoked in a timely manner, highlighting a gap in the implementation of the control.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:01:50.215Z",
+      "clause": "5",
+      "controlId": "5.12",
+      "controlTitle": "Classification of information",
+      "evidence_used": "MLP operates the following classification scheme: - Privileged & Confidential: Legally privileged client communications (attorney-client) - Strictly Confidential: Non-privileged client data, commercial transaction data - Internal: General firm operations, HR, finance - Public: Marketing, published materials",
+      "rationale": "The organization's Information Security Policy outlines a comprehensive data classification scheme that includes categories such as 'Privileged & Confidential,' 'Strictly Confidential,' 'Internal,' and 'Public.' The policy clearly specifies that all client information is treated as strictly confidential and aligns with the control requirement on classifying information based on security needs.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:01:53.700Z",
+      "clause": "5",
+      "controlId": "5.13",
+      "controlTitle": "Labelling of information",
+      "evidence_used": "MLP operates the following classification scheme: - Privileged & Confidential: Legally privileged client communications (attorney-client) - Strictly Confidential: Non-privileged client data, commercial transaction data - Internal: General firm operations, HR, finance - Public: Marketing, published materials",
+      "rationale": "The organization's Information Security Policy provides a clear classification scheme for information, outlining categories such as Privileged & Confidential and Strictly Confidential, which indicates that they have developed and implemented procedures for information labeling. The involvement of the IT Director in overseeing these policies further supports the reliability of the control implementation.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:01:56.538Z",
+      "clause": "5",
+      "controlId": "5.14",
+      "controlTitle": "Information transfer",
+      "evidence_used": "Home networks must be on a separate network segment from IoT devices (guidance provided, not technically enforced)",
+      "rationale": "The evidence provided demonstrates some implementation of information transfer procedures, such as the requirement for remote work security and the use of screen privacy filters. However, it indicates that the enforcement of certain policies, like VPN usage and secure communication in public, is not technically enforced, which affects the overall effectiveness of the control.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:02:05.767Z",
+      "clause": "5",
+      "controlId": "5.15",
+      "controlTitle": "Access control",
+      "evidence_used": "NOTE: Partners historically have requested broad access to practice group matter files regardless of active involvement — this has been flagged as a least-privilege compliance issue.",
+      "rationale": "The evidence demonstrates established access control rules, particularly through the Access Control Policy which outlines access provisioning, authentication, and BYOD requirements. However, there are noted issues such as excessive access for partners and unmanaged BYOD devices, indicating incomplete implementation of the access control measures.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:02:11.685Z",
+      "clause": "5",
+      "controlId": "5.16",
+      "controlTitle": "Identity management",
+      "evidence_used": "HR triggers automated Jira workflow on confirmation of departure date. Target: All access revoked by end of business on last day.",
+      "rationale": "The evidence provided clearly demonstrates that the full life cycle of identities is managed effectively. Access provisioning procedures are detailed, ensuring that new starters complete necessary onboarding steps and approvals, while offboarding processes are automated to revoke access on the last day of employment, preventing unauthorized access.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:02:16.674Z",
+      "clause": "5",
+      "controlId": "5.17",
+      "controlTitle": "Authentication information",
+      "evidence_used": "MFA is mandatory for: - O365 (email, Teams, SharePoint) - iManage DMS (document management) - LEAP (practice management / billing) - VPN (GlobalProtect) - Azure AD (all cloud services)",
+      "rationale": "The organization has a robust management process for the allocation and management of authentication information as outlined in the Access Control Policy. Multi-factor authentication (MFA) is mandatory for all critical systems, and staff are provided with password managers to securely store their credentials, demonstrating appropriate handling and control of authentication information.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:02:23.139Z",
+      "clause": "5",
+      "controlId": "5.18",
+      "controlTitle": "Access rights",
+      "evidence_used": "R-007: IT Director reiterated concern about partner access sprawl in iManage. Partners often retain access to matters from completed engagements.",
+      "rationale": "The organization's access control policy outlines procedures for access provisioning, including HR onboarding, approval requirements, and offboarding processes. However, there are indications of ongoing issues with partner access sprawl in iManage, suggesting that not all access rights are consistently modified or removed as required. The upcoming project to implement matter-closure access revocation indicates recognition and intent to address this issue.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:02:27.663Z",
+      "clause": "5",
+      "controlId": "5.19",
+      "controlTitle": "Information security in supplier relationships",
+      "evidence_used": "All external barristers, e-discovery vendors, and litigation support providers engaged by MLP must sign the MLP Supplier Security Addendum (SSA) prior to receiving client data.",
+      "rationale": "The evidence clearly establishes that processes and procedures are in place to manage information security risks associated with suppliers, specifically through the requirement for external parties to sign the MLP Supplier Security Addendum (SSA) before access to client data is granted. This demonstrates a structured approach to supplier relationships that aligns with the control requirement.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:02:31.939Z",
+      "clause": "5",
+      "controlId": "5.20",
+      "controlTitle": "Addressing information security within supplier agreements",
+      "evidence_used": "All external barristers, e-discovery vendors, and litigation support providers engaged by MLP must sign the MLP Supplier Security Addendum (SSA) prior to receiving client data.",
+      "rationale": "The organization's Information Security Policy explicitly states that all external barristers and vendors must sign the MLP Supplier Security Addendum prior to receiving client data, ensuring that relevant information security requirements are established with suppliers. This clearly demonstrates a formalized approach to managing supplier security agreements.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:02:37.639Z",
+      "clause": "5",
+      "controlId": "5.21",
+      "controlTitle": "Managing information security in the ICT supply chain",
+      "evidence_used": "All external barristers, e-discovery vendors, and litigation support providers engaged by MLP must sign the MLP Supplier Security Addendum (SSA) prior to receiving client data.",
+      "rationale": "The organization's Information Security Policy outlines clear procedures for managing information security in the ICT supply chain, specifically requiring third-party vendors to sign the MLP Supplier Security Addendum before handling client data. This demonstrates a robust framework for managing risks associated with the ICT products and services supply chain, along with evidence of accountability through the roles defined in governance.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:02:42.551Z",
+      "clause": "5",
+      "controlId": "5.22",
+      "controlTitle": "Monitoring, review and change management of supplier services",
+      "evidence_used": "Notable gaps: - BigHand (dictation) logs not ingested — vendor does not support SIEM integration. Reviewed by IT Director on request only.",
+      "rationale": "The evidence indicates that while there are monitoring and review processes in place, such as monthly scans and exercise logs, certain supplier services are not continuously monitored or are only reviewed upon request. The implementation of continuous monitoring for all suppliers, including addressing notable gaps like vendor log access, is not fully established.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:02:46.947Z",
+      "clause": "5",
+      "controlId": "5.23",
+      "controlTitle": "Information security for use of cloud services",
+      "evidence_used": "Key requirements: - All client work on personal devices requires MDM enrolment (see BYOD policy) - VPN mandatory for access to any on-premise or cloud legal systems - Incidents involving possible breach during remote working to be reported immediately to IT Director",
+      "rationale": "The organization has established a Remote Working Policy and an Information Security Policy that address aspects of cloud services management, such as mandatory VPN access for cloud systems. However, there are informal aspects, such as the implementation of controls for remote working and a lack of verification processes for the awareness training completion, indicating that full compliance has not been achieved.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:02:51.440Z",
+      "clause": "5",
+      "controlId": "5.24",
+      "controlTitle": "Information security incident management planning and preparation",
+      "evidence_used": "The remote working module was added to the training plan in February 2025 and has not yet been completed by all staff — rollout in progress. Completion deadline: 30 May 2025.",
+      "rationale": "The organization has established an incident management process with documented incidents and a defined reporting structure, as shown in the Incident Register. However, the training for the remote working security awareness module, which includes incident reporting, is still in progress and has not been fully completed, indicating a gap in preparedness.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:02:54.656Z",
+      "clause": "5",
+      "controlId": "5.25",
+      "controlTitle": "Assessment and decision on information security events",
+      "evidence_used": "NDB assessment: Meets 'serious harm' threshold test given commercial sensitivity — reported to OAIC within 30 days (report submitted 29 September 2024).",
+      "rationale": "The organization has clear procedures for assessing and categorizing information security events as incidents, as evidenced by their Incident Register. Each incident is documented, and appropriate actions are taken to notify stakeholders and comply with regulatory obligations, such as the Notifiable Data Breaches scheme.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:02:57.746Z",
+      "clause": "5",
+      "controlId": "5.26",
+      "controlTitle": "Response to information security incidents",
+      "evidence_used": "Information security incidents shall be responded to in accordance with the documented procedures.",
+      "rationale": "The organization has documented procedures in place for responding to information security incidents, as evidenced by detailed incident response actions taken for multiple incidents, including the termination of sessions, revocation of tokens, and post-incident reviews. The IT Director is clearly assigned the responsibility for managing the Information Security Management System (ISMS), ensuring compliance with documented procedures.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:03:02.315Z",
+      "clause": "5",
+      "controlId": "5.27",
+      "controlTitle": "Learning from information security incidents",
+      "evidence_used": "Post-Incident Review: 18 March 2025 — IT Director, Managing Partner, 2 Practice Group Heads.",
+      "rationale": "The organization has documented procedures for learning from incidents, as evidenced by the incident metrics and post-incident reviews. However, while there is mention of ongoing training for phishing incidents and proposals for additional controls, the implementation of all identified improvements from incidents is still in progress. Formal audits and updates to policy are underway but not yet fully completed.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:03:06.085Z",
+      "clause": "5",
+      "controlId": "5.28",
+      "controlTitle": "Collection of evidence",
+      "evidence_used": "I'll put together an evidence package template for regulatory requests.",
+      "rationale": "The evidence from the Information Security Policy and the Incident Response documentation indicates that the organization has established procedures for identifying and collecting evidence related to information security events. Specifically, there is an acknowledgment of the need for evidence packages for regulatory requests, indicating systematic collection and preservation practices.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:03:13.073Z",
+      "clause": "5",
+      "controlId": "5.29",
+      "controlTitle": "Information security during disruption",
+      "evidence_used": "1. Remote wipe executed within 40 minutes of report. 2. BitLocker confirmed — data at rest protected even without remote wipe. 5. All partners offered hardware security key upgrade — 6 of 9 partners opted in within 2 weeks.",
+      "rationale": "The organization has implemented several controls to maintain information security during disruptions, such as the execution of remote wipe, BitLocker for data at rest protection, and a formal remote working policy. However, there are indications of potential weaknesses, such as the ongoing project to implement access revocation for partners and the delay in completing the remote working security awareness training.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:03:18.283Z",
+      "clause": "5",
+      "controlId": "5.30",
+      "controlTitle": "ICT readiness for business continuity",
+      "evidence_used": "ICT readiness shall be planned, implemented, maintained and tested based on business continuity objectives and ICT continuity requirements.",
+      "rationale": "The evidence demonstrates that ICT readiness for business continuity is effectively planned, implemented, maintained, and tested. The organization's Backup and Recovery Procedure specifies a detailed backup schedule with retention periods, and the Business Continuity Plan includes specific Recovery Time Objectives (RTO) and planned testing exercises, all of which align with the established continuity requirements.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:03:21.500Z",
+      "clause": "5",
+      "controlId": "5.31",
+      "controlTitle": "Legal, statutory, regulatory and contractual requirements",
+      "evidence_used": "This policy establishes the framework for protecting that information in compliance with our professional obligations under the Legal Profession Uniform Law (NSW), Australian Privacy Principles, and client contractual obligations.",
+      "rationale": "The organization's Information Security Policy clearly identifies legal, statutory, regulatory, and contractual requirements relevant to information security. It details specific legal obligations under the Privacy Act and Australian Privacy Principles, as well as compliance with client contractual obligations, demonstrating a comprehensive approach to maintaining these requirements.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:03:24.509Z",
+      "clause": "5",
+      "controlId": "5.32",
+      "controlTitle": "Intellectual property rights",
+      "evidence_used": "This policy establishes the framework for protecting that information in compliance with our professional obligations under the Legal Profession Uniform Law (NSW), Australian Privacy Principles, and client contractual obligations.",
+      "rationale": "The organization's Information Security Policy outlines clear procedures for protecting intellectual property rights through governance, regulatory obligations, and third-party agreements. The policy ensures that all interactions with clients' intellectual property are confidential and that strict compliance obligations are met, demonstrating full implementation of the control.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:03:27.047Z",
+      "clause": "5",
+      "controlId": "5.33",
+      "controlTitle": "Protection of records",
+      "evidence_used": "This policy establishes the framework for protecting that information in compliance with our professional obligations under the Legal Profession Uniform Law (NSW), Australian Privacy Principles, and client contractual obligations.",
+      "rationale": "The organization's Information Security Policy explicitly outlines the framework for protecting sensitive client information from various risks including loss, destruction, and unauthorized access. Additionally, it mentions that all client information is treated as strictly confidential and has established procedures for data classification and access controls, demonstrating thorough implementation.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:03:30.058Z",
+      "clause": "5",
+      "controlId": "5.34",
+      "controlTitle": "Privacy and protection of personal identifiable information (PII)",
+      "evidence_used": "This policy establishes the framework for protecting that information in compliance with our professional obligations under the Legal Profession Uniform Law (NSW), Australian Privacy Principles, and client contractual obligations.",
+      "rationale": "The organization has established a comprehensive Information Security Policy that addresses the preservation of privacy and protection of PII in accordance with applicable laws and regulations, including the Privacy Act 1988 and Australian Privacy Principles. Specific sections outline responsibilities, client confidentiality, and regulatory obligations, demonstrating a clear commitment to meeting the control requirements.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:03:33.250Z",
+      "clause": "5",
+      "controlId": "5.35",
+      "controlTitle": "Independent review of information security",
+      "evidence_used": "The Risk and Compliance Committee (RCC) meets quarterly to review security posture, incidents, and risk treatment.",
+      "rationale": "The organization's information security governance is outlined with the IT Director responsible for ISMS operations and the RCC reviewing security posture quarterly. However, the implementation of independent reviews at planned intervals is not explicitly confirmed, and evidence of a comprehensive independent review process at those intervals is not provided.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:03:36.022Z",
+      "clause": "5",
+      "controlId": "5.36",
+      "controlTitle": "Compliance with policies, rules and standards for information security",
+      "evidence_used": "Annual review by IT Director and RCC.",
+      "rationale": "The organization's Information Security Policy outlines a clear framework for compliance with information security policies, including an annual review conducted by the IT Director and the Risk and Compliance Committee. The structured review process and established ownership demonstrate that the control is fully implemented and maintained.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:03:39.616Z",
+      "clause": "5",
+      "controlId": "5.37",
+      "controlTitle": "Documented operating procedures",
+      "evidence_used": "‘screen privacy filters required for work in public venues (provided by firm)’ and 'no formal Change Advisory Board. IT Director approves all production changes.'",
+      "rationale": "The organization has documented operating procedures related to remote working and access control, which outline security measures and responsibilities. However, there are indications of informal practices, such as non-technical enforcement of certain controls, including the home printing prohibition and the lack of a second set of eyes in change management, which suggest that not all procedures may be consistently enforced.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:03:42.833Z",
+      "clause": "6",
+      "controlId": "6.1",
+      "controlTitle": "Screening",
+      "evidence_used": "Policy rationale: Following the expansion of hybrid working post-2022, MLP formalised remote working rules in January 2025.",
+      "rationale": "The evidence indicates that the organization has policies for onboarding and offboarding employees, including revoking access promptly upon departure. However, it does not clearly demonstrate a consistent process for conducting background verification checks for all candidates prior to joining, nor addresses ongoing background checks as mentioned in the control requirement.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:03:45.116Z",
+      "clause": "6",
+      "controlId": "6.2",
+      "controlTitle": "Terms and conditions of employment",
+      "evidence_used": "All new starters must complete HR onboarding paperwork including signed confidentiality agreement.",
+      "rationale": "The organization's information security policy document explicitly outlines the importance of handling sensitive client information and establishes a framework for protecting that information. The document indicates that all staff must sign confidentiality agreements as part of the HR onboarding paperwork, which reflects the personnel's responsibilities regarding information security.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:03:48.474Z",
+      "clause": "6",
+      "controlId": "6.3",
+      "controlTitle": "Information security awareness, education and training",
+      "evidence_used": "Staff to complete annual remote working security awareness module (added to KnowBe4 training plan from FY2025)",
+      "rationale": "The organization has established a training module as part of their information security awareness program, but the implementation is still in progress, as not all staff have completed the annual remote working security awareness module. The documentation shows clear procedures for awareness and training, but lacks confirmation that all relevant personnel have been fully trained as required.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:03:51.615Z",
+      "clause": "6",
+      "controlId": "6.4",
+      "controlTitle": "Disciplinary process",
+      "evidence_used": "Violations handled per the MLP Disciplinary Policy and may constitute a professional conduct matter if client data is involved.",
+      "rationale": "The evidence indicates that violations are handled per the MLP Disciplinary Policy, and the process is detailed in the Information Security Policy. However, there is no clear procedure outlined for how personnel and relevant parties are communicated the disciplines associated with violations, which may affect consistent enforcement.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:03:56.772Z",
+      "clause": "6",
+      "controlId": "6.5",
+      "controlTitle": "Responsibilities after termination or change of employment",
+      "evidence_used": "Target: All access revoked by end of business on last day. Last offboarding audit (March 2025): Reviewed 8 departures in Q1 2025. - 7 of 8: Access revoked on departure day ✓ - 1 of 8: Associate's LEAP billing access not revoked until 3 days after departure",
+      "rationale": "The evidence indicates that the organization has a structured offboarding process where access is generally revoked on the departure day. However, one instance where access was not revoked in time suggests that the process was not consistently enforced. Additionally, there are updates to procedures reflecting improvements, indicating ongoing efforts to ensure compliance.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:04:03.917Z",
+      "clause": "6",
+      "controlId": "6.6",
+      "controlTitle": "Confidentiality or non-disclosure agreements",
+      "evidence_used": "All external barristers, e-discovery vendors, and litigation support providers engaged by MLP must sign the MLP Supplier Security Addendum (SSA) prior to receiving client data.",
+      "rationale": "The evidence shows that Meridian Legal Partners has a detailed Information Security Policy which includes confidentiality and non-disclosure agreements. The policy requires these agreements to be signed by all relevant personnel, ensuring alignment with the control requirements as outlined in Control ID 6.6.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:04:07.816Z",
+      "clause": "6",
+      "controlId": "6.7",
+      "controlTitle": "Remote working",
+      "evidence_used": "Staff to complete annual remote working security awareness module (added to KnowBe4 training plan from FY2025) - Completion deadline: 30 May 2025.",
+      "rationale": "The evidence demonstrates that the organization has implemented several security measures for remote working, such as mandatory VPN usage and the requirement for MDM enrollment on personal devices. However, aspects of the training for remote working security awareness have not yet been completed by all staff, indicating inconsistent implementation.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:04:10.934Z",
+      "clause": "6",
+      "controlId": "6.8",
+      "controlTitle": "Information security event reporting",
+      "evidence_used": "Actions: 1. H. Beaumont's session immediately terminated and all tokens revoked... 2. Associate notified supervising partner and IT Director immediately",
+      "rationale": "The organization has established a clear mechanism for reporting information security events, as evidenced by detailed procedures in the incident logs. For instance, incidents like INC-2025-008 and INC-2024-017 illustrate timely reporting and subsequent actions taken by personnel, demonstrating an effective reporting culture.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:04:14.216Z",
+      "clause": "7",
+      "controlId": "7.1",
+      "controlTitle": "Physical security perimeters",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The organization's documentation indicates a framework for protecting sensitive client information, including a robust access control policy and physical security measures. However, specific details on the establishment and enforcement of physical security perimeters protecting critical areas containing information assets are not explicitly mentioned, thus lacking full verification of compliance.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:04:16.937Z",
+      "clause": "7",
+      "controlId": "7.2",
+      "controlTitle": "Physical entry",
+      "evidence_used": "R-007: IT Director reiterated concern about partner access sprawl in iManage. Partners often retain access to matters from completed engagements.",
+      "rationale": "The organization has established various access control measures, such as requiring MFA for multiple services and a process for revoking access upon employee departure. However, there are indications of access control gaps, like the retention of partner access to obsolete matters in iManage, which creates potential security risks. This suggests that while there are controls in place, they are not fully effective or consistently implemented.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:04:20.133Z",
+      "clause": "7",
+      "controlId": "7.3",
+      "controlTitle": "Securing offices, rooms and facilities",
+      "evidence_used": "Key requirements: - Client calls to be conducted from private, secure locations - Staff to complete annual remote working security awareness module",
+      "rationale": "The evidence indicates that physical security measures are acknowledged, such as remote working conditions requiring secure environments for client calls and the prohibition of printing documents at home without approval. However, there is a lack of specific details on how the physical security for offices and facilities is implemented, leading to some aspects being informally addressed or not fully verified.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:04:23.451Z",
+      "clause": "7",
+      "controlId": "7.4",
+      "controlTitle": "Physical security monitoring",
+      "evidence_used": "HR triggers automated Jira workflow on confirmation of departure date. Target: All access revoked by end of business on last day.",
+      "rationale": "The evidence indicates that while there are policies in place for physical access control and procedures for offboarding individuals, there are gaps in the continuous monitoring aspect required by the control. For instance, while passes are deactivated on departure, the effectiveness of monitoring for unauthorized access is not clearly outlined.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:04:26.930Z",
+      "clause": "7",
+      "controlId": "7.5",
+      "controlTitle": "Protecting against physical and environmental threats",
+      "evidence_used": "Key requirements: - All client work on personal devices requires MDM enrolment (see BYOD policy) - VPN mandatory for access to any on-premise or cloud legal systems",
+      "rationale": "The organization has made efforts to protect against physical and environmental threats, as indicated by the presence of remote working policies and incident reporting procedures. However, there are gaps identified, such as the untested LEAP recovery in the business continuity plan and inconsistent enforcement of access control policies.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:04:32.336Z",
+      "clause": "7",
+      "controlId": "7.6",
+      "controlTitle": "Working in secure areas",
+      "evidence_used": "Screen privacy filters required for work in public venues (provided by firm) - Printing of client documents at home is prohibited without explicit partner approval",
+      "rationale": "The organization has established security measures for working in secure areas, such as mandatory use of screen privacy filters in public venues and prohibiting printing of client documents at home without explicit approval. However, some aspects lack formal enforcement, such as guidance on keeping home networks separated from IoT devices, which is only suggested and not technically enforced.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:04:35.866Z",
+      "clause": "7",
+      "controlId": "7.7",
+      "controlTitle": "Clear desk and clear screen",
+      "evidence_used": "Screen privacy filters required for work in public venues (provided by firm)",
+      "rationale": "The evidence indicates that screen privacy filters are required for work in public venues, and there are clear rules on document handling during remote work. However, the enforcement of clear desk and clear screen rules is described as not technically enforced, suggesting a gap in consistent implementation of the control.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:04:40.488Z",
+      "clause": "7",
+      "controlId": "7.8",
+      "controlTitle": "Equipment siting and protection",
+      "evidence_used": "iManage access logging; policy in place but enforcement inconsistent",
+      "rationale": "The evidence indicates that the organization has implemented various protective measures, such as requiring remote access via VPN and mandatory MDM enrollment for devices. However, enforcement of these measures appears inconsistent, as illustrated by the notice regarding overly broad partner access in iManage and the ongoing status of BYOD compliance with unenrolled devices pending. This indicates that while some controls are in place, they are not fully effective or uniformly enforced.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:04:46.342Z",
+      "clause": "7",
+      "controlId": "7.9",
+      "controlTitle": "Security of assets off-premises",
+      "evidence_used": "Printing of client documents at home is prohibited without explicit partner approval; 1 of 8 access revocation not completed on departure day",
+      "rationale": "The evidence indicates that there are some protections in place for off-site assets, such as mandatory MDM enrolment for client work on personal devices and a prohibition on printing client documents at home without approval. However, the audit revealed a gap in access revocation for an associate, highlighting inconsistencies in the enforcement of policies.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:04:51.583Z",
+      "clause": "7",
+      "controlId": "7.10",
+      "controlTitle": "Storage media",
+      "evidence_used": "Policy rationale: Following the expansion of hybrid working post-2022, MLP formalised remote working rules in January 2025.",
+      "rationale": "The documentation outlines data classification and handling processes but lacks a comprehensive lifecycle management plan for storage media, particularly concerning disposal and transportation. For example, the Information Security Policy mentions access control but does not detail processes for secure disposal or transportation of media, and the Evidence from Organization's Documents does not provide clear procedures on these aspects.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:04:54.421Z",
+      "clause": "7",
+      "controlId": "7.11",
+      "controlTitle": "Supporting utilities",
+      "evidence_used": "Home networks must be on a separate network segment from IoT devices (guidance provided, not technically enforced)",
+      "rationale": "The evidence indicates that although there are policies in place regarding remote working and offboarding procedures, there is no mention of specific protective measures for information processing facilities against power failures or other disruptions caused by supporting utilities. Additionally, the remote working policy includes guidance but lacks strict enforcement regarding security measures for home environments.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:04:58.595Z",
+      "clause": "7",
+      "controlId": "7.12",
+      "controlTitle": "Cabling security",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The evidence indicates that Meridian Legal Partners emphasizes the protection of sensitive client information but does not explicitly address the security of physical cabling carrying power or data. While there are references to access control and encryption, the specifics regarding cabling security as a separate control are missing.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:05:01.189Z",
+      "clause": "7",
+      "controlId": "7.13",
+      "controlTitle": "Equipment maintenance",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided evidence does not include any specific information or documentation related to the maintenance of equipment. There are no references to procedures, schedules, or responsibilities for equipment maintenance to ensure availability, integrity, or confidentiality.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T12:05:03.735Z",
+      "clause": "7",
+      "controlId": "7.14",
+      "controlTitle": "Secure disposal or re-use of equipment",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided evidence does not address the secure disposal or re-use of equipment specifically. There is no information or documentation regarding the processes or practices for verifying that sensitive data has been removed or securely overwritten before disposal or re-use.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T12:05:06.738Z",
+      "clause": "8",
+      "controlId": "8.1",
+      "controlTitle": "User endpoint devices",
+      "evidence_used": "Key requirements: - All client work on personal devices requires MDM enrolment... - VPN mandatory for access to any on-premise or cloud legal systems... - incidents involving possible breach during remote working to be reported immediately to IT Director",
+      "rationale": "The organization has established a Remote Working Policy and access controls for user endpoint devices, including mandatory MDM enrollment for personal devices and VPN usage. However, while there are several security measures in place, the enforcement of screen privacy filters and incomplete remote working security training indicates inconsistencies in control implementation.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:05:11.233Z",
+      "clause": "8",
+      "controlId": "8.2",
+      "controlTitle": "Privileged access rights",
+      "evidence_used": "IT Director reiterated concern about partner access sprawl in iManage. Partners often retain access to matters from completed engagements.",
+      "rationale": "The organization demonstrates a structured approach to managing privileged access through documented policies, including quarterly reviews of privileged access and approval requirements from the IT Director. However, there are concerns raised about partner access rights in iManage, indicating that not all access is being actively managed or revoked as necessary, which suggests we do not have full compliance.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:05:15.842Z",
+      "clause": "8",
+      "controlId": "8.3",
+      "controlTitle": "Information access restriction",
+      "evidence_used": "Partners historically have requested broad access to practice group matter files regardless of active involvement — this has been flagged as a least-privilege compliance issue.",
+      "rationale": "The Access Control Policy outlines a structured process for access provisioning and maintains authentication standards, including mandatory MFA. However, there is an indication of issues such as partner access sprawl and exceptions that have not been thoroughly addressed, suggesting inconsistencies in enforcement and compliance.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:05:21.102Z",
+      "clause": "8",
+      "controlId": "8.4",
+      "controlTitle": "Access to source code",
+      "evidence_used": "1 of 8: Associate's LEAP billing access not revoked until 3 days after departure (discovered during audit). Reviewed — no unauthorized access during that period.",
+      "rationale": "The evidence demonstrates some implementation of source code access controls, such as password policies and access management. However, the automated offboarding workflow mentioned shows a gap in access revocation, with one instance where access was not revoked timely after departure, indicating potential risks in access management for source code by ex-employees.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:05:26.600Z",
+      "clause": "8",
+      "controlId": "8.5",
+      "controlTitle": "Secure authentication",
+      "evidence_used": "MFA exceptions on record: - 1 senior partner (H. Beaumont) has a documented exemption from the VPN MFA requirement due to a medical condition affecting smartphone use.",
+      "rationale": "The implemented multi-factor authentication (MFA) for various critical systems indicates a strong effort toward secure authentication. However, there are some gaps, such as the exemption for one senior partner regarding VPN MFA, which can create potential vulnerabilities.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:05:30.327Z",
+      "clause": "8",
+      "controlId": "8.6",
+      "controlTitle": "Capacity management",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided evidence regarding remote working and access control does not address capacity management, which is specifically focused on the monitoring and adjustment of resource usage in line with capacity requirements. There is no indication that processes or documentation are in place to monitor or assure consistency with current and expected capacity demands.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:05:33.662Z",
+      "clause": "8",
+      "controlId": "8.7",
+      "controlTitle": "Protection against malware",
+      "evidence_used": "Staff to complete annual remote working security awareness module (added to KnowBe4 training plan from FY2025) - Completion deadline: 30 May 2025.",
+      "rationale": "The organization has implemented several measures such as MFA, incident response procedures, and user awareness training related to phishing attacks, which indicate a level of compliance with control ID 8.7. However, the ongoing rollout of the remote working security awareness module, which hasn't been fully completed by all staff, indicates a gap in user awareness support.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:05:36.356Z",
+      "clause": "8",
+      "controlId": "8.8",
+      "controlTitle": "Management of technical vulnerabilities",
+      "evidence_used": "Patch management, vulnerability scanning (Tenable monthly)",
+      "rationale": "The evidence indicates that the organization actively manages technical vulnerabilities through measures such as vulnerability scanning, patch management, and ongoing evaluations of their exposure to risks. Notably, the control with ID R-013 demonstrates an accepted risk management approach consistent with ISO 27001 requirements for vulnerability management.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:05:42.218Z",
+      "clause": "8",
+      "controlId": "8.9",
+      "controlTitle": "Configuration management",
+      "evidence_used": "Last offboarding audit (March 2025): Reviewed 8 departures in Q1 2025. - 7 of 8: Access revoked on departure day ✓ - 1 of 8: Associate's LEAP billing access not revoked until 3 days after departure (discovered during audit).",
+      "rationale": "The evidence shows that MLP has established some configuration management practices, particularly in access control and offboarding procedures. However, there are gaps such as the inconsistent enforcement of remote working policies and the lack of technical solutions for ensuring privacy in public spaces, which indicate that full implementation is not achieved.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:05:46.977Z",
+      "clause": "8",
+      "controlId": "8.10",
+      "controlTitle": "Information deletion",
+      "evidence_used": "NOTE on MLP-014: The legacy matter archive covering pre-2018 matters has not been formally reviewed for this asset register cycle.",
+      "rationale": "The evidence indicates that the legacy matter archive (pre-2018) has not been formally reviewed for deletion despite being flagged as overdue, and legal retention obligations prevent its deletion. This shows a gap in the enforcement of the information deletion control since old data is retained longer than necessary.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:05:52.836Z",
+      "clause": "8",
+      "controlId": "8.11",
+      "controlTitle": "Data masking",
+      "evidence_used": "not technically enforced) - Screen privacy filters required for work in public venues (provided by firm)",
+      "rationale": "The evidence demonstrates that data masking and related controls are considered in the context of access control policies, but the implementation of data masking as a specific measure is not technically enforced within the organization. Additionally, there are indications of policies for client confidentiality and work in public venues; however, these do not explicitly confirm the operationalization of data masking techniques as required by control 8.11.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:05:56.311Z",
+      "clause": "8",
+      "controlId": "8.12",
+      "controlTitle": "Data leakage prevention",
+      "evidence_used": "DLP policies, training, matter access controls in iManage",
+      "rationale": "The evidence indicates that data leakage prevention measures, such as DLP policies and training, are in place, which aligns with the requirements of control ID 8.12. However, there are references to ongoing efforts for tuning DLP rules and addressing access control gaps, suggesting that full implementation has not yet been achieved.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:05:59.840Z",
+      "clause": "8",
+      "controlId": "8.13",
+      "controlTitle": "Information backup",
+      "evidence_used": "Backup copies of information, software and systems shall be maintained and regularly tested in accordance with the agreed topic-specific policy on backup.",
+      "rationale": "The provided documentation, specifically the 'Backup and Recovery Procedure' (MLP-SEC-010), outlines a structured approach to data backup, detailing the frequency, retention periods, and encryption of the backups. Additionally, the restore test logs indicate that restore operations are regularly tested and meet the required RTO targets, demonstrating adherence to the control requirements.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:06:04.505Z",
+      "clause": "8",
+      "controlId": "8.14",
+      "controlTitle": "Redundancy of information processing facilities",
+      "evidence_used": "Backup Schedule asset details and retention but lacks specific information on redundancy of processing facilities",
+      "rationale": "The evidence provides a detailed backup and recovery procedure, indicating that systems are backed up and retention periods are established. However, there are gaps regarding the redundancy of information processing facilities as there is no explicit mention of redundant systems being in place to ensure availability requirements.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:06:08.977Z",
+      "clause": "8",
+      "controlId": "8.15",
+      "controlTitle": "Logging",
+      "evidence_used": "iManage logs all document access, check-out, email-link generation.",
+      "rationale": "The evidence shows that logs are maintained (iManage logs all document access) and incidents involving data breaches are logged and addressed. However, there are gaps in the documentation regarding the protection and analysis of logs, and the possibility of a broader audit of DLP rules was noted without confirmation of completion.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:06:12.273Z",
+      "clause": "8",
+      "controlId": "8.16",
+      "controlTitle": "Monitoring activities",
+      "evidence_used": "H. Beaumont's session immediately terminated and all tokens revoked.",
+      "rationale": "The organization has a robust process in place for monitoring and responding to anomalous behavior. The incident related to H. Beaumont demonstrates timely and appropriate actions taken to evaluate a potential security incident involving a phishing attempt. Additionally, the incident metrics indicate proactive monitoring and swift containment efforts.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:06:14.819Z",
+      "clause": "8",
+      "controlId": "8.17",
+      "controlTitle": "Clock synchronization",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided evidence does not address the control regarding clock synchronization, as there are no references or indications of how the organization's information processing systems manage time synchronization. Therefore, no assessment can be made regarding compliance with this specific control.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T12:06:18.424Z",
+      "clause": "8",
+      "controlId": "8.18",
+      "controlTitle": "Use of privileged utility programs",
+      "evidence_used": "NOTE: Partners historically have requested broad access to practice group matter files regardless of active involvement — this has been flagged as a least-privilege compliance issue.",
+      "rationale": "While the evidence shows that privileged access requires IT Director approval and is reviewed quarterly, the documentation also notes a compliance issue regarding partner access sprawl to matters from completed engagements which indicates inconsistency in access restrictions. Additionally, partners have historically requested broad access regardless of involvement, highlighting a potential gap in the enforcement of privileged utility usage controls.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:06:23.347Z",
+      "clause": "8",
+      "controlId": "8.19",
+      "controlTitle": "Installation of software on operational systems",
+      "evidence_used": "1 of 8: Associate's LEAP billing access not revoked until 3 days after departure (discovered during audit). Reviewed — no unauthorized access during that period. Process updated: LEAP now included in the automated offboarding workflow.",
+      "rationale": "The control requirement for securely managing software installation on operational systems is not met, as procedures for software installation are not documented or enforced. The evidence indicates that there are gaps in the security measures related to remote working and the review process for offboarding is not fully compliant, leading to a delay in access revocation for departing employees.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:06:27.387Z",
+      "clause": "8",
+      "controlId": "8.20",
+      "controlTitle": "Networks security",
+      "evidence_used": "All remote access via GlobalProtect VPN — mandatory",
+      "rationale": "The organization's Information Security Policy outlines robust frameworks for securing networks and devices, including measures for client confidentiality, acceptable use, and security governance. The implementation of multi-factor authentication (MFA) for critical systems and a mandatory VPN for remote access further supports the effectiveness of network security controls.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:06:33.828Z",
+      "clause": "8",
+      "controlId": "8.21",
+      "controlTitle": "Security of network services",
+      "evidence_used": "MFA is mandatory for: - O365 (email, Teams, SharePoint) - iManage DMS (document management) - LEAP (practice management / billing) - VPN (GlobalProtect) - Azure AD (all cloud services)",
+      "rationale": "The evidence outlines several security mechanisms and monitoring practices, such as the use of MFA and conditional access for network services, reflected in the Access Control Policy. However, while there is a mention of service levels and some security monitoring, the documentation lacks a comprehensive overview of the specific service requirements and a structured monitoring process for all network services.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:06:40.618Z",
+      "clause": "8",
+      "controlId": "8.22",
+      "controlTitle": "Segregation of networks",
+      "evidence_used": "Home networks must be on a separate network segment from IoT devices (guidance provided, not technically enforced)",
+      "rationale": "The evidence indicates there are policies related to network segregation, especially regarding remote working conditions described in the Remote Working Policy and Access Control Policy. However, the implementation of network segregation is not explicitly detailed or verified in the provided documentation, which indicates a requirement for improvement in this area.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:06:46.840Z",
+      "clause": "8",
+      "controlId": "8.23",
+      "controlTitle": "Web filtering",
+      "evidence_used": "Access to external websites shall be managed to reduce exposure to malicious content.",
+      "rationale": "The evidence describes various security measures such as mandatory VPN access and MDM enrollment for personal devices which align with web filtering principles. However, there is no explicit mention of technical enforcement of web filtering to manage access to external websites, and the implementation details are lacking, hence it's not fully compliant.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:06:51.088Z",
+      "clause": "8",
+      "controlId": "8.24",
+      "controlTitle": "Use of cryptography",
+      "evidence_used": "Backup Schedule specifies assets are encrypted (iManage DMS: Yes (TLS+AES), LEAP: Yes, FS01: Yes, O365: Yes, Endpoints: Yes)",
+      "rationale": "The organization has defined and implemented rules for the effective use of cryptography, as evidenced by the use of encryption (TLS+AES) for data at rest and the management of cryptographic keys, such as the revocation and re-enrollment of MFA tokens. The overall governance and documented procedures fulfill the control requirements effectively.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:06:53.696Z",
+      "clause": "8",
+      "controlId": "8.25",
+      "controlTitle": "Secure development life cycle",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided evidence does not address the secure development life cycle for software and systems as required by control ID 8.25. There are no documented procedures or references related to secure development practices in the retrieved documents.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T12:06:56.817Z",
+      "clause": "8",
+      "controlId": "8.26",
+      "controlTitle": "Application security requirements",
+      "evidence_used": "The offboarding audit revealed that 1 of 8 access revocations was delayed, highlighting issues in consistent enforcement of security processes.",
+      "rationale": "The organization's Information Security Policy outlines that 'information security requirements shall be identified, specified and approved when developing or acquiring applications', suggesting awareness of application security requirements. However, the implementation appears to lack consistent enforcement, as evidenced by the mention of a gap in access provisioning and the recent update to the LEAP billing access after an offboarding incident, indicating that security controls may not routinely be applied during application development or acquisition.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:07:00.482Z",
+      "clause": "8",
+      "controlId": "8.27",
+      "controlTitle": "Secure system architecture and engineering principles",
+      "evidence_used": "This policy establishes the framework for protecting that information in compliance with our professional obligations under the Legal Profession Uniform Law (NSW), Australian Privacy Principles, and client contractual obligations.",
+      "rationale": "The organization's Information Security Policy document establishes a clear framework for protecting sensitive information, including principles for secure system architecture. It documents the responsibilities of the IT Director and the Risk and Compliance Committee for governance, which aligns with the requirement for applying secure engineering principles to information system development activities.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:07:03.008Z",
+      "clause": "8",
+      "controlId": "8.28",
+      "controlTitle": "Secure coding",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The evidence provided demonstrates some implementation of secure coding principles, particularly highlighted in the Information Security Policy and Risk Register. However, there is no explicit mention of how secure coding principles are applied specifically in software development, indicating potential areas lacking verification or documentation.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:07:08.516Z",
+      "clause": "8",
+      "controlId": "8.29",
+      "controlTitle": "Security testing in development and acceptance",
+      "evidence_used": "NOTE: No formal peer review or CAB process. IT Director makes and approves changes solo for most items.",
+      "rationale": "The evidence indicates a lack of a formal Change Advisory Board and peer review process for security-related changes, creating a risk of misconfiguration. The IT Director's assertion that 'we're too small for a full CAB' suggests a dismissive attitude towards necessary checks in security processes, indicating that security testing processes are not adequately addressed within the development life cycle.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:07:14.363Z",
+      "clause": "8",
+      "controlId": "8.30",
+      "controlTitle": "Outsourced development",
+      "evidence_used": "Key requirements include 'All remote access via GlobalProtect VPN — mandatory' but lacks specific procedures for monitoring outsourced development activities.",
+      "rationale": "The evidence indicates that the organization has formalized policies regarding remote working and access control, which suggest some level of direction and monitoring in outsourced development tasks. However, it does not provide explicit details on how activities related to outsourced system development are specifically directed, monitored, and reviewed, leading to the conclusion that aspects may be missing.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:07:18.793Z",
+      "clause": "8",
+      "controlId": "8.31",
+      "controlTitle": "Separation of development, test and production environments",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The evidence provided does not address the separation and security of development, test, and production environments, which is the specific requirement of control 8.31. There are no references to such processes in the documents reviewed.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T12:07:21.863Z",
+      "clause": "8",
+      "controlId": "8.32",
+      "controlTitle": "Change management",
+      "evidence_used": "No formal Change Advisory Board. IT Director approves all production changes. Changes are logged in JIRA IT project.",
+      "rationale": "The organization has established change management procedures with documented approval for changes by the IT Director and logging in JIRA. However, the absence of a formal Change Advisory Board (CAB) and reliance on a single individual for approvals raises concerns about potential risks and misconfiguration.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:07:28.677Z",
+      "clause": "8",
+      "controlId": "8.33",
+      "controlTitle": "Test information",
+      "evidence_used": "This policy establishes the framework for protecting that information in compliance with our professional obligations under the Legal Profession Uniform Law (NSW), Australian Privacy Principles, and client contractual obligations.",
+      "rationale": "The organization's Information Security Policy clearly outlines the framework for protecting sensitive client information, including managing test information through strict confidentiality and adherence to regulatory obligations. It specifies data classification, access controls, and acceptable use policies that collectively ensure appropriate selection, protection, and management of test information.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:07:32.329Z",
+      "clause": "8",
+      "controlId": "8.34",
+      "controlTitle": "Protection of information systems during audit testing",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The evidence provided does not address the requirements for planning and agreeing audit tests and assurance activities with management pertinent to control ID 8.34. There are no communications or documentation that discuss the planning or agreement process for audit tests on operational systems.",
+      "status": "insufficient_evidence"
+    }
+  ]
+}

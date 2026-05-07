@@ -1,0 +1,844 @@
+{
+  "jobId": "4f11bb71-ec25-4615-a1d3-d72a5fe465ad",
+  "orgId": "org_eval_5",
+  "assessedAt": "2026-05-07T12:14:42.262Z",
+  "results": [
+    {
+      "assessedAt": "2026-05-07T12:09:01.539Z",
+      "clause": "5",
+      "controlId": "5.1",
+      "controlTitle": "Policies for information security",
+      "evidence_used": "We're a small but growing e-commerce company. This document is our attempt to write down how we handle IT and security. We know it's not perfect but it covers the basics.",
+      "rationale": "While there is an IT and Security Policy in place that covers basic security practices, it has not been formally updated since June 2023, indicating a lack of regular review. Moreover, there are gaps in training and awareness for personnel, as no formal security training or phishing simulations have been conducted.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:09:04.070Z",
+      "clause": "5",
+      "controlId": "5.2",
+      "controlTitle": "Information security roles and responsibilities",
+      "evidence_used": "We've got a bunch of SaaS tools with access to customer data that I haven't really thought about from a security perspective.",
+      "rationale": "The organization has documented an IT and Security Policy that outlines some information security roles and responsibilities, such as the management of password practices and incident reporting. However, there is a lack of formal security assessment and training for staff, which impacts the effective allocation of responsibilities in line with security needs.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:09:07.049Z",
+      "clause": "5",
+      "controlId": "5.3",
+      "controlTitle": "Segregation of duties",
+      "evidence_used": "\"We don't have a formal checklist. Remy usually remembers the main ones (Google, Slack, GitHub, AWS). Sometimes things get missed if it's a sudden departure or everyone's busy.\" — Mia",
+      "rationale": "The evidence indicates a lack of formal procedures for managing access, particularly during onboarding and offboarding processes. The absence of a formal checklist for disabling accounts during offboarding and the mention that sometimes accounts get missed demonstrates that conflicting duties are not adequately segregated.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:09:10.042Z",
+      "clause": "5",
+      "controlId": "5.4",
+      "controlTitle": "Management responsibilities",
+      "evidence_used": "\"Formal security training: None conducted. No phishing simulations. 'Remy sends the occasional Slack message when there's a scare in the news.'\"",
+      "rationale": "The organization acknowledges the importance of applying information security in accordance with established policies, but the implementation appears inconsistent. For example, while reminders about 2FA and security practices are communicated, formal training sessions are not conducted, and there are noted gaps in policy enforcement and documentation.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:09:12.752Z",
+      "clause": "5",
+      "controlId": "5.5",
+      "controlTitle": "Contact with authorities",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The retrieved evidence does not provide any specific information regarding the establishment and maintenance of contact with relevant authorities. There is no mention of procedures, contacts, or frameworks for communication with authorities.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T12:09:15.802Z",
+      "clause": "5",
+      "controlId": "5.6",
+      "controlTitle": "Contact with special interest groups",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided evidence does not address the establishment or maintenance of contact with special interest groups or security forums. There is no mention of participation in any such groups or activities related to enhanced security collaboration.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T12:09:19.473Z",
+      "clause": "5",
+      "controlId": "5.7",
+      "controlTitle": "Threat intelligence",
+      "evidence_used": "Remy note: \"We've got a bunch of SaaS tools with access to customer data that I haven't really thought about from a security perspective.\"",
+      "rationale": "The organization does not have a structured process for collecting and analyzing information security threats. The informal logs maintained by Remy do not constitute a formal threat intelligence plan, and there is no evidence of a documented methodology for threat intelligence gathering or assessment. Statements like Remy noting, \"We've got a bunch of SaaS tools with access to customer data that I haven't really thought about from a security perspective\" reflect a lack of proactive threat intelligence practices.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:09:22.707Z",
+      "clause": "5",
+      "controlId": "5.8",
+      "controlTitle": "Information security in project management",
+      "evidence_used": "Remy note: \"We've got a bunch of SaaS tools with access to customer data that I haven't really thought about from a security perspective. If any of them got breached, that's our customers' data. Something to think about.\"",
+      "rationale": "The evidence shows attempts to integrate information security into project management, such as reminders about 2FA and communication regarding the sensitivity of customer data. However, there are gaps in formal security assessments and training, and a lack of a Business Continuity Plan (BCP) and documented approaches to managing third-party applications. This indicates that while there are efforts in place, they are inconsistent.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:09:26.579Z",
+      "clause": "5",
+      "controlId": "5.9",
+      "controlTitle": "Inventory of information and other associated assets",
+      "evidence_used": "No formal one. Remy knows what data we have and where.",
+      "rationale": "The evidence indicates that there is no formal inventory of information and associated assets maintained by the organization. The IT and Security Policy mentions various data handling practices but lacks a structured inventory that includes owners and all critical assets. Additionally, there is no formal record of processing activities for customer data, indicating a lack of comprehensive asset management.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:09:29.383Z",
+      "clause": "5",
+      "controlId": "5.10",
+      "controlTitle": "Acceptable use of information and other associated assets",
+      "evidence_used": "Remy notes: 'We've got a bunch of SaaS tools with access to customer data that I haven't really thought about from a security perspective.'",
+      "rationale": "The organization's IT and Security Policy outlines rules for acceptable use, such as enabling two-factor authentication and handling customer data. However, the implementation is not consistent; for example, MFA is not enforced for all users, and there are no formal security assessments for multiple SaaS tools accessing customer data. This inconsistency indicates that while some aspects of the control are addressed, not all required procedures are fully implemented.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:09:32.058Z",
+      "clause": "5",
+      "controlId": "5.11",
+      "controlTitle": "Return of assets",
+      "evidence_used": "Mia triggers a Slack message to Remy to disable accounts. 'We don't have a formal checklist. Remy usually remembers the main ones... Sometimes things get missed if it's a sudden departure or everyone's busy.'",
+      "rationale": "The organization has a basic offboarding process in place where accounts are usually disabled after someone leaves. However, there is no formal checklist to ensure all assets are returned and accounted for, leading to potential gaps, as noted by Mia regarding a contractor's account still being active.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:09:35.060Z",
+      "clause": "5",
+      "controlId": "5.12",
+      "controlTitle": "Classification of information",
+      "evidence_used": "Remy's note: 'We've got a bunch of SaaS tools with access to customer data that I haven't really thought about from a security perspective.'",
+      "rationale": "The evidence indicates that there is an IT and Security Policy in place that addresses data handling, but it lacks formalized processes for data classification, documented business continuity plans, and there are significant gaps in the training and awareness of staff regarding data sensitivity. Furthermore, the diverse SaaS tools used without formal assessments reflect a need for a more structured approach to information security.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:09:37.318Z",
+      "clause": "5",
+      "controlId": "5.13",
+      "controlTitle": "Labelling of information",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The organization has not developed or implemented any formal procedures for information labeling in accordance with an information classification scheme. This is evidenced by the absence of any documentation addressing information labeling or classification processes.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:09:40.590Z",
+      "clause": "5",
+      "controlId": "5.14",
+      "controlTitle": "Information transfer",
+      "evidence_used": "We haven't written a formal BCP.",
+      "rationale": "The evidence indicates a lack of formal information transfer procedures and agreements. For instance, there is no documented Business Continuity Plan (BCP) and no formal security training in place, which suggests that the control's requirements are not actively implemented.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:09:44.392Z",
+      "clause": "5",
+      "controlId": "5.15",
+      "controlTitle": "Access control",
+      "evidence_used": "THATCH & CO PTY LTD IT and Security Policy Version: 1.0 states the use of a password manager and the importance of two-factor authentication, but there is no formal security induction or signed training acknowledgement, and MFA is not enforced for all users.",
+      "rationale": "The organization has established some rules for access control, such as the use of password managers and the requirement for two-factor authentication on several services. However, there are inconsistencies and gaps in implementation, such as MFA not being enforced for all users and informal processes for offboarding that may lead to unauthorized access after staff departure.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:09:50.892Z",
+      "clause": "5",
+      "controlId": "5.16",
+      "controlTitle": "Identity management",
+      "evidence_used": "We don't have a formal checklist. Remy usually remembers the main ones (Google, Slack, GitHub, AWS). Sometimes things get missed if it's a sudden departure or everyone's busy.",
+      "rationale": "The evidence indicates that there are processes for onboarding and offboarding staff, such as adding new hires to necessary services and the informal process for disabling accounts when someone leaves. However, there are significant gaps, such as the lack of a formal offboarding checklist and the possibility of active accounts for former employees. Additionally, there is no formal training or signed acknowledgment of security policies.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:09:55.359Z",
+      "clause": "5",
+      "controlId": "5.17",
+      "controlTitle": "Authentication information",
+      "evidence_used": "‘Turn on 2FA wherever you can.’ and ‘MFA still wasn't on it so whoever had the credentials could have just logged in from anywhere.’",
+      "rationale": "The organization has guidelines regarding the use of two-factor authentication and password management outlined in their IT and Security Policy. However, there is inconsistency in the enforcement of these practices, as MFA is not enforced for all users, and there is limited formal training on handling authentication information. Additionally, some accounts have been flagged for inactivity and potential security lapses.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:09:59.195Z",
+      "clause": "5",
+      "controlId": "5.18",
+      "controlTitle": "Access rights",
+      "evidence_used": "Mia triggers a Slack message to Remy to disable accounts. 'We don't have a formal checklist. Remy usually remembers the main ones (Google, Slack, GitHub, AWS). Sometimes things get missed if it's a sudden departure or everyone's busy.'",
+      "rationale": "The organization's IT and Security Policy outlines the importance of managing passwords and enabling two-factor authentication, which contributes to access control. However, there is no formal policy in place regarding regular reviews and modifications of access rights, nor evidence of a structured process for disabling accounts after staff departures, as indicated by the mention of accounts potentially remaining active after offboarding.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:10:02.396Z",
+      "clause": "5",
+      "controlId": "5.19",
+      "controlTitle": "Information security in supplier relationships",
+      "evidence_used": "Remy note: 'We've got a bunch of SaaS tools with access to customer data that I haven't really thought about from a security perspective.'",
+      "rationale": "The evidence indicates that while there are some awareness and informal guidelines regarding supplier relationships, no formal security assessments have been conducted on key suppliers like Shopify, Stripe, AWS, and others, as Remy acknowledges in his notes. Furthermore, there is a lack of documented procedures and reviews concerning the handling of information security risks associated with these suppliers.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:10:05.484Z",
+      "clause": "5",
+      "controlId": "5.20",
+      "controlTitle": "Addressing information security within supplier agreements",
+      "evidence_used": "We've never done a formal security assessment — they're Shopify. SOC2 Type II is public. We rely on that.",
+      "rationale": "The evidence indicates that while there are agreements in place with suppliers like Shopify and Stripe, there has been no formal security assessment conducted for these suppliers to ensure that information security requirements are adequately addressed. Additionally, there are significant gaps regarding assessments of other suppliers and a lack of formal policies for managing supplier relationships from a security perspective.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:10:08.136Z",
+      "clause": "5",
+      "controlId": "5.21",
+      "controlTitle": "Managing information security in the ICT supply chain",
+      "evidence_used": "Remy note: 'We've got a bunch of SaaS tools with access to customer data that I haven't really thought about from a security perspective.'",
+      "rationale": "The organization has not conducted a formal security assessment of its ICT suppliers, relying solely on public compliance documentation without verifying their security practices. Additionally, there is no formal documentation or processes regarding risk assessment and management for the ICT supply chain risks, as noted by Remy in his communications.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:10:14.215Z",
+      "clause": "5",
+      "controlId": "5.22",
+      "controlTitle": "Monitoring, review and change management of supplier services",
+      "evidence_used": "'We've got a bunch of SaaS tools with access to customer data that I haven't really thought about from a security perspective.'",
+      "rationale": "The evidence shows that the organization does not have a formal process for monitoring, reviewing, or managing changes in supplier information security practices. There are several suppliers with no security assessments conducted, and specific notes highlight concerns about not having thought through the security implications of these SaaS tools accessing customer data. Remy mentions, 'We've got a bunch of SaaS tools with access to customer data that I haven't really thought about from a security perspective.'",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:10:18.158Z",
+      "clause": "5",
+      "controlId": "5.23",
+      "controlTitle": "Information security for use of cloud services",
+      "evidence_used": "Remy has a general understanding of it. Google Workspace: Standard agreement. MFA available — not enforced for all users.",
+      "rationale": "While there are some processes established for cloud service use (e.g., reminders for 2FA on certain services), there are significant gaps in formal assessments, documentation, and compliance verification. For example, reliance on public compliance documentation without a formal security assessment suggests insufficient due diligence.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:10:21.413Z",
+      "clause": "5",
+      "controlId": "5.24",
+      "controlTitle": "Information security incident management planning and preparation",
+      "evidence_used": "Incident log maintained by Remy Okafor: 'Not a formal system — just keeping track of things that have happened.'",
+      "rationale": "The organization has some level of incident management procedures documented, such as an informal incident log and reminders regarding security best practices in Slack. However, there is evidence of lacking formal processes and training related to incident response, such as the absence of formal security assessments and the undefined business continuity plan.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:10:24.371Z",
+      "clause": "5",
+      "controlId": "5.25",
+      "controlTitle": "Assessment and decision on information security events",
+      "evidence_used": "Note: 'Not a formal system — just keeping track of things that have happened.'",
+      "rationale": "The organization has informal incident logs and reports security events, indicating some assessment and response to information security incidents. However, the lack of a formal system for incident logging and assessment, as well as ambiguous procedures for reporting incidents, reveal shortcomings in adherence to the control's requirements.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:10:27.581Z",
+      "clause": "5",
+      "controlId": "5.26",
+      "controlTitle": "Response to information security incidents",
+      "evidence_used": "Informal Log Maintained by: Remy Okafor Note: 'Not a formal system — just keeping track of things that have happened.'",
+      "rationale": "The evidence shows that there is an informal incident log maintained by Remy Okafor, indicating some level of response to information security incidents. However, there are no formal documented procedures for handling incidents, and the assessment processes are deemed informal or not maintained: 'Not a formal system — just keeping track of things that have happened.' This demonstrates some implementation but lacks the structure expected for compliance.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:10:31.225Z",
+      "clause": "5",
+      "controlId": "5.27",
+      "controlTitle": "Learning from information security incidents",
+      "evidence_used": "Note: 'Not a formal system — just keeping track of things that have happened.'",
+      "rationale": "The organization has informal documentation of incidents and events, including responses to incidents like the credential stuffing attack and Dependabot vulnerability. However, there is no formal system or documented process for learning from these incidents to strengthen security controls, indicated by Remy's note on the informal log and a lack of formal assessments.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:10:34.754Z",
+      "clause": "5",
+      "controlId": "5.28",
+      "controlTitle": "Collection of evidence",
+      "evidence_used": "Note: 'Not a formal system — just keeping track of things that have happened.'",
+      "rationale": "The organization has not established formal procedures for the identification, collection, acquisition, and preservation of evidence related to information security events. Notably, incidents are recorded in an informal log which lacks a structured approach to evidence management. Additionally, there is no formal incident response plan or privacy assessment documented.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:10:40.799Z",
+      "clause": "5",
+      "controlId": "5.29",
+      "controlTitle": "Information security during disruption",
+      "evidence_used": "We've had a couple of cases where people have done this without thinking. Not blaming anyone, just want to be careful.",
+      "rationale": "The organization has identified critical dependencies, such as Shopify, AWS, and Google Workspace, and has communicated the potential impacts of their downtime. However, there is no formal Business Continuity Plan (BCP) written, and disaster scenarios have not been documented. Additionally, while there are reminders regarding security practices among team members, a comprehensive approach to information security during disruptions is lacking.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:10:48.396Z",
+      "clause": "5",
+      "controlId": "5.30",
+      "controlTitle": "ICT readiness for business continuity",
+      "evidence_used": "\"We haven't written a formal BCP.\" — Remy",
+      "rationale": "The organization has acknowledged the need for business continuity but has not documented a formal Business Continuity Plan (BCP), as indicated by Remy's statement. The evidence shows reliance on the availability guarantees of external services without an established internal strategy for ICT continuity.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:10:53.027Z",
+      "clause": "5",
+      "controlId": "5.31",
+      "controlTitle": "Legal, statutory, regulatory and contractual requirements",
+      "evidence_used": "We haven't written a formal BCP. 'It's on the to-do list before the next funding round.' — Remy",
+      "rationale": "The organization has made attempts to document legal, statutory, regulatory, and contractual requirements relevant to information security, such as mentioning compliance-related documents (e.g., SOC2 Type II for Shopify and PCI compliance for Stripe). However, the evidence indicates gaps in formal policy updates and the lack of a comprehensive record of processing activities or formal security assessments for various third-party services, which detracts from full compliance.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:10:57.044Z",
+      "clause": "5",
+      "controlId": "5.32",
+      "controlTitle": "Intellectual property rights",
+      "evidence_used": "We haven't written a formal BCP.",
+      "rationale": "The organization does not have written procedures in place to protect intellectual property rights, as evident from the lack of formal training on security topics and the general acknowledgment of insufficient risk management practices. Furthermore, there is an indication that the organization has not formally documented critical dependencies and disaster scenarios, which is essential in protecting intellectual property.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:11:01.463Z",
+      "clause": "5",
+      "controlId": "5.33",
+      "controlTitle": "Protection of records",
+      "evidence_used": "This document is our attempt to write down how we handle IT and security. We know it's not perfect but it covers the basics.",
+      "rationale": "The organization has a policy regarding the handling of customer data which states to use company accounts and not to export data to personal accounts. However, there are multiple instances of informal logging without formal procedures for incidents, and no formal privacy assessments or reviews of cloud service compliance, indicating gaps in the control's implementation.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:11:09.834Z",
+      "clause": "5",
+      "controlId": "5.34",
+      "controlTitle": "Privacy and protection of personal identifiable information (PII)",
+      "evidence_used": "We should probably get a lawyer to look at it. — Remy",
+      "rationale": "The organization identifies the need to protect personal identifiable information (PII) through its IT and Security Policy and mentions the existence of a Privacy Policy. However, there are several gaps, including the lack of formal assessments of compliance with privacy regulations, absence of a documented data register, and no legal review of the privacy policy, which indicates that aspects of the control are missing.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:11:16.329Z",
+      "clause": "5",
+      "controlId": "5.35",
+      "controlTitle": "Independent review of information security",
+      "evidence_used": "Remy's note: 'We've got a bunch of SaaS tools with access to customer data that I haven't really thought about from a security perspective.'",
+      "rationale": "The organization has not conducted a formal independent review of its information security approach, relying instead on the compliance documentation of third-party vendors without performing its own assessments. Additionally, there is no evidence of planned intervals for review or a formal system in place for security assessments, as acknowledged in Remy's note about not really considering the security perspective of SaaS tools.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:11:20.973Z",
+      "clause": "5",
+      "controlId": "5.36",
+      "controlTitle": "Compliance with policies, rules and standards for information security",
+      "evidence_used": "Last updated: June 2023. We should probably update this. — Remy",
+      "rationale": "The evidence indicates that while there is an IT and Security Policy in place, it was last updated in June 2023 and there are multiple mentions of gaps, such as no formal Business Continuity Plan and no formal security assessments of SaaS tools with access to customer data. Additionally, there is no formal security training or incident management documented, showing a lack of regular review and compliance with security policies.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:11:25.534Z",
+      "clause": "5",
+      "controlId": "5.37",
+      "controlTitle": "Documented operating procedures",
+      "evidence_used": "We haven't written a formal BCP.",
+      "rationale": "The organization has informal documentation of their operational procedures, but they have not developed a formal Business Continuity Plan (BCP) or consistently documented procedures for information processing facilities. Evidence indicates critical dependencies and disaster scenarios have been discussed, yet no formal documentation exists to guide personnel.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:11:32.004Z",
+      "clause": "6",
+      "controlId": "6.1",
+      "controlTitle": "Screening",
+      "evidence_used": "Remy usually remembers the main ones (Google, Slack, GitHub, AWS). Sometimes things get missed if it's a sudden departure or everyone's busy.",
+      "rationale": "The evidence indicates that there is no formal security assessment or ongoing background checks for staff, including contractors. Mia mentions that new starters receive minimal onboarding without formal security induction or signed training acknowledgment, and no formal checklist exists for offboarding procedures which could lead to oversight in disabling accounts of departing personnel.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:11:35.113Z",
+      "clause": "6",
+      "controlId": "6.2",
+      "controlTitle": "Terms and conditions of employment",
+      "evidence_used": "All FT staff have written contracts with confidentiality clause. Confirmed by Mia.",
+      "rationale": "The employment contracts for all full-time staff include a confidentiality clause, indicating some level of attention to information security in the context of employment. However, there is no formal security training conducted, and no signed training acknowledgment, which could be seen as a gap in ensuring all employees understand their responsibilities regarding information security.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:11:37.248Z",
+      "clause": "6",
+      "controlId": "6.3",
+      "controlTitle": "Information security awareness, education and training",
+      "evidence_used": "Formal security training: None conducted. No phishing simulations.",
+      "rationale": "The evidence indicates that no formal security training has been conducted, and there are no phishing simulations in place. Although there is some informal communication about security topics, there is no structured training or documented awareness programs, which fails to meet the control requirement for appropriate information security awareness and training.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:11:39.652Z",
+      "clause": "6",
+      "controlId": "6.4",
+      "controlTitle": "Disciplinary process",
+      "evidence_used": "Formal security training: None conducted. No phishing simulations.",
+      "rationale": "The evidence indicates a lack of a formal disciplinary process for handling information security policy violations. There are no documented procedures or clear enforcement mechanisms mentioned, and training on security policies appears to be minimal and informal.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:11:42.798Z",
+      "clause": "6",
+      "controlId": "6.5",
+      "controlTitle": "Responsibilities after termination or change of employment",
+      "evidence_used": "\"We don't have a formal checklist. Remy usually remembers the main ones (Google, Slack, GitHub, AWS). Sometimes things get missed if it's a sudden departure or everyone's busy.\" — Mia",
+      "rationale": "The evidence suggests that there is no formal offboarding checklist and processes for terminating accounts of personnel who leave the organization, leading to concerns that accounts may remain active after employment changes. For example, Mia states, 'Sometimes things get missed if it's a sudden departure or everyone's busy.'",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:11:48.121Z",
+      "clause": "6",
+      "controlId": "6.6",
+      "controlTitle": "Confidentiality or non-disclosure agreements",
+      "evidence_used": "Confidentiality agreements: Dev and ops staff sign an NDA as part of the employment contract. Contractors sign a freelance agreement with a confidentiality clause.",
+      "rationale": "The evidence indicates that confidentiality agreements are signed by dev and ops staff as part of their employment contracts, and contractors also sign agreements with confidentiality clauses. However, there is no mention of a formal process for regularly reviewing these agreements or ensuring that all relevant interested parties are consistently included.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:11:52.264Z",
+      "clause": "6",
+      "controlId": "6.7",
+      "controlTitle": "Remote working",
+      "evidence_used": "We don't actually have a VPN set up yet. For now just avoid public wifi for anything sensitive or use your phone hotspot.",
+      "rationale": "The organization acknowledges the need for security measures when working remotely, as noted in the IT and Security Policy which states to use the company VPN when on public wifi. However, it explicitly states that a VPN is not yet set up, indicating a gap in compliance for remote work security measures. Additionally, there is no formal security training conducted for employees, which contributes to the incomplete implementation of remote working security.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:11:55.699Z",
+      "clause": "6",
+      "controlId": "6.8",
+      "controlTitle": "Information security event reporting",
+      "evidence_used": "Note: 'Not a formal system — just keeping track of things that have happened.'",
+      "rationale": "The organization has informal mechanisms for reporting security events, evident from the informal log maintained by Remy Okafor. However, there is no formal system or documented procedures to facilitate timely reporting of observed or suspected information security events, which indicates that while some reporting occurs, it is not structured or compliant with the control requirement.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:11:58.144Z",
+      "clause": "7",
+      "controlId": "7.1",
+      "controlTitle": "Physical security perimeters",
+      "evidence_used": "Remy note: 'We've got a bunch of SaaS tools with access to customer data that I haven't really thought about from a security perspective.'",
+      "rationale": "The evidence indicates that while some discussions about security exist, there is no formal security assessment or documented procedures addressing the definition or use of security perimeters. Additionally, there are multiple vulnerabilities identified in systems, such as open SSH ports and lack of 2FA enforcement, which demonstrate inadequate physical security measures.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:12:00.599Z",
+      "clause": "7",
+      "controlId": "7.2",
+      "controlTitle": "Physical entry",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided evidence does not address the control topic of physical entry controls and access points at all, focusing instead on IT security policies, incident logs, and vendor assessments. There is no mention of physical security measures or access management related to physical areas.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T12:12:03.284Z",
+      "clause": "7",
+      "controlId": "7.3",
+      "controlTitle": "Securing offices, rooms and facilities",
+      "evidence_used": "We don't control physical access — WeWork manages building access.",
+      "rationale": "The evidence indicates that the organization uses a shared coworking space and does not control physical access, relying on WeWork to manage it. Additionally, it was noted that there was no full-disk encryption required or verified, which poses a risk to physical security.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:12:06.328Z",
+      "clause": "7",
+      "controlId": "7.4",
+      "controlTitle": "Physical security monitoring",
+      "evidence_used": "We don't control physical access — WeWork manages building access.",
+      "rationale": "The evidence indicates that Thatch & Co does not have formal physical security monitoring measures in place. It is noted that they rely on the physical security measures managed by WeWork, and there is no mention of active monitoring for unauthorized physical access.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:12:09.631Z",
+      "clause": "7",
+      "controlId": "7.5",
+      "controlTitle": "Protecting against physical and environmental threats",
+      "evidence_used": "Remy's mental model: \"Shopify and Google have better uptime than anything we'd build ourselves.\"",
+      "rationale": "While there is evidence of some measures related to physical and environmental threat protection, such as reliance on AWS and third-party services' compliance documentation, critical dependencies and disaster scenarios have not been formally documented. The individual notes point out the lack of a formal business continuity plan and the absence of a defined recovery strategy.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:12:15.203Z",
+      "clause": "7",
+      "controlId": "7.6",
+      "controlTitle": "Working in secure areas",
+      "evidence_used": "Remy's note: \"We've got a bunch of SaaS tools with access to customer data that I haven't really thought about from a security perspective. If any of them got breached, that's our customers' data. Something to think about.\"",
+      "rationale": "The evidence indicates that there are significant gaps in implementing security measures for working in secure areas. The lack of formal assessments for SaaS tools that have access to customer data, the reliance on public compliance documentation without further evaluation, and the absence of multifactor authentication (MFA) for all users highlight shortcomings in security controls. Additionally, the note from Remy regarding the concern over potential breaches demonstrates an awareness of security risks but no effective implementation of necessary controls.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:12:18.640Z",
+      "clause": "7",
+      "controlId": "7.7",
+      "controlTitle": "Clear desk and clear screen",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided documents do not contain any relevant information regarding clear desk and clear screen rules. There is no mention of policies or procedures addressing these practices.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T12:12:21.649Z",
+      "clause": "7",
+      "controlId": "7.8",
+      "controlTitle": "Equipment siting and protection",
+      "evidence_used": "Remy note: 'We've got a bunch of SaaS tools with access to customer data that I haven't really thought about from a security perspective.'",
+      "rationale": "The organization has not conducted formal security assessments for several critical SaaS applications that handle customer data, such as Klaviyo and Gorgias. Additionally, there are no documented measures to ensure the physical protection of equipment or the enforcement of essential security controls like full-disk encryption on devices.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:12:24.611Z",
+      "clause": "7",
+      "controlId": "7.9",
+      "controlTitle": "Security of assets off-premises",
+      "evidence_used": "We haven't written a formal BCP.",
+      "rationale": "The evidence shows a lack of formal security assessments or proper documentation for off-site asset protection. For example, there is no formal Business Continuity Plan, and the organization relies on third-party services without conducting adequate risk assessments. Additionally, there are issues with the enforcement of security practices, such as not having 2FA enforced for all users.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:12:28.993Z",
+      "clause": "7",
+      "controlId": "7.10",
+      "controlTitle": "Storage media",
+      "evidence_used": "Automated backups enabled. Retention: 7 days. No manual snapshot schedule. EC2: No snapshots configured. But admin-tools has some config stored locally that isn't in source control. [Remy note: \"This is a mess. We need to clean up admin-tools.\"]",
+      "rationale": "The organization has some mechanisms for managing storage media, such as automated backups for RDS and versioning enabled on one S3 bucket. However, there are notable gaps in formal procedures, such as the lack of a backup and restore test and inconsistent snapshot management for EC2 instances, as indicated by the note from Remy on the need to clean up admin-tools.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:12:32.773Z",
+      "clause": "7",
+      "controlId": "7.11",
+      "controlTitle": "Supporting utilities",
+      "evidence_used": "We haven't written a formal BCP.",
+      "rationale": "The evidence provided indicates that there is no formal Business Continuity Plan (BCP) in place, which is necessary to protect information processing facilities from power failures and other disruptions. Additionally, the lack of documented disaster scenarios and backup testing further illustrates inadequacies in the control implementation.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:12:34.985Z",
+      "clause": "7",
+      "controlId": "7.12",
+      "controlTitle": "Cabling security",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided evidence does not mention any measures or policies related to the physical security of cabling. There are no discussions or procedures outlined about securing cables that carry power, data or support information services.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T12:12:39.901Z",
+      "clause": "7",
+      "controlId": "7.13",
+      "controlTitle": "Equipment maintenance",
+      "evidence_used": "‘No manual snapshot schedule’ and ‘No formal patch management process’",
+      "rationale": "The organization has not performed a formal security assessment for their AWS environment or the SaaS tools used, and there is no documented formal maintenance process for critical equipment, particularly with regards to backup and restoration tests. Additionally, there is a lack of patch management process, highlighted by open vulnerabilities noted in the evidence. This indicates that the control for equipment maintenance is not adequately implemented.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:12:43.317Z",
+      "clause": "7",
+      "controlId": "7.14",
+      "controlTitle": "Secure disposal or re-use of equipment",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The evidence provided does not address the topic of secure disposal or re-use of equipment containing storage media. There are no mentions or details regarding procedures for the verification of sensitive data removal or secure overwriting prior to the disposal or re-use of such equipment.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T12:12:46.226Z",
+      "clause": "8",
+      "controlId": "8.1",
+      "controlTitle": "User endpoint devices",
+      "evidence_used": "MFA available — not enforced for all users (see below). No DLP configured.",
+      "rationale": "The evidence shows that the organization has attempted to implement user endpoint device protection through some controls, such as recommending MFA and password management practices. However, there are significant gaps, such as inconsistent enforcement of MFA, lack of formal security assessments for third-party services, and no documented processes for securely managing user devices.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:12:49.027Z",
+      "clause": "8",
+      "controlId": "8.2",
+      "controlTitle": "Privileged access rights",
+      "evidence_used": "contractor_felix's IAM account. I checked. It's still active. Should disable it.",
+      "rationale": "The organization has expressed awareness of multiple security concerns but has not fully addressed privileged access management. Specifically, the IAM account for contractor_felix remains active despite his departure, and there is a lack of multi-factor authentication on several key accounts, which compromises the control requirement.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:12:53.009Z",
+      "clause": "8",
+      "controlId": "8.3",
+      "controlTitle": "Information access restriction",
+      "evidence_used": "MFA available — not enforced for all users (see below). No security assessment or DPA.",
+      "rationale": "The organization has established a security policy that emphasizes the use of two-factor authentication and data handling procedures, but there are significant gaps. For example, MFA is not enforced for all users, and there is no formal security assessment for many SaaS tools that have access to sensitive customer information, indicating incomplete implementation of information access restrictions.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:12:55.703Z",
+      "clause": "8",
+      "controlId": "8.4",
+      "controlTitle": "Access to source code",
+      "evidence_used": "Access keys: deploy_bot has an access key. dev.kai has a personal access key 'for local testing' that we keep meaning to rotate. Last rotated: can't remember. Maybe 18 months ago?",
+      "rationale": "While access to source code and development tools is mentioned, there are several areas of concern regarding access management. For instance, the contractor_felix IAM account remains active despite the individual's departure, and not all users have 2FA enabled. These points highlight gaps in the management of access that prevent full compliance.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:12:59.078Z",
+      "clause": "8",
+      "controlId": "8.5",
+      "controlTitle": "Secure authentication",
+      "evidence_used": "MFA available — not enforced for all users (see below).",
+      "rationale": "While the IT and Security Policy addresses the implementation of two-factor authentication (2FA) and secure password practices, there are inconsistencies in enforcement. For example, MFA is not enforced for all users in Google Workspace, and there are instances of non-compliance with access key management. Additionally, the contractor's IAM account was still active after they had finished their assignment, indicating lapses in access control management.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:13:01.451Z",
+      "clause": "8",
+      "controlId": "8.6",
+      "controlTitle": "Capacity management",
+      "evidence_used": "Remy's note: 'This is a mess. We need to clean up admin-tools.'",
+      "rationale": "The evidence indicates that the organization is aware of capacity management practices as they monitor their AWS environment resources, but there is no formal or documented procedure for adjusting them in line with current and expected capacity requirements. The notes emphasize the need for improvement and indicate tasks that are known gaps.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:13:04.058Z",
+      "clause": "8",
+      "controlId": "8.7",
+      "controlTitle": "Protection against malware",
+      "evidence_used": "\"Formal security training: None conducted. No phishing simulations.\"",
+      "rationale": "The organization has not conducted any formal security training or phishing simulations to raise user awareness about malware threats. There is mention of a lack of formal training initiatives and reliance on informal communication about security scares, indicating a gap in structured user awareness strategies necessary for effective malware protection.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:13:08.609Z",
+      "clause": "8",
+      "controlId": "8.8",
+      "controlTitle": "Management of technical vulnerabilities",
+      "evidence_used": "Remy note: \"We've got a bunch of SaaS tools with access to customer data that I haven't really thought about from a security perspective.\"",
+      "rationale": "The evidence indicates that while the organization is aware of the need for security measures related to their suppliers and SaaS tools, they have not conducted any formal security assessments for critical services like Shopify, Stripe, AWS, or others. Furthermore, there is no documented evaluation or formal response to technical vulnerabilities, and reliance on third-party compliance documentation is not adequate.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:13:10.709Z",
+      "clause": "8",
+      "controlId": "8.9",
+      "controlTitle": "Configuration management",
+      "evidence_used": "Remy note: 'We've got a bunch of SaaS tools with access to customer data that I haven't really thought about from a security perspective.'",
+      "rationale": "The evidence shows some aspects of configuration management are addressed, such as the existence of an IT and Security Policy and the mention of security configurations. However, there are significant gaps, particularly regarding formal reviews of security configurations, a lack of documented procedures for assessing third-party services, and no formal security assessments beyond public compliance documentation.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:13:15.839Z",
+      "clause": "8",
+      "controlId": "8.10",
+      "controlTitle": "Information deletion",
+      "evidence_used": "RDS: Automated backups enabled. Retention: 7 days. No manual snapshot schedule. EC2: No snapshots configured.",
+      "rationale": "The evidence indicates that there are no formal processes for verifying data deletions. Specifically, the notes mention that configurations in the EC2 instances have not been managed correctly, and automated backups have a retention period of only 7 days without a manual snapshot schedule to ensure proper deletion of old data. Additionally, S3 versioning is not consistently managed across all buckets, indicating a lack of compliance with control requirements.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:13:19.820Z",
+      "clause": "8",
+      "controlId": "8.11",
+      "controlTitle": "Data masking",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The evidence provided does not mention data masking or any related policies regarding its implementation. There are several incidents and policy notes, but none specifically address data masking practices within Thatch & Co.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T12:13:23.772Z",
+      "clause": "8",
+      "controlId": "8.12",
+      "controlTitle": "Data leakage prevention",
+      "evidence_used": "No DLP configured. Klaviyo has access to customer email addresses and purchase history for marketing. We've got a bunch of SaaS tools with access to customer data that I haven't really thought about from a security perspective.",
+      "rationale": "The evidence indicates that there are no data leakage prevention (DLP) measures configured across various systems that handle sensitive information, such as the lack of DLP in Google Workspace and the informal nature of security practices surrounding SaaS tools that access customer data. Additionally, there is a general acknowledgment that security assessments and procedures for these systems are insufficient.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:13:27.363Z",
+      "clause": "8",
+      "controlId": "8.13",
+      "controlTitle": "Information backup",
+      "evidence_used": "RDS: Automated backups enabled. Retention: 7 days. No manual snapshot schedule. EC2: No snapshots configured. Restore tested? No. We've never done a formal restore test.",
+      "rationale": "The evidence indicates that RDS automated backups are enabled with a 7-day retention, but there is a lack of backup configuration for EC2 instances and no verification of restore tests. Additionally, there is an acknowledgment of required improvements, such as cleaning up admin-tools and conducting formal backup and restore tests.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:13:29.649Z",
+      "clause": "8",
+      "controlId": "8.14",
+      "controlTitle": "Redundancy of information processing facilities",
+      "evidence_used": "We haven't written a formal BCP.",
+      "rationale": "The organization has identified critical dependencies like Shopify and AWS which impact their operations, but they have not implemented a formal Business Continuity Plan (BCP) or documented disaster recovery scenarios. Furthermore, their current reliance on external vendors for uptime without a structured strategy to cope with outages indicates that their redundancy measures may not sufficiently meet potential availability requirements.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:13:32.422Z",
+      "clause": "8",
+      "controlId": "8.15",
+      "controlTitle": "Logging",
+      "evidence_used": "CloudTrail: Enabled. Logs going to S3 bucket (thatch-cloudtrail-logs). Not sure of retention setting — probably default 90 days. CloudWatch: Some application metrics. No formal alerting setup beyond billing alerts.",
+      "rationale": "The organization has logging enabled for CloudTrail, indicating some effort to produce and store logs. However, there are several areas of concern including the lack of formal alerting for CloudWatch, an absence of a SIEM solution, and a reliance on informal logging by an individual rather than a formalized logging process.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:13:35.073Z",
+      "clause": "8",
+      "controlId": "8.16",
+      "controlTitle": "Monitoring activities",
+      "evidence_used": "Note: \"Not a formal system — just keeping track of things that have happened.\"",
+      "rationale": "The organization has informal monitoring activities for anomalous behavior, such as flagging unusual login patterns in customer accounts and addressing critical vulnerabilities from Dependabot. However, there is no formalized or comprehensive monitoring system in place, and certain necessary controls, like a key rotation policy and incident reporting to authorities, are missing or not documented.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:13:38.372Z",
+      "clause": "8",
+      "controlId": "8.17",
+      "controlTitle": "Clock synchronization",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided evidence does not address the topic of clock synchronization, nor does it mention any time sources or procedures related to synchronizing the clocks of information processing systems. Therefore, it is impossible to assess compliance for this control.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T12:13:42.249Z",
+      "clause": "8",
+      "controlId": "8.18",
+      "controlTitle": "Use of privileged utility programs",
+      "evidence_used": "We run Ubuntu 22.04. Unattended upgrades enabled for security patches. App updates deployed via GitHub Actions pipeline. No formal patch management process.",
+      "rationale": "The evidence indicates that utility programs are being used, such as automated backups and GitHub Actions for app updates, but lacks documented policies or formal controls to manage access and usage of privileged utility programs. There are several unresolved issues, such as open IAM accounts without MFA and lack of formal patch management processes, which suggest the control is not fully implemented.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:13:45.671Z",
+      "clause": "8",
+      "controlId": "8.19",
+      "controlTitle": "Installation of software on operational systems",
+      "evidence_used": "No formal patch management process. Dependencies: We use Dependabot for GitHub repos — it opens PRs for vulnerable packages. We usually merge these when we get to it. There are currently 4 open Dependabot PRs that have been open for 2–3 weeks.",
+      "rationale": "The evidence indicates that while there are some measures in place for managing software installation and updates, such as automated security patches and use of Dependabot for vulnerability management, there is no formal patch management process and insufficient documentation regarding software installation procedures. Additionally, there are open security risks with respect to access controls and account management that are not being addressed consistently.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:13:51.482Z",
+      "clause": "8",
+      "controlId": "8.20",
+      "controlTitle": "Networks security",
+      "evidence_used": "Remy note: 'We've got a bunch of SaaS tools with access to customer data that I haven't really thought about from a security perspective.'",
+      "rationale": "While there is some evidence of network security policies in place, such as the encouragement to enable two-factor authentication and reminders about safely handling customer data, there are significant gaps. Key aspects like comprehensive formal security assessments of third-party vendors accessing sensitive data, a clear access key rotation policy, and the lack of a formal Business Continuity Plan indicate that the control is not fully implemented.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:13:55.981Z",
+      "clause": "8",
+      "controlId": "8.21",
+      "controlTitle": "Security of network services",
+      "evidence_used": "Critical dependencies: - Shopify: If down, no sales - AWS: If down, no API / order processing for B2B clients - Google Workspace: If down, no internal comms - Stripe: If down, no payments Disaster scenarios: Never formally documented.",
+      "rationale": "The organization has identified critical dependencies on various network services and has acknowledged their availability guarantees. However, there is no formal Business Continuity Plan (BCP) documented, which limits the effectiveness of monitoring and implementation of service requirements. Additionally, it is noted that security assessments for these services rely on public documentation without formal reviews.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:13:58.073Z",
+      "clause": "8",
+      "controlId": "8.22",
+      "controlTitle": "Segregation of networks",
+      "evidence_used": "We haven't written a formal BCP.",
+      "rationale": "The evidence shows that there is no formal process for ensuring segregation of networks for different groups of information services and users. Although there are critical dependencies identified, there is a lack of documented processes or technical implementations that ensure network segregation as required by the control. For example, the Slack messages and training notes reflect informal communications rather than a formalized policy or procedure related to network segregation.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:14:00.102Z",
+      "clause": "8",
+      "controlId": "8.23",
+      "controlTitle": "Web filtering",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided evidence does not address the control requirement of web filtering or managing access to external websites to reduce exposure to malicious content. There are no documented procedures, policies, or assessments related to web filtering in the retrieved evidence.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T12:14:02.372Z",
+      "clause": "8",
+      "controlId": "8.24",
+      "controlTitle": "Use of cryptography",
+      "evidence_used": "Outcome: No breach. Production secrets are in a separate AWS Secrets Manager (set up by Kai in Dec 2024, not everyone's using it yet).",
+      "rationale": "The control requirement for the effective use of cryptography, including key management, is not adequately addressed in the provided evidence. Although there is a mention of AWS Secrets Manager for managing production secrets, it is noted that 'not everyone's using it yet,' indicating inconsistent implementation and verification of cryptographic controls.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:14:05.027Z",
+      "clause": "8",
+      "controlId": "8.25",
+      "controlTitle": "Secure development life cycle",
+      "evidence_used": "We usually merge these when we get to it. There are currently 4 open Dependabot PRs that have been open for 2–3 weeks.",
+      "rationale": "The documentation outlines some security practices regarding software and system development, such as the use of GitHub Actions for deployments and awareness of security patches via Dependabot. However, there is a lack of formal secure development lifecycle processes and verification of their implementation, indicating that while there are efforts in place, they are not fully compliant with the control requirements.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:14:07.731Z",
+      "clause": "8",
+      "controlId": "8.26",
+      "controlTitle": "Application security requirements",
+      "evidence_used": "Remy note: 'We've got a bunch of SaaS tools with access to customer data that I haven't really thought about from a security perspective.'",
+      "rationale": "The evidence indicates that while the organization utilizes various third-party applications, there is no formal security assessment of these applications, which is a critical component of the control requirement. Remy explicitly notes that they 'haven't really thought about' the security of the SaaS tools that have access to customer data, indicating a lack of formal identification, specification, and approval of security requirements.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:14:11.847Z",
+      "clause": "8",
+      "controlId": "8.27",
+      "controlTitle": "Secure system architecture and engineering principles",
+      "evidence_used": "Remy has a general understanding of the AWS shared responsibility model. We've never reviewed the AWS shared responsibility model formally.",
+      "rationale": "The evidence indicates that there are documented security practices in the IT and Security Policy, including the establishment of two-factor authentication and a reminder for its enforcement. However, there are gaps in formal assessments of third-party services and a lack of comprehensive security assessments for several SaaS tools used by the organization, demonstrating incomplete application of secure system architecture and engineering principles.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:14:20.317Z",
+      "clause": "8",
+      "controlId": "8.28",
+      "controlTitle": "Secure coding",
+      "evidence_used": "We use Dependabot for GitHub repos — it opens PRs for vulnerable packages. We usually merge these when we get to it. There are currently 4 open Dependabot PRs that have been open for 2–3 weeks.",
+      "rationale": "The evidence indicates that secure coding principles are addressed through the use of automated processes like Dependabot for vulnerable package management and Unattended upgrades for security patches on the EC2 instances. However, there is no formal secure coding training conducted for the development team, and some dependencies are not being promptly updated as indicated by the open Dependabot PRs over 2-3 weeks.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:14:24.774Z",
+      "clause": "8",
+      "controlId": "8.29",
+      "controlTitle": "Security testing in development and acceptance",
+      "evidence_used": "We run Ubuntu 22.04. Unattended upgrades enabled for security patches. App updates deployed via GitHub Actions pipeline. No formal patch management process.",
+      "rationale": "The evidence indicates that there are security testing processes in place, such as the mention of Dependabot for vulnerability scanning and automated backup of RDS, but there is no formal documented process for security testing in the development life cycle. The lack of a structured patch management process and no formal verification of restore tests point to missing elements in the implementation.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:14:29.048Z",
+      "clause": "8",
+      "controlId": "8.30",
+      "controlTitle": "Outsourced development",
+      "evidence_used": "Mia usually remembers the main ones (Google, Slack, GitHub, AWS). Sometimes things get missed if it's a sudden departure or everyone's busy.",
+      "rationale": "The organization provides informal oversight of contractor activities, as indicated by the note on contractor_felix's IAM account, but lacks formalized monitoring and review processes. Additional improvements are needed in ensuring the security of contractor accounts and verifying their access once their engagement ends.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:14:32.305Z",
+      "clause": "8",
+      "controlId": "8.31",
+      "controlTitle": "Separation of development, test and production environments",
+      "evidence_used": "Key services: - EC2: 3 instances (api-prod, api-staging, admin-tools) - RDS: production customer database - ... Port 22 (SSH): open to 0.0.0.0/0 [flagged by Kai as a risk — should be restricted to office IP or bastion. TODO.]",
+      "rationale": "The evidence indicates some level of separation between development, testing, and production environments, particularly with separate EC2 instances and RDS configurations. However, there are significant gaps in security practices, such as the lack of proper access management for IAM accounts and unsecured ports, indicating that the control is not fully implemented.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:14:35.026Z",
+      "clause": "8",
+      "controlId": "8.32",
+      "controlTitle": "Change management",
+      "evidence_used": "We should probably update this.",
+      "rationale": "The evidence clearly indicates that there is no formal change management process in place. The IT and Security Policy lacks any mention of change management procedures, and there is no documentation supporting systematic changes to information processing facilities and information systems.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T12:14:37.674Z",
+      "clause": "8",
+      "controlId": "8.33",
+      "controlTitle": "Test information",
+      "evidence_used": "We haven't written a formal BCP. [...] We've got a bunch of SaaS tools with access to customer data that I haven't really thought about from a security perspective.",
+      "rationale": "The organization's IT and Security Policy outlines several key security measures, such as the use of a password manager and the importance of enabling two-factor authentication. However, it lacks formal documentation and assessments regarding vendor security, data handling, and incident management processes, indicating that while some controls are in place, they are not fully comprehensive or verified.",
+      "status": "partially_compliant"
+    },
+    {
+      "controlId": "8.34",
+      "controlTitle": "Protection of information systems during audit testing",
+      "clause": "8",
+      "status": "non_compliant",
+      "rationale": "The evidence indicates that there is no formal security assessment conducted for the operational systems involved, such as Shopify, AWS, and other third-party vendors. There is a reliance on public compliance documentation without an adequately planned and agreed audit process as required by control ID 8.34.",
+      "evidence_used": "We've never done a formal security assessment — they're Shopify. SOC2 Type II is public. We rely on that.",
+      "assessedAt": "2026-05-07T12:14:42.258Z"
+    }
+  ]
+}
