@@ -1,0 +1,58 @@
+ARCTURUS FINANCIAL SERVICES PTY LTD
+Backup and Recovery Procedure
+Version: 2.2
+Owner: IT Infrastructure — Leo Huang
+Last Reviewed: 05 February 2025
+Classification: Internal
+
+─────────────────────────────────────────────
+1. OVERVIEW
+This document describes the backup and recovery procedures for AFS information systems.
+
+2. BACKUP SCHEDULE
+
+SYSTEM        | TYPE        | FREQUENCY   | RETENTION | LOCATION       | ENCRYPTION
+--------------|-------------|-------------|-----------|----------------|------------
+FINCORE       | Full        | Daily 01:00 | 90 days   | DC2 + S3 (AES) | Yes
+CUSTDB        | Full        | Daily 01:30 | 1 year    | DC2 + S3 (AES) | Yes
+File Share    | Incremental | Hourly      | 30 days   | DC2            | Yes
+AD/Identity   | Full        | Daily 02:00 | 60 days   | DC2            | Yes
+SIEM config   | Weekly      | Sunday 03:00| 90 days   | S3             | Yes
+Dev/Test Env  | Snapshot    | Weekly      | 14 days   | AWS S3         | Yes
+
+3. RECOVERY OBJECTIVES (as per BCP v3.1)
+
+SYSTEM        | RTO    | RPO
+--------------|--------|-------
+FINCORE       | 4 hours| 1 hour
+CUSTDB        | 4 hours| 1 hour
+File Share    | 8 hours| 1 hour
+Email (O365)  | 4 hours| Managed by Microsoft
+Core Network  | 2 hours| N/A
+
+4. RESTORE TESTING
+
+Restore tests are conducted monthly on a rotating schedule. Tests must verify:
+- Successful restore to isolated test environment
+- Data integrity check (hash verification)
+- Documentation of time taken vs. RTO targets
+
+RESTORE TEST LOG (last 6 months):
+
+Date       | System     | Tester     | Outcome  | Time Taken | Notes
+-----------|------------|------------|----------|------------|-------------------------------
+Jan 2025   | CUSTDB     | L. Huang   | PASS     | 2h 45min   | Within RTO
+Feb 2025   | FINCORE    | L. Huang   | PASS     | 3h 10min   | Within RTO
+Mar 2025   | File Share | L. Huang   | PASS     | 1h 05min   | N/A
+Apr 2025   | CUSTDB     | L. Huang   | PASS     | 2h 55min   | Within RTO
+[No May test completed yet — scheduled for 15 May 2025]
+
+5. OFFSITE STORAGE
+All backups are replicated to AWS S3 (ap-southeast-2b) — geographically separate from primary DC. S3 bucket is versioned and protected by S3 Object Lock (WORM, 90-day minimum).
+
+6. BACKUP EXCEPTIONS
+- Salesforce (CRM): Backup handled by Salesforce. AFS exports weekly data snapshot manually — last export: 10 April 2025. [NOTE: Salesforce export automation request pending — JIRA INFRA-559]
+- MYOB (Payroll): SaaS provider manages backups. DPA confirms retention of 7 years.
+
+7. RESPONSIBILITIES
+Backups monitored daily by NOC. Failures are alerted via PagerDuty to IT Infrastructure on-call.

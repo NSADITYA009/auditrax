@@ -1,0 +1,66 @@
+VANTAGE LOGISTICS GROUP
+Backup Status — IT Notes
+Craig Dawson, IT Manager
+Date: February 2025
+
+─────────────────────────────────────────────
+Current backup situation:
+
+FleetTrack: SQL Server backup runs nightly to the backup NAS. I set this up in 2021. Think it's still running — checked the NAS last November and there were recent files there. Haven't done a formal restore test. Should probably do that.
+
+WMS: AWS-hosted. AWS does automated snapshots but I haven't set a custom snapshot policy. Using whatever AWS defaults are. Retention is probably 7 days? Not sure.
+
+MYOB (Finance): SaaS — MYOB handles their own backups. I assume they're fine.
+
+O365 Email: Microsoft. Should be fine. We don't have a third-party O365 backup though — if someone deletes emails the retention is only 30 days before permanent deletion.
+
+Servers / NAS (on-prem): Covered by Veeam to the backup NAS.
+Last Veeam job log I checked: 14 November 2024 — all jobs showed "Success"
+[Note to self: Veeam console is showing some warnings since the Windows Update in Jan 2025 — need to look into that]
+
+Restoration test history: The last time I tested a restore was probably 2022. There was a spreadsheet somewhere that Julie kept. I can't find it now.
+
+─────────────────────────────────────────────
+VANTAGE LOGISTICS GROUP
+Vendor / Third-Party Summary (informal)
+Craig Dawson — March 2025
+
+"This isn't a formal document — just my notes for the upcoming audit."
+
+AWS: Our main cloud provider. We've never done a formal assessment — they're AWS so I assume they're fine. No formal contract review done recently. We signed up with a standard business account.
+
+FleetTrack Systems Pty Ltd: Our fleet software. On-premise (or hybrid?). Support contract expires July 2025. They remotely access our server occasionally for maintenance — we give them a VPN account. Not sure if the account is time-limited. They mentioned last year their system hadn't been patched. I raised it with Peter but haven't heard back. Their support tech connects a few times a month.
+
+MYOB: Standard business SaaS. Clicked through their standard T&Cs.
+
+Microsoft (O365): Standard enterprise agreement. No security addendum.
+
+Note: I don't think we have formal security requirements in any of our vendor contracts. Legal might have standard terms but I'm not sure they cover IT security specifics.
+
+─────────────────────────────────────────────
+VANTAGE LOGISTICS GROUP
+Staff Training — Notes from People & Culture
+Danielle Brooks — P&C Manager
+Date: April 2025
+
+Security awareness training: We've done it twice. Once in early 2022 when we onboarded a new HR system, and once in mid-2023 when Craig asked us to include a section in the general compliance training. It was about 20 minutes on phishing and passwords. Most staff completed it — I think we had about 80% completion from what I can remember but the records from that session might be gone because we migrated our training platform.
+
+Since then: Nothing formal has been run. Craig has sent reminder emails to staff about phishing. We got an email in September 2024 from IT about password hygiene.
+
+New starters: The onboarding checklist includes "IT induction with Craig" but it's not always done on day 1 — sometimes new starters get their laptops set up first and the IT induction happens later in the first week, or sometimes not at all depending on how busy Craig is.
+
+Are we doing phishing simulations? No, not that I know of.
+
+─────────────────────────────────────────────
+VANTAGE LOGISTICS GROUP
+MFA Deployment Status
+Craig Dawson — March 2025
+
+Current MFA status:
+- O365: MFA is enabled as an option. About 40% of staff have it turned on. We sent an email in October 2024 saying everyone should enable it but it's not enforced.
+- VPN: MFA not configured. Users connect with username and password only.
+- FleetTrack: No MFA option in the software.
+- WMS: MFA available but not enabled for most users. The operations manager and two supervisors have it on.
+- MYOB: Not sure if MFA is available on their plan.
+
+Plan: I want to enforce MFA for O365 at least. Need management sign-off to enforce it as it will lock out staff who haven't set it up. Raised it in the Feb 2025 management meeting. Still waiting for a decision.

@@ -1,0 +1,81 @@
+MERIDIAN LEGAL PARTNERS LLP
+Internal Communications Extract
+Period: September 2024 – April 2025
+Compiled by: IT Director for audit evidence purposes
+Classification: Strictly Confidential
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[TEAMS | IT-Security | 04 September 2024 16:40]
+cassandra.holt: NDB notification lodged for INC-2024-017. OAIC acknowledged receipt. The DLP rule gap has been patched. I want to do a broader DLP audit in Q4 — the current ruleset was written in 2022 and some of the client classification tagging in iManage has evolved since then.
+margaret.lin (COO): Agreed. Can you also look at whether iManage's own audit trail covers what we'd need to respond to a regulator inquiry? We had a question from a client last week about how we'd demonstrate access logs.
+cassandra.holt: Yes — iManage logs all document access, check-out, email-link generation. I'll put together an evidence package template for regulatory requests.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[EMAIL | From: Cassandra Holt | To: Jonathan Osei-Mensah | 18 November 2024]
+Subject: Access control concern — partner matter access in iManage
+
+Jonathan,
+I want to flag an ongoing issue with how partners access matters in iManage. Several partners retain access to matters from completed engagements, some going back 3+ years. This is not necessary for current work and creates unnecessary data exposure risk.
+
+I'd like to implement a process where, on matter closure, access is restricted to the responsible partner and conflicts team only. This would need a practice directive from you — the partners will push back on the basis of professional responsibility to maintain client records, but read-only audit access can be preserved.
+
+Can we discuss?
+Cassandra
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[EMAIL | From: Jonathan Osei-Mensah | To: Cassandra Holt | 22 November 2024]
+Subject: RE: Access control concern
+
+Cassandra,
+Understood. This is sensitive territory with the partners — I'll need to take it to the partnership meeting. Can you put together a one-pager on the risk rationale that I can share? I don't want to mandate access restrictions without proper consultation.
+Jonathan
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[TEAMS | IT-Security | 05 March 2025 07:52]
+cassandra.holt: INC-2025-008 is contained. H. Beaumont's account is clean — nothing accessed. I've moved him to a YubiKey. The MFA push approval is a real vulnerability — if someone can get the push approved (whether by MFA fatigue or by fooling the user), we lose the protection. I'm going to propose mandatory hardware keys for all partners to the RCC.
+synapse_tech (Synapse Networks — NOC contact): Confirmed no lateral movement on the network. SIEM correlation shows the attacker IP made no internal connections after the O365 session was granted. Looks like they only had web access, not VPN.
+cassandra.holt: Good. The VPN requires separate MFA anyway so that's an additional layer. But the iManage web portal was technically accessible. Lucky the alert fired in 12 minutes.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[EMAIL | From: P. Rodriguez | To: Cassandra Holt | 12 March 2025]
+Subject: Home printing — client documents
+
+Hi Cassandra,
+Quick question — I'm working late tonight on a transaction and I'd like to print the document bundle at home for reviewing over the weekend. The policy says I need explicit partner approval. Is email from the supervising partner sufficient?
+Paula
+
+[EMAIL | Reply: Cassandra Holt | 12 March 2025]
+Paula — yes, email approval from the supervising partner is sufficient. Make sure the documents are securely destroyed after review (cross-cut shredder or return to office shred bin). Don't leave them on a desk or in recycling.
+Cassandra
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[TEAMS | IT-Security | 19 March 2025 14:30]
+cassandra.holt: Monthly Tenable scan results in. 0 Critical, 2 High on FS01 (both Windows Server patch-related). Synapse are patching Sunday night. 4 Medium across network gear — firmware updates scheduled.
+synapse_tech: Confirmed — FS01 patch window Sunday 01:00–04:00. Will update you on completion.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+MONITORING AND LOGGING CONFIGURATION
+Document: MLP-MON-001 | IT Director | April 2025 | Classification: Restricted
+
+SIEM: Microsoft Sentinel (Azure-hosted)
+Log Sources:
+- Azure AD sign-in and audit logs
+- O365 Unified Audit Log (email, Teams, SharePoint)
+- Defender for Endpoint (all managed endpoints)
+- Defender for Identity
+- GlobalProtect VPN logs
+- FS01 Windows Security Event Log
+- iManage audit log (via API connector — implemented Feb 2025)
+- Synapse network device logs (syslog via Log Analytics agent)
+
+Log retention: 12 months hot in Sentinel; 7 years via Azure Log Analytics archive tier.
+Alerting: 38 detection rules active. High/Critical → immediate alert to IT Director (mobile + email). Medium → daily digest.
+
+iManage connector: Implemented February 2025. Prior to this, iManage audit logs were reviewed manually by IT Director on request (e.g., for incident investigation) — not continuously monitored. This gap is now resolved.
+
+Notable gaps:
+- BigHand (dictation) logs not ingested — vendor does not support SIEM integration. Reviewed by IT Director on request only.
+- LitigationPrint: External vendor — no log access. Physical document handling not monitored electronically.
+- BYOD personal devices: Logs available via Intune/Defender for managed apps only. OS-level activity on personal device not visible to MLP.
+
+Vulnerability management: Tenable.io monthly scans (on-premise + Azure assets). Synapse manages patch remediation under SLA (Critical: 72h, High: 7 days, Medium: 30 days).

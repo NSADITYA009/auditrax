@@ -1,0 +1,107 @@
+REDROCK CONSTRUCTION SERVICES
+Incident and Security-related Emails/Communications
+Compiled by: Sandra Budd
+Date: February 2025
+
+─────────────────────────────────────────────
+[EMAIL | From: Mark Redrock | To: All staff | 18 June 2024]
+Subject: IMPORTANT — email scam going around
+
+Hi team,
+Just a heads up — a few of you have received emails pretending to be from me asking you to buy gift cards. This is a scam. I will NEVER ask you to buy gift cards by email.
+
+If you get anything suspicious, please let Sandra know.
+
+Mark
+
+─────────────────────────────────────────────
+[EMAIL | From: James Obi (Project Manager) | To: Sandra Budd | 22 June 2024]
+Subject: RE: phishing email
+
+Hi Sandra,
+Yes I got one of those. I almost replied! I've forwarded it to you. Also, I don't think Tim did anything to the one he got — he might have clicked something. You should check with him.
+
+James
+
+─────────────────────────────────────────────
+[EMAIL | From: Sandra Budd | To: Steve Pham (Datafix) | 22 June 2024]
+Subject: Possible virus — Tim's laptop
+
+Hi Steve,
+One of our staff (Tim Wilson) may have clicked on a phishing link. Can you check his laptop remotely? His email is tim.wilson@redrockconstruction.com.au and his laptop is the Dell Latitude on the Parramatta site.
+
+Sandra
+
+─────────────────────────────────────────────
+[EMAIL | From: Steve Pham | To: Sandra Budd | 24 June 2024]
+Subject: RE: Possible virus
+
+Hi Sandra,
+Connected remotely and ran a scan. Defender found one suspicious item — quarantined it. No sign of anything spreading. Keep an eye on it.
+
+Also I noticed Tim's Windows hasn't been updated since November 2023. I pushed the updates. His laptop is running fine now.
+
+Steve
+
+─────────────────────────────────────────────
+[EMAIL | From: Sandra Budd | To: All staff | 25 June 2024]
+Subject: Reminder — phishing emails
+
+Hi all,
+As per Mark's email last week — please be careful with suspicious emails. Don't click on links you're not expecting. If in doubt, call the sender directly.
+
+Also please make sure your Windows is up to date. If you're not sure how, contact Sandra or call Datafix on the number below.
+
+Thanks
+Sandra
+
+─────────────────────────────────────────────
+[EMAIL | From: Rachel Green (accounts) | To: Sandra Budd | 10 October 2024]
+Subject: Xero — strange login
+
+Hi Sandra,
+I got an email from Xero saying someone logged in from Vietnam. I didn't do this. What should I do?
+
+─────────────────────────────────────────────
+[EMAIL | From: Sandra Budd | To: Rachel Green | 10 October 2024]
+Subject: RE: Xero — strange login
+
+Rachel — change your Xero password right now! I'll call Datafix. Did you have two-factor on Xero?
+
+─────────────────────────────────────────────
+[EMAIL | From: Rachel Green | To: Sandra Budd | 10 October 2024]
+Subject: RE: Xero — strange login
+
+No I didn't have two-factor set up. I didn't know it was available. Password changed now. I checked and nothing looks different in Xero but I'm not 100% sure.
+
+─────────────────────────────────────────────
+[EMAIL | From: Steve Pham | To: Sandra Budd | 11 October 2024]
+Subject: RE: Xero incident
+
+Hi Sandra,
+Reviewed with Rachel. Password has been reset. Xero audit log shows the Vietnam login didn't actually do anything — it looks like just a login attempt, possibly credential stuffing. No financial data accessed as far as we can tell. We've enabled 2FA on Rachel's account and I'd recommend enabling it for all Xero users.
+
+However I don't have admin access to Xero to do this globally — you'd need to ask your Xero admin (Mark?) to enforce it for all users.
+
+Steve
+
+─────────────────────────────────────────────
+[EMAIL | From: Sandra Budd | To: Mark Redrock | 11 October 2024]
+Subject: Xero security — action needed
+
+Mark,
+We had a security issue with Xero — someone tried to access Rachel's account from Vietnam. All OK now but Steve says we need to enable two-factor for all Xero users. Can you log in to Xero admin and do that?
+
+Sandra
+
+─────────────────────────────────────────────
+[No reply from Mark Redrock found in archive — no evidence 2FA was enforced for Xero users]
+
+─────────────────────────────────────────────
+[EMAIL | From: Sandra Budd | To: Steve Pham | 18 February 2025]
+Subject: Security documentation for tender
+
+Steve,
+We're bidding on a government construction tender and they want to see our "information security management practices." I don't know what to give them. We have the old IT policy from 2020 and the stuff you've done for us over the years. Is that enough?
+
+Sandra

@@ -1,0 +1,70 @@
+ARCTURUS FINANCIAL SERVICES PTY LTD
+System Access & Authentication Configuration Summary
+Prepared by: IT Security — Priya Nambiar
+Date: 01 May 2025
+Classification: Restricted
+
+─────────────────────────────────────────────
+1. MFA STATUS BY SYSTEM
+
+SYSTEM              | MFA REQUIRED | METHOD         | ENFORCEMENT STATUS   | EXCEPTIONS
+--------------------|-------------|----------------|----------------------|----------------------
+VPN (Cisco AnyConnect) | Yes      | TOTP (Okta)    | Enforced — no bypass | None
+AWS Management      | Yes          | Okta MFA       | Enforced             | None
+O365 (Email/Teams)  | Yes          | Okta MFA       | Enforced             | None
+FINCORE             | Yes          | Okta MFA       | Enforced             | None
+CUSTDB              | Yes          | Okta MFA       | Enforced             | None
+Salesforce CRM      | Yes          | Okta MFA       | Enforced             | None
+Internal Apps (AD)  | Conditional | Okta MFA       | Enforced for remote only | On-premise LAN access: password only
+Dev/Test (AWS)      | NO           | Password only  | NOT enforced — see JIRA IT-2024-118 | All dev accounts
+
+NOTE: IT-2024-118 — MFA not yet applied to dev/test AWS accounts. Target date: 30 June 2025. Risk accepted by CISO pending remediation. (Cross-reference: Risk R-009)
+
+─────────────────────────────────────────────
+2. PRIVILEGED ACCESS AUDIT — Q1 2025
+
+Conducted: 15 March 2025
+Reviewed by: IT Security + System Owners
+
+FINDINGS:
+- 3 admin accounts found with passwords >90 days old (AD domain): Remediated same day
+- 1 service account in FINCORE without owner documented: Owner identified (CTO), documented and ticket closed
+- 2 developer accounts with production DB read access: Access not required per current role — access revoked on 18 March 2025
+- 0 orphaned accounts found (all leavers properly offboarded — verified against HR termination list)
+
+─────────────────────────────────────────────
+3. SELECTED ACCESS LOG EXTRACT (FINCORE — April 2025)
+
+Date       | User          | Action              | Source IP       | Result
+-----------|---------------|---------------------|-----------------|--------
+2025-04-01 | j.hartley     | Login               | 10.1.4.22 (LAN) | Success
+2025-04-03 | r.kowalski    | Privileged login    | VPN             | Success (MFA)
+2025-04-08 | g.lindqvist   | Report export       | 10.1.5.11 (LAN) | Success
+2025-04-09 | unknown_user  | Login attempt       | 185.234.12.77   | FAIL (blocked by WAF)
+2025-04-11 | a.singh       | Admin login FINCORE | VPN             | Success (MFA)
+2025-04-15 | svc_reporting | Scheduled job       | 10.1.1.5        | Success
+2025-04-17 | b.nguyen      | Login               | VPN             | Success (MFA)
+2025-04-22 | g.lindqvist   | Report export       | VPN (home)      | Success (MFA)
+2025-04-28 | svc_legacy    | Login               | 10.1.2.100      | Success [NOTE: legacy service account — no MFA, review pending]
+
+NOTE: svc_legacy account is associated with AFS-014 (legacy reporting tool). Account has not been disabled despite decommission plan. IT-2024-089 open.
+
+─────────────────────────────────────────────
+4. LOGGING CONFIGURATION
+
+SIEM: Splunk Enterprise (on-premise DC1)
+Log Sources:
+- Windows Event Logs (all servers + workstations)
+- AWS CloudTrail
+- Cisco firewall logs
+- FINCORE application logs
+- CUSTDB audit logs
+- VPN connection logs
+- O365 audit logs
+
+Retention: 12 months online, 7 years archived (cold storage)
+Alerting: 47 active correlation rules in Splunk. PagerDuty integration for High/Critical alerts.
+
+Log review: Daily automated — exceptions reviewed by NOC. Weekly manual review by IT Security.
+
+Gap: Dev/test environment logs are collected but not monitored actively. No alerting rules configured for dev environment. (Noted in Risk R-009).

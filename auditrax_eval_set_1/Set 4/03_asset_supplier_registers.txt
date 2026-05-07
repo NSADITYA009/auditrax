@@ -1,0 +1,57 @@
+MERIDIAN LEGAL PARTNERS LLP
+Information Asset Register
+Document Reference: MLP-ASSET-001
+Version: 1.6
+Owner: IT Director — Cassandra Holt
+Last Full Review: 16 January 2025
+Classification: Internal — Restricted
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ASSET_ID | NAME                         | TYPE         | OWNER                     | CLASSIFICATION    | LOCATION              | REVIEWED
+---------|------------------------------|--------------|---------------------------|-------------------|-----------------------|----------
+MLP-001  | iManage DMS                  | SaaS         | IT Director               | Priv & Confidential| iManage Cloud (US)   | Jan 2025
+MLP-002  | LEAP Practice Mgmt           | SaaS         | COO                       | Strictly Conf.    | LEAP Cloud (AU)       | Jan 2025
+MLP-003  | O365 Tenant                  | SaaS         | IT Director               | Internal          | Microsoft Cloud       | Jan 2025
+MLP-004  | Azure AD                     | Identity     | IT Director               | Restricted        | Microsoft Cloud       | Jan 2025
+MLP-005  | On-premise File Server (FS01)| Infrastructure| IT Director              | Priv & Confidential| Sydney Office DC room| Jan 2025
+MLP-006  | Backup Appliance (Veeam)     | Infrastructure| IT Director              | Restricted        | Sydney DC + Azure     | Jan 2025
+MLP-007  | Endpoint fleet               | Endpoint     | IT Director               | Internal          | Various (AU)          | Jan 2025
+MLP-008  | Network Infrastructure       | Infrastructure| IT Director              | Internal          | Sydney DC room        | Jan 2025
+MLP-009  | GlobalProtect VPN            | Security     | IT Director               | Restricted        | On-premise            | Jan 2025
+MLP-010  | BYOD devices (enrolled)      | Endpoint     | Individual staff          | N/A (MDM managed) | Various               | Jan 2025
+MLP-011  | Relativity (e-discovery)     | SaaS         | Litigation Practice Head  | Priv & Confidential| Relativity Cloud (US)| Jan 2025
+MLP-012  | DocuSign                      | SaaS         | COO                       | Strictly Conf.    | DocuSign Cloud (US)   | Jan 2025
+MLP-013  | Dictation system (BigHand)   | SaaS         | Admin Manager             | Internal          | BigHand Cloud (UK)    | Jan 2025
+MLP-014  | Legacy matter archive (pre-2018)| Database  | Managing Partner          | Priv & Confidential| On-premise FS01      | [OVERDUE — flagged]
+MLP-015  | Counsel collaboration portal | SaaS         | Litigation Practice Head  | Priv & Confidential| SharePoint (O365)    | Jan 2025
+
+NOTE on MLP-014: The legacy matter archive covering pre-2018 matters has not been formally reviewed for this asset register cycle. IT Director raised this with the Managing Partner in January 2025. Given legal retention obligations (7 years minimum for most matter types), the archive cannot be deleted. A review of access controls and encryption status is outstanding — scheduled for Q2 2025.
+
+ASSET COUNT: 15 primary assets. Note: this register covers information systems and does not include physical assets (covered separately by Facilities under MLP-PHYS-001, last updated October 2024).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+MERIDIAN LEGAL PARTNERS LLP
+Supplier and Third-Party Security Register
+Document Reference: MLP-SUPP-001
+Version: 1.4
+Owner: COO — Margaret Lin
+Last Updated: 10 March 2025
+
+SUPPLIER         | SERVICE                    | CRITICALITY | LAST ASSESSMENT | METHOD               | SIGNED SSA | DPA | NEXT REVIEW
+-----------------|----------------------------|-------------|-----------------|----------------------|------------|-----|------------
+iManage          | Document management SaaS   | Critical    | Sep 2024        | SOC2 Type II review  | Yes        | Yes | Sep 2025
+LEAP Australia   | Practice management SaaS   | Critical    | Oct 2024        | SOC2 + questionnaire | Yes        | Yes | Oct 2025
+Microsoft        | O365, Azure, Intune        | Critical    | Sep 2024        | SOC2, ISO 27001      | Yes (MBSA) | Yes | Sep 2025
+Relativity       | E-discovery                | High        | Nov 2024        | SOC2 Type II review  | Yes        | Yes | Nov 2025
+DocuSign         | Electronic signatures      | High        | Nov 2024        | SOC2 Type II review  | Yes        | Yes | Nov 2025
+Lexis Nexis      | Legal research             | Medium      | [Not assessed — standard commercial SaaS, no client data processed] | N/A | No | No | —
+BigHand          | Dictation / transcription  | Medium      | [OVERDUE — last assessed March 2022] | Questionnaire | Yes (old version) | Yes (old DPA) | OVERDUE
+LitigationPrint  | Litigation printing/binding| Low         | Not assessed    | N/A                  | No         | No  | —
+Synapse Networks | Network managed services   | High        | Jan 2025        | Questionnaire + SOC1 | Yes        | Yes | Jan 2026
+Shred-X          | Document destruction       | Low         | Not assessed    | N/A                  | Yes (basic NDA) | No | —
+
+NOTES:
+- BigHand: Assessment overdue by ~3 years. Dictation files include client names and matter references but not full privileged content. COO flagged for renewal — awaiting BigHand's availability for questionnaire (email sent Feb 2025, no response yet).
+- LexisNexis: No client data transmitted to LexisNexis. Staff use it as a read-only research tool. COO determined formal assessment not required; documented as a risk acceptance decision (RCC March 2025 minutes).
+- LitigationPrint: Print operator staff have access to printed client documents during production. No formal security assessment or NDA beyond general commercial terms. IT Director raised this as a gap in the March 2025 security review but no action taken yet.

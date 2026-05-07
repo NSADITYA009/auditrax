@@ -1,0 +1,46 @@
+VANTAGE LOGISTICS GROUP
+Physical Security — Office and Server Room
+Notes compiled by: Craig Dawson
+Date: April 2025
+
+─────────────────────────────────────────────
+SYDNEY HEAD OFFICE (Level 4, 88 Pacific Highway):
+
+Server / Network Room:
+- Keycard access required. IT staff and Facilities have access.
+- No CCTV inside the room.
+- CCTV covers main entrance and reception.
+- Visitor sign-in book at reception — visitors escorted by staff.
+- After-hours access: Cleaning staff have building access card for the floor. Server room is separately locked — cleaning staff do not have server room access.
+
+Known issues:
+- The keycard system for the server room has been reporting faults since September 2024. The door sometimes doesn't lock after closing. Facilities has raised a work order but it hasn't been resolved. Craig has a padlock on the secondary cable tray panel "just in case."
+- Server room temperature alarm: Not connected to monitoring. Craig checks manually once a week.
+
+Melbourne Depot:
+- No server infrastructure on-site. Staff access WMS and email via internet connection.
+- No formal physical security assessment done for Melbourne site.
+
+─────────────────────────────────────────────
+VANTAGE LOGISTICS GROUP
+Change Management — Current Approach
+Craig Dawson, April 2025
+
+We don't have a formal change management process yet. Changes to production systems are handled as follows:
+
+- Small changes (e.g. software installs, config changes on workstations): I do these as needed. No formal approval.
+- Bigger changes (e.g. server updates, network changes): I try to do these on weekends or at night to minimise impact. I tell Peter beforehand informally.
+- Emergency: If something breaks, I fix it.
+
+After the WMS config issue last year (we accidentally locked ourselves out of the admin panel by updating a config file), Peter asked me to document changes better. I now keep a rough log in a spreadsheet on SharePoint.
+
+Change log (last 3 months — from Craig's spreadsheet):
+Date       | Change                                  | Done by | Notes
+-----------|-----------------------------------------|---------|---------------------------
+Jan 2025   | Windows updates on servers              | Craig   | Done in maintenance window
+Feb 2025   | Updated FleetTrack to v3.2.1            | FleetTrack support | Remote access
+Feb 2025   | Added new user accounts for 3 new staff | Craig   | Access request forms received
+Mar 2025   | O365 DMARC implementation               | Craig   | In progress as of March 15
+Mar 2025   | AWS S3 bucket — new storage for ops team| Dev team| Not sure if approved?
+
+Note: The dev team's AWS S3 bucket creation wasn't through me — I found out about it after the fact. Not sure if it's configured correctly.

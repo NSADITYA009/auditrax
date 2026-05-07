@@ -1,0 +1,75 @@
+VANTAGE LOGISTICS GROUP
+IT Helpdesk Tickets — Security-related extract
+Exported from Zendesk by Craig Dawson
+Period: Jan 2024 – April 2025
+
+─────────────────────────────────────────────
+TICKET #4821
+Date: 08 January 2024
+Reported by: HR Manager — Julie Ng
+Subject: Old contractor account still active
+
+Description: We terminated contractor Mark Fenwick on 22 December 2023 but his email is still active. Julie noticed an email sent from his account on 5 January 2024 (she can see it in the shared mailbox). 
+
+IT Response: Account disabled immediately. Reviewed sent email — appears to be an automated email notification from FleetTrack, not an active login. No indication of misuse. Password reset and account disabled. Notified GM.
+
+Resolution: Closed 08 Jan 2024. No data breach determined.
+
+─────────────────────────────────────────────
+TICKET #5104
+Date: 12 March 2024
+Reported by: Warehouse Supervisor — Tony Ruiz
+Subject: Someone accessed WMS as me and changed delivery records
+
+Description: Tony says there are changes to 3 delivery records in WMS that he didn't make, timestamped while he was on leave (05–08 March). He thinks someone used his password.
+
+IT Response: Reviewed WMS logs. Confirmed access from a different IP address (office floor) using Tony's credentials on 06 March. Identified as L. Okafor (operations team) who admitted using Tony's logged-in session on Tony's unattended workstation.
+
+Resolution: Tony's password reset. L. Okafor counselled. No malicious intent found. Reminder sent to all staff about screen locking. 
+Status: Closed 14 March 2024
+
+─────────────────────────────────────────────
+TICKET #5489
+Date: 22 July 2024
+Reported by: Craig Dawson (IT)
+Subject: Phishing email — staff member clicked link
+
+Description: K. Patel (accounts) clicked a link in a phishing email (fake DHL package notification). Browser-based credential harvesting page. K. Patel entered her O365 password.
+
+IT Response: Password reset immediately. Reviewed O365 audit log — no sign-in from attacker's IP (possibly credential capture only, not yet used). Reviewed for mailbox rules — none found. 
+
+MFA status: K. Patel did NOT have MFA enabled. MFA would have prevented credential misuse.
+Action: Enabled MFA on K. Patel's account. Recommended all accounts enable MFA. 
+
+IT note to Craig: "This is the third time something like this has happened. We really need to force MFA for everyone. I keep saying this but management hasn't made the call."
+
+Resolution: No confirmed breach. Closed 24 July 2024.
+
+─────────────────────────────────────────────
+TICKET #5901
+Date: 14 January 2025
+Reported by: Craig Dawson
+Subject: WMS availability — AWS outage
+
+Description: WMS was unavailable for 3.5 hours (09:00–12:30) due to an AWS ap-southeast-2 availability issue. Craig contacted AWS support.
+
+IT Response: AWS confirmed the issue and restored service. No data loss.
+Impact: Operations team could not process deliveries for 3.5 hours. Manual workaround used (paper forms).
+No DR failover — no DR site configured for WMS.
+
+IT note: "We don't have a proper DR plan for WMS. If this were a longer outage we'd be in trouble. Raised with Peter after incident."
+
+Status: Closed 15 January 2025
+
+─────────────────────────────────────────────
+TICKET #6003
+Date: 03 March 2025
+Reported by: Finance manager — Sarah Kim
+Subject: Suspicious email claiming to be from CEO
+
+Description: Sarah received an email from "Peter Salvi <ceo.vantagelogistics@gmail.com>" asking her to transfer $18,000 to a new supplier account urgently. She almost did it, then noticed the gmail address and called Peter.
+
+IT Response: No money transferred. Email reported to Gmail. Staff reminded about CEO fraud/BEC attacks. 
+No DMARC enforcement on VLG domain — follow-up action raised (ITF-2025-012).
+
+Status: Closed 04 March 2025.

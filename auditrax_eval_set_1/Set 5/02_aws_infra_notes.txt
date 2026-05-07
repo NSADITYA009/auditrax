@@ -1,0 +1,110 @@
+THATCH & CO PTY LTD
+Infrastructure Notes — AWS Environment
+Author: Remy Okafor (CTO) + dev team
+Last updated: March 2025
+Note: "This is a living doc — mostly for the dev team and any contractors we bring in."
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OVERVIEW
+
+We run our backend (API, database, admin tools) on AWS ap-southeast-2.
+
+Key services:
+- EC2: 3 instances (api-prod, api-staging, admin-tools)
+- RDS (PostgreSQL): production customer database
+- S3: product images, order exports, some config files
+- CloudFront: CDN for Shopify assets
+- Route 53: DNS
+- SES: transactional email (order confirmations, shipping notices)
+- Lambda: a few background jobs (inventory sync, analytics)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ACCESS
+
+AWS root account: Remy has root. 2FA enabled on root account (Google Authenticator).
+
+IAM users:
+- remy.okafor — Admin (full access)
+- dev.kai — PowerUser (most services, not IAM)
+- dev.priya — PowerUser
+- contractor_felix — S3 and EC2 read-only [NOTE: Felix finished in December 2024, not sure if account is disabled. Will check.]
+- deploy_bot — Programmatic access for GitHub Actions deploys
+
+Access keys: deploy_bot has an access key. dev.kai has a personal access key "for local testing" that we keep meaning to rotate. Last rotated: can't remember. Maybe 18 months ago?
+
+MFA:
+- Root: Yes (Remy's phone)
+- remy.okafor IAM: Yes
+- dev.kai: No — "will add it, keeps slipping"
+- dev.priya: No
+- contractor_felix: No — moot if disabled, but still not done
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECURITY GROUPS / NETWORK
+
+api-prod EC2:
+- Port 443 open to 0.0.0.0/0 (HTTPS — intentional)
+- Port 80 open to 0.0.0.0/0 (redirects to HTTPS)
+- Port 22 (SSH): open to 0.0.0.0/0 [flagged by Kai as a risk — should be restricted to office IP or bastion. TODO.]
+
+RDS:
+- Not publicly accessible. Only accessible from EC2 security group. Good.
+
+admin-tools EC2:
+- Port 8080 open to 0.0.0.0/0 [this was meant to be temporary for a demo — should be locked down. Remy to fix.]
+- Port 22 open to 0.0.0.0/0
+
+S3 buckets:
+- thatch-product-images: Public (intentional — product photos)
+- thatch-order-exports: [Should be private. Remy to confirm — think it's private but not 100% sure]
+- thatch-config: Contains environment config files including DB connection strings. Should definitely be private. Need to verify.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ENCRYPTION
+
+RDS: Encryption at rest enabled (AES-256, AWS managed key).
+S3: Default encryption enabled on all buckets (SSE-S3).
+EC2 EBS volumes: api-prod encrypted. admin-tools — not sure. Need to check.
+TLS: All external traffic via CloudFront or ALB with TLS 1.2+. Cert managed by ACM.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LOGGING
+
+CloudTrail: Enabled. Logs going to S3 bucket (thatch-cloudtrail-logs). Not sure of retention setting — probably default 90 days.
+
+CloudWatch: Some application metrics. No formal alerting setup beyond billing alerts.
+
+We don't have a SIEM. We're too small for that right now. If something looks off, Kai usually notices.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+BACKUPS
+
+RDS: Automated backups enabled. Retention: 7 days. No manual snapshot schedule.
+EC2: No snapshots configured. The EC2 instances are mostly stateless (app code deployed via GitHub Actions). But admin-tools has some config stored locally that isn't in source control. [Remy note: "This is a mess. We need to clean up admin-tools."]
+S3: Versioning enabled on thatch-order-exports. Not enabled on other buckets.
+
+Restore tested? No. We've never done a formal restore test. If the DB went down we'd try to restore from the automated backup — haven't verified this works.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PATCHING
+
+EC2: We run Ubuntu 22.04. Unattended upgrades enabled for security patches. App updates deployed via GitHub Actions pipeline. No formal patch management process.
+
+Dependencies: We use Dependabot for GitHub repos — it opens PRs for vulnerable packages. We usually merge these when we get to it. There are currently 4 open Dependabot PRs that have been open for 2–3 weeks.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PAYMENTS / PCI
+
+All payments processed by Stripe. We never handle card numbers. Stripe handles tokenisation. We're self-assessed as SAQ A (lowest PCI DSS scope). Last SAQ completed: April 2024 — done by Remy.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+KNOWN THINGS TO FIX (Remy's personal list)
+- [ ] Disable contractor_felix IAM account
+- [ ] Rotate dev.kai access keys
+- [ ] Restrict SSH (port 22) on EC2 instances
+- [ ] Lock down admin-tools port 8080
+- [ ] Verify S3 bucket permissions (especially thatch-order-exports and thatch-config)
+- [ ] Set up MFA for dev.kai and dev.priya IAM accounts
+- [ ] Proper backup and restore test
+- [ ] VPN setup (for the whole team)
+- [ ] Figure out secrets management (currently .env files in GitHub... in private repos at least)

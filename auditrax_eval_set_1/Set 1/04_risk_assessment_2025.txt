@@ -1,0 +1,36 @@
+ARCTURUS FINANCIAL SERVICES PTY LTD
+Information Security Risk Assessment — 2025
+Version: 4.0
+Owner: CISO — Renata Kowalski
+Last Updated: 28 January 2025
+Next Review: January 2026
+Classification: Confidential
+
+─────────────────────────────────────────────
+METHODOLOGY:
+Risks are scored on a 1–5 scale for Likelihood and Impact.
+Risk Score = Likelihood × Impact
+Residual risk is assessed after controls.
+Risk tolerance: Scores ≤ 8 (Accepted); 9–14 (Management review required); ≥15 (Treatment required)
+
+RISK_ID | RISK DESCRIPTION                                         | ASSET(S)         | LIKELIHOOD | IMPACT | INHERENT | CONTROLS IN PLACE                                          | RESIDUAL | TREATMENT       | OWNER           | STATUS
+--------|----------------------------------------------------------|------------------|------------|--------|----------|------------------------------------------------------------|----------|-----------------|-----------------|--------
+R-001   | Ransomware attack encrypting production systems          | AFS-001,AFS-002  | 3          | 5      | 15       | EDR, email filtering, user training, offline backups       | 9        | Treat           | CISO            | Open
+R-002   | Insider threat — data exfiltration by privileged user    | AFS-002          | 2          | 5      | 10       | DLP, PAM, quarterly access reviews, SIEM alerting          | 6        | Accept          | CISO            | Closed (accepted)
+R-003   | Phishing attack leading to credential compromise         | All systems      | 4          | 4      | 16       | MFA, phishing simulation, security training                | 8        | Treat           | IT Security     | Open
+R-004   | Third-party supplier breach exposing AFS data            | AFS-005          | 2          | 4      | 8        | Supplier assessments, contractual clauses, data minimisation| 6       | Accept          | Head of Ops     | Closed (accepted)
+R-005   | Unpatched vulnerability in legacy system (AFS-014)       | AFS-014          | 4          | 3      | 12       | Network isolation (partial), patch review pending          | 10       | Treat — decommission Q3 2025 | CTO  | Open
+R-006   | Failure of primary data centre causing service outage    | AFS-001,AFS-003  | 2          | 5      | 10       | BCP/DR, failover to DC2, RTO=4h                            | 6        | Accept          | CTO             | Closed (accepted)
+R-007   | Unauthorised physical access to data centre              | AFS-006,AFS-009  | 2          | 4      | 8        | Badge access, CCTV, visitor logs                           | 4        | Accept          | Facilities      | Closed (accepted)
+R-008   | Cloud misconfiguration exposing customer data            | AFS-007,AFS-002  | 3          | 5      | 15       | IaC with security guardrails, AWS Config, quarterly review | 8        | Treat           | CTO             | Open
+R-009   | Weak credentials on developer accounts                   | AFS-008          | 3          | 3      | 9        | Password policy enforced in AD, MFA on AWS not applied to dev | 8     | Treat           | Lead Dev        | Open — NOTE: MFA not yet enforced in dev environment
+R-010   | Business email compromise (CEO fraud)                    | AFS-004          | 3          | 4      | 12       | DMARC/DKIM/SPF, manager approval process for transfers     | 6        | Accept          | CISO            | Closed (accepted)
+R-011   | Loss of encryption keys                                  | AFS-001,AFS-002  | 2          | 5      | 10       | HSM, key management procedure, dual-control                | 4        | Accept          | CISO            | Closed (accepted)
+R-012   | Failure to restore from backup within RTO                | All systems      | 2          | 4      | 8        | Monthly restore tests documented (see BCP records)         | 4        | Accept          | IT Infra        | Closed (accepted)
+
+NOTES:
+- R-009: Dev/test MFA enforcement is logged as Action Item #IT-2024-118 (owner: A. Singh). Deadline extended to 30 June 2025.
+- R-008: Next cloud configuration review scheduled for April 2025. Previous review (Oct 2024) found 2 findings, both remediated.
+- R-001: New ransomware playbook published Feb 2025 (INC-PLAY-003).
+
+Risk Treatment Plan reviewed and accepted by Executive Committee: 04 February 2025

@@ -1,0 +1,68 @@
+ARCTURUS FINANCIAL SERVICES — INTERNAL COMMUNICATIONS EXTRACT
+Source: Slack Export + Email Archive
+Period: January–April 2025
+Purpose: Audit evidence — extracted by IT Security
+Classification: Confidential
+
+─────────────────────────────────────────────
+[SLACK — #it-security-team | 14 Feb 2025 10:42]
+priya.nambiar: Just checked the dev AWS accounts — A. Singh still hasn't enabled MFA. That deadline in IT-2024-118 keeps slipping. We've got it documented in the risk register but the auditors are going to ask about this.
+leo.huang: I know. I'll ping him again. He says the dev pipeline will break if we force MFA on the CI/CD service accounts. But the regular dev logins should be fine.
+priya.nambiar: The CI/CD accounts are service accounts — they can use instance roles. The human dev accounts have no excuse. Can you escalate to Renata?
+leo.huang: Will do.
+
+─────────────────────────────────────────────
+[SLACK — #it-security-team | 18 Feb 2025 14:21]
+priya.nambiar: Post-incident review for INC-2025-027 done. Good news is the MFA on FINCORE stopped any actual breach. The phishing got credentials but they couldn't get past Okta. That's the win from the MFA rollout last year.
+renata.kowalski: Good catch. Let's use this in the next all-hands to explain why we enforce MFA everywhere (well, mostly everywhere 🙄).
+priya.nambiar: Haha. Yeah. Except dev. Dev is our soft underbelly right now.
+
+─────────────────────────────────────────────
+[EMAIL | From: S. Mehta | To: Procurement team | 14 March 2025 09:15]
+Subject: Supplier assessment overdue — NetSecure Corp
+
+Hi all,
+Just a reminder that the NetSecure Corp security assessment is now 12 months overdue. They have physical and network access to our DC1. I need this prioritised — can someone confirm when we can schedule the assessment? The CISO is aware and we need this closed before the next audit.
+
+Thanks
+Sunil
+
+─────────────────────────────────────────────
+[EMAIL | Reply: Procurement | To: S. Mehta | 15 March 2025 11:40]
+Subject: RE: Supplier assessment overdue — NetSecure Corp
+
+Sunil,
+Apologies for the delay. I've reached out to NetSecure and have a meeting booked for 28 March 2025. I'll make sure the questionnaire is sent before then.
+
+Regards,
+Procurement
+
+─────────────────────────────────────────────
+[SLACK — #change-management | 22 March 2025 16:05]
+tom.breuer: RFC-2025-047 approved — patching the AD domain controllers Saturday night 00:00–04:00. Change board approved. Comms going out today.
+leo.huang: Confirmed. Maintenance window set. DC2 will serve auth during the window.
+priya.nambiar: Any risk to FINCORE during the window?
+leo.huang: Short failover test planned in test environment first. Should be fine.
+
+─────────────────────────────────────────────
+[SLACK — #general | 10 April 2025 09:30]
+renata.kowalski: Reminder to all — if you get ANY suspicious email, use the PhishAlert button in Outlook. Don't forward it, don't click anything. Several of you have been forwarding phishing emails to colleagues "just to warn them" — this is a risk, please stop.
+
+─────────────────────────────────────────────
+[SLACK — #facilities | 03 March 2025 15:14]
+kevin.osei: So the cleaning company (Citadel) had a staff member wandering in the server room corridor last night. They have access to the office after hours but NOT to the server area. I'm reviewing the access card zones. Priya — do you want to be looped in on this?
+priya.nambiar: Yes please! That's how it ends up in an incident ticket. Let me know what you find in the access log.
+kevin.osei: Access card log shows they badged into Zone B (general office) at 22:15 but somehow the door to Zone C (server corridor) was left propped open. I'll talk to overnight security.
+
+─────────────────────────────────────────────
+[EMAIL | From: A. Singh | To: P. Nambiar | 07 February 2025 17:04]
+Subject: RE: Dev MFA — IT-2024-118
+
+Priya,
+I hear you on the dev account MFA. The problem is we use GitHub Actions for CI/CD and the service accounts there authenticate to AWS. If we flip MFA on for those accounts we need to switch to OIDC-based auth which is a bigger piece of work.
+My proposal: enable MFA on all interactive developer logins (human accounts) and exempt the service accounts, which we'll migrate to instance roles. Give me until end of June.
+Ajay
+
+─────────────────────────────────────────────
+[SLACK — #legal-compliance | 25 April 2025 11:02]
+renata.kowalski: Quarterly privacy check — no NDB notifications required in Q1. DLP logs confirm no exfiltration events. Privacy Officer (external counsel) signed off.
