@@ -1,0 +1,56 @@
+ARCTURUS FINANCIAL SERVICES PTY LTD
+Change Management Register — Q1 2025
+Owner: IT Service Manager — Tom Breuer
+Classification: Internal
+
+─────────────────────────────────────────────
+CHANGE PROCESS OVERVIEW:
+All changes to production systems require an RFC (Request for Change) lodged in JIRA. 
+Emergency changes require verbal approval from CISO or CTO with post-hoc documentation within 24 hours.
+The Change Advisory Board (CAB) meets weekly (Thursdays 14:00).
+
+CHANGE LOG (JAN–MAR 2025)
+
+RFC_ID      | DATE       | DESCRIPTION                              | PRIORITY | CAB APPROVED | IMPLEMENTED | RESULT    | POST-IMPL REVIEW
+------------|------------|------------------------------------------|----------|--------------|-------------|-----------|------------------
+RFC-2025-001| 06 Jan 2025| Cisco firewall firmware upgrade v15.2.1  | Normal   | Yes          | 08 Jan 2025 | Success   | Completed
+RFC-2025-007| 14 Jan 2025| FINCORE app patch – security fix CVE-2024-7821| Normal| Yes     | 16 Jan 2025 | Success   | Completed
+RFC-2025-012| 21 Jan 2025| AWS S3 bucket policy update – restrict public access| Normal| Yes | 22 Jan 2025 | Success   | Completed
+RFC-2025-019| 31 Jan 2025| AD Group Policy Object update – password complexity| Normal| Yes| 04 Feb 2025 | Success   | Completed
+RFC-2025-026| 10 Feb 2025| Emergency: reimage of AFS-workstation-047 (INC-2025-027)| Emergency| CISO verbal approval| 10 Feb 2025| Success| Post-hoc 11 Feb
+RFC-2025-033| 19 Feb 2025| Splunk log source addition – CUSTDB audit logs| Normal| Yes| 24 Feb 2025| Success   | Completed
+RFC-2025-047| 17 Mar 2025| AD Domain Controller patch – KB5034439   | Normal   | Yes          | 22 Mar 2025 | Success   | Completed
+RFC-2025-051| 24 Mar 2025| Salesforce permission set review update  | Normal   | Yes          | 26 Mar 2025 | Success   | Completed
+RFC-2025-058| 31 Mar 2025| Dev environment OS patch – Ubuntu 22.04 update| Normal| Yes   | 02 Apr 2025 | Success   | Completed
+
+NOTES: All changes in Q1 followed the approved process. 1 emergency change raised (RFC-2025-026) — post-hoc documentation completed within 24 hours as required.
+
+─────────────────────────────────────────────
+ARCTURUS FINANCIAL SERVICES PTY LTD
+Business Continuity Plan
+Version: 3.1
+Owner: CISO + CTO
+Last Reviewed: 12 December 2024
+Next Review Due: December 2025
+Classification: Confidential
+
+BCP SUMMARY:
+- Critical systems: FINCORE, CUSTDB, network, email
+- RTO targets: 2–8 hours depending on system (see Backup Procedure)
+- Fallback site: DC2 (Sydney West) for infrastructure; staff work-from-home for business operations
+- Crisis management team: CEO, CISO, CTO, Head of Ops, Head of Finance
+- Communication tree documented and tested (last tested: November 2024 BCP exercise)
+
+BCP EXERCISE LOG:
+Exercise Date | Type                     | Participants | Outcome           | Gaps Identified
+--------------|--------------------------|--------------|-------------------|-----------------
+Nov 2023      | Tabletop exercise        | 6            | Passed            | Communication tree outdated
+May 2024      | Technical failover test  | IT team      | Partial — DC2 failover took 6h (over RTO)| DC2 capacity increased Jul 2024
+Nov 2024      | Full tabletop exercise   | 12 (Exec + IT)| Passed           | Salesforce manual backup process slow
+
+LESSONS LEARNED ACTIONS:
+- DC2 capacity increase: Complete (Jul 2024)
+- Salesforce backup automation: JIRA INFRA-559 (open — in progress)
+- Communication tree updated: November 2024
+
+NEXT EXERCISE: May 2025 (technical failover scheduled)

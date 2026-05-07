@@ -76,41 +76,46 @@ async function embedChunks(chunks) {
 export async function POST(req) {
   try {
     const formData = await req.formData();
-    const file = formData.get("file") ;
+    const files = formData.getAll("file[]");
+
     // org id determines the namespace in pinecone, thus each org have 1 name space 
-    const orgId = formData.get("orgId"); // pass this from frontend
+    const orgId = formData.get("orgId"); 
 
-    if (!file) return NextResponse.json({ error: "No file provided" }, { status: 400 });
+    if (!files || files.length === 0) {
+      return NextResponse.json({ error: "No files provided" }, { status: 400 });
+    }
 
-    // 1. Extract text
-    const text = await extractTextFromFile(file);
-    if (!text.trim()) return NextResponse.json({ error: "Could not extract text from file" }, { status: 400 });
+    let totalChunks = 0;
 
-    // 2. Chunk
-    const chunks = chunkText(text);
+    for (const file of files) {
+      const text = await extractTextFromFile(file);
+      if (!text.trim()) continue;
 
-    // 3. Embed
-    const embeddings = await embedChunks(chunks);
+      const chunks = chunkText(text);
+      const embeddings = await embedChunks(chunks);
 
-    // 4. Upsert to Pinecone
-    const index = pinecone.index(process.env.PINECONE_INDEX_NAME).namespace(orgId);;
-    // Then upsert without orgId in the id
-    const vectors = chunks.map((chunk, i) => ({
-      id: `${file.name}_chunk_${i}`,
-      values: Array.from(embeddings[i]).map(Number),
-      metadata: {
-        docName: file.name,
-        chunkIndex: i,
-        text: chunk,
-      },
-    }));
+      const index = pinecone
+        .index(process.env.PINECONE_INDEX_NAME)
+        .namespace(orgId);
 
-    await index.upsert(vectors);
+      const vectors = chunks.map((chunk, i) => ({
+        id: `${file.name}_chunk_${i}`,
+        values: Array.from(embeddings[i]).map(Number),
+        metadata: {
+          docName: file.name,
+          chunkIndex: i,
+          text: chunk,
+        },
+      }));
+
+      await index.upsert(vectors);
+      totalChunks += chunks.length;
+    }
 
     return NextResponse.json({
       success: true,
-      docName: file.name,
-      chunksIngested: chunks.length,
+      filesProcessed: files.length,
+      totalChunks,
     });
 
   } catch (err) {

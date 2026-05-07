@@ -1,0 +1,102 @@
+MERIDIAN LEGAL PARTNERS LLP
+Access Control Policy
+Document Reference: MLP-SEC-002
+Version: 2.0
+Author: IT Director — Cassandra Holt
+Last Reviewed: 10 January 2025
+Classification: Internal
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. ACCESS PROVISIONING
+
+New starters: Access provisioned by IT only after completion of:
+  (a) HR onboarding paperwork including signed confidentiality agreement
+  (b) Security induction (run by IT Director or designated staff)
+  (c) Line partner approval specifying required system access
+
+Access requests: Submitted via IT helpdesk ticket. Approved by the relevant Practice Group Head and IT Director for any system classified Strictly Confidential or above.
+
+Partner self-provisioning: Partners may request access to matters they are supervising directly. All access is logged. [NOTE: Partners historically have requested broad access to practice group matter files regardless of active involvement — this has been flagged as a least-privilege compliance issue. See IT Director memo, November 2024.]
+
+2. AUTHENTICATION
+
+MFA is mandatory for:
+- O365 (email, Teams, SharePoint)
+- iManage DMS (document management)
+- LEAP (practice management / billing)
+- VPN (GlobalProtect)
+- Azure AD (all cloud services)
+
+MFA method: Microsoft Authenticator (enforced via Conditional Access)
+
+MFA exceptions on record:
+- 1 senior partner (H. Beaumont) has a documented exemption from the VPN MFA requirement due to a medical condition affecting smartphone use. Hardware token issued as alternative. Exemption reviewed annually — last reviewed January 2025, renewed.
+
+Password policy:
+- Minimum 14 characters; enforced via Azure AD
+- Complexity required (upper/lower/number/special)
+- 90-day rotation for standard; 60-day for admin accounts
+- Account lockout after 5 failed attempts
+- Password manager (1Password Business) issued to all staff
+
+3. PRIVILEGED ACCESS
+
+IT admin accounts are separate from standard user accounts. Privileged access requires IT Director approval and is reviewed quarterly. Shared admin accounts are prohibited.
+
+Current privileged users: 3 IT staff + IT Director. All using dedicated admin accounts.
+Last privileged access review: 11 March 2025 — no findings.
+
+4. BYOD PROGRAMME
+
+MLP permits BYOD for partners and senior associates under the following conditions:
+- Device enrolled in Intune MDM within 48 hours of use for MLP purposes
+- Full-disk encryption enabled (enforced by Intune compliance policy)
+- MLP applications (O365, iManage mobile) accessed via managed app container
+- Personal device may not store MLP data outside managed container
+- Device subject to remote wipe for MLP data if lost or on departure
+
+BYOD compliance status (as at February 2025):
+Enrolled in Intune: 34 personal devices
+Known BYOD devices not enrolled: 2 (both associate-level; reminders sent; escalated to Practice Group Heads Feb 2025)
+
+5. REMOTE WORKING
+
+MLP Remote Working Policy (MLP-SEC-008, January 2025):
+- All remote access via GlobalProtect VPN — mandatory
+- Client calls in public spaces must use headphones; client names not to be spoken aloud
+- Home networks must be on a separate network segment from IoT devices (guidance provided, not technically enforced)
+- Screen privacy filters required for work in public venues (provided by firm)
+- Printing of client documents at home is prohibited without explicit partner approval
+
+6. LEAVERS / OFFBOARDING
+
+HR triggers automated Jira workflow on confirmation of departure date.
+Target: All access revoked by end of business on last day.
+iManage DMS: Matter access revoked; files transferred to supervising partner.
+Physical access: Pass deactivated by Facilities on departure day.
+
+Last offboarding audit (March 2025): Reviewed 8 departures in Q1 2025.
+  - 7 of 8: Access revoked on departure day ✓
+  - 1 of 8: Associate's LEAP billing access not revoked until 3 days after departure (discovered during audit). Reviewed — no unauthorised access during that period. Process updated: LEAP now included in the automated offboarding workflow.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+MERIDIAN LEGAL PARTNERS LLP
+Remote Working Policy
+Document Reference: MLP-SEC-008
+Version: 1.0
+Author: IT Director — Cassandra Holt
+Date: January 2025
+Classification: Internal
+
+[See Access Control Policy Section 5 for summary. Full detail below.]
+
+Policy rationale: Following the expansion of hybrid working post-2022, MLP formalised remote working rules in January 2025. Previous remote access was governed only by general acceptable use provisions in the main IT policy (pre-2025 version). This document supersedes those provisions.
+
+Key requirements:
+- All client work on personal devices requires MDM enrolment (see BYOD policy)
+- VPN mandatory for access to any on-premise or cloud legal systems
+- Client calls to be conducted from private, secure locations
+- Staff to complete annual remote working security awareness module (added to KnowBe4 training plan from FY2025)
+- Incidents involving possible breach during remote working to be reported immediately to IT Director
+
+NOTE: The remote working module was added to the training plan in February 2025 and has not yet been completed by all staff — rollout in progress. Completion deadline: 30 May 2025.

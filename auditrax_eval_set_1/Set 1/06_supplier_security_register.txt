@@ -1,0 +1,34 @@
+ARCTURUS FINANCIAL SERVICES PTY LTD
+Supplier Security Assessment Register
+Owner: Head of Operations — Sunil Mehta
+Last Updated: 15 March 2025
+Classification: Confidential
+
+─────────────────────────────────────────────
+ASSESSMENT SUMMARY TABLE
+
+SUPPLIER         | SERVICE                    | CRITICALITY | LAST ASSESSMENT | NEXT DUE  | OUTCOME     | NOTES
+-----------------|----------------------------|-------------|-----------------|-----------|-------------|----------------------------
+Salesforce Inc.  | CRM platform               | High        | 05 Nov 2024     | Nov 2025  | Satisfactory| SOC2 Type II provided
+Amazon Web Services| Cloud infrastructure     | Critical    | 20 Jan 2025     | Jan 2026  | Satisfactory| AWS shared responsibility reviewed; IaC guardrails documented
+MYOB Pty Ltd     | Payroll SaaS               | High        | 10 Feb 2025     | Feb 2026  | Satisfactory| SOC1 report reviewed; data processing agreement signed
+TechGuard Pty    | SOC monitoring service     | Critical    | 02 Dec 2024     | Dec 2025  | Satisfactory| Penetration testing evidence provided
+NetSecure Corp   | Network maintenance        | Medium      | [OVERDUE — last done Mar 2023] | Mar 2024 | Satisfactory | Renewal assessment not completed — escalated to procurement
+InfoClean Pty    | Document shredding         | Low         | [No formal assessment on file] | — | Not assessed | Service deemed low risk; informal approval by Facilities
+SWIFT Network    | Interbank messaging        | Critical    | 15 Jan 2025     | Jan 2026  | Satisfactory| SWIFT Customer Security Programme compliance confirmed
+Citadel Cleaning | Office cleaning            | Low         | [No formal assessment on file] | — | Not assessed | Cleaning staff have after-hours physical access
+
+─────────────────────────────────────────────
+NOTES:
+- NetSecure Corp assessment is overdue by 12+ months. Procurement team has been contacted (Email ref: 14 March 2025, S. Mehta to procurement). Renewal expected by May 2025.
+- InfoClean and Citadel Cleaning: Low-risk suppliers — formal assessment waived by Ops manager. However, Citadel cleaning staff hold physical access to the office after hours. IT Security raised a flag on this in the March 2025 security review meeting (see Minutes ref ISMR-2025-03).
+- Supplier contracts: All Critical and High suppliers have signed Data Processing Agreements (DPAs) and security addenda. Low-risk suppliers do not have formal security clauses.
+
+ASSESSMENTS INCLUDE:
+- Review of supplier's security certifications (SOC2, ISO 27001, etc.)
+- Questionnaire based on AFS Supplier Security Standard
+- Contractual security requirements reviewed
+- Escalation procedure in the event of a supplier breach
+
+SUPPLIER INCIDENT NOTIFICATION REQUIREMENT:
+All Critical and High suppliers are contractually obligated to notify AFS of any security incident affecting AFS data within 24 hours.

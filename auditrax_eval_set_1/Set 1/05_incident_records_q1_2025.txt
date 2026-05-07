@@ -1,0 +1,81 @@
+ARCTURUS FINANCIAL SERVICES PTY LTD
+Incident Management System — Export
+Date: 30 April 2025
+Exported by: IT Security — Priya Nambiar
+Classification: Confidential
+
+─────────────────────────────────────────────
+
+TICKET: INC-2025-041
+Date Opened: 03 March 2025 09:14
+Reported By: K. Osei (Facilities)
+Category: Physical Security
+Severity: Low
+Description: Unescorted contractor found in server room hallway. Visitor badge expired by 2 days.
+Actions Taken: Contractor escorted out. Visitor management log updated. Facilities manager notified. Badge renewal process reviewed.
+Root Cause: Visitor expiry check not automated — manual process failed.
+Resolution: Badge management system updated to flag expired visitor passes automatically.
+Closed: 05 March 2025
+Post-Incident Review: Not required (Low severity)
+
+─────────────────────────────────────────────
+
+TICKET: INC-2025-027
+Date Opened: 12 February 2025 14:52
+Reported By: SIEM Alert (automated)
+Category: Malware / Suspicious Activity
+Severity: High
+Description: EDR flagged suspicious process execution on AFS-workstation-047 (Finance dept). Possible fileless malware behaviour.
+Actions Taken:
+  1. Workstation isolated from network (14:58 — 6 min response time)
+  2. Forensic image taken by IT Security
+  3. EDR logs reviewed — PowerShell execution chain identified
+  4. User (G. Lindqvist) interviewed — clicked link in email from spoofed supplier
+  5. Email gateway quarantine retroactively applied to all instances of that email
+  6. Credential reset for G. Lindqvist and shared mailbox
+  7. No lateral movement or data exfiltration confirmed in Splunk review
+Root Cause: Phishing email bypassed spam filter due to novel domain. DMARC was configured for AFS domain but sender spoofed a supplier domain (not AFS domain).
+Resolution: EDR cleaned. Workstation re-imaged. Supplier email domain added to watchlist.
+Lessons Learned: Raise supplier email domain awareness in next phishing training. Review supplier communications channel.
+Notifiable under NDB? No — no personal data exfiltrated (confirmed by DLP logs)
+Closed: 19 February 2025
+Post-Incident Review: Completed 21 February 2025 — attended by CISO, IT Security, Finance manager
+
+─────────────────────────────────────────────
+
+TICKET: INC-2025-008
+Date Opened: 08 January 2025 07:30
+Reported By: NOC Monitoring
+Category: Availability
+Severity: Medium
+Description: Primary internet circuit (ISP1) went down at 07:22. Failover to ISP2 triggered automatically but users reported 8-minute outage.
+Actions Taken: Contacted ISP1. Circuit restored at 09:45. Root cause identified as ISP routing update.
+Failover Performance: Auto-failover triggered at 07:23 (1 min lag). Manual BGP config adjustment reduced further impact.
+RTO Achieved: Yes — core services remained available via ISP2.
+Closed: 08 January 2025 11:00
+Post-Incident Review: Documented in BCP lessons-learned register (BCP-LL-2025-01)
+
+─────────────────────────────────────────────
+
+TICKET: INC-2025-062
+Date Opened: 14 April 2025 16:05
+Reported By: A. Singh (Lead Developer)
+Category: Unauthorised Access Attempt
+Severity: Medium
+Description: AWS CloudTrail log showed 3 failed login attempts to AWS root account from IP 185.234.xxx.xxx (known threat intel IOC). Attempts blocked by MFA.
+Actions Taken: Root account access reviewed. MFA confirmed enabled. IP blocked at WAF level. Reported to AWS Security.
+No successful access. Incident deemed attempted intrusion — no breach.
+Closed: 15 April 2025
+Post-Incident Review: Not required per IR policy (no successful access, no data at risk)
+
+─────────────────────────────────────────────
+
+INCIDENT METRICS SUMMARY (Q1 2025):
+- Total incidents reported: 31
+- High severity: 2
+- Medium severity: 8
+- Low severity: 21
+- Average time to containment (High): 18 minutes
+- Average time to closure (All): 6.2 days
+- NDB notifications made: 0
+- Recurring incident types: Phishing (12), Availability (7), Access management (5), Other (7)

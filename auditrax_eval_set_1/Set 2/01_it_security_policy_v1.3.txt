@@ -1,0 +1,54 @@
+VANTAGE LOGISTICS GROUP
+IT Security Policy
+Version: 1.3
+Author: IT Manager — Craig Dawson
+Date Created: November 2021
+Last Updated: November 2021
+Status: ACTIVE
+Classification: Internal
+
+─────────────────────────────────────────────
+NOTE: This document has not been updated since initial creation. Some sections may not reflect current practices.
+─────────────────────────────────────────────
+
+1. PURPOSE
+This policy sets out the rules for protecting Vantage Logistics Group (VLG) IT systems and data.
+
+2. SCOPE
+Applies to all employees and contractors with access to VLG IT systems.
+
+3. ACCEPTABLE USE
+- VLG IT equipment is provided for business use. Personal use in moderation is permitted.
+- Employees must not install unauthorised software.
+- Employees must not share passwords.
+
+4. ACCESS CONTROL
+- All staff must use their individual login credentials.
+- Passwords must be at least 8 characters. [Note added by Craig Dawson 2023: We moved to 12 char min last year — need to update this]
+- Passwords should be changed every 6 months.
+- Admin access is restricted to IT staff.
+
+5. EMAIL AND INTERNET
+- Staff should not click links in unexpected emails.
+- Suspicious emails should be forwarded to it@vantagelogistics.com.au.
+
+6. DEVICES
+- Company laptops must have antivirus software installed.
+- Staff should lock screens when away from desks.
+
+7. INCIDENT REPORTING
+- Security incidents should be reported to IT immediately by phone or email.
+- IT will investigate and respond.
+
+8. DATA PROTECTION
+- Customer data must not be shared externally without manager approval.
+- USB drives should be used carefully.
+
+9. REVIEW
+This policy will be reviewed annually.
+
+Approved by: GM — Peter Salvi
+Date: November 2021
+
+─────────────────────────────────────────────
+[Handwritten note on printed copy scanned to SharePoint: "Craig — is this still the right version? We had some updates after the breach scare last year. — Julie, April 2024"]

@@ -1,0 +1,89 @@
+THATCH & CO PTY LTD
+Incidents and Security Events — Informal Log
+Maintained by: Remy Okafor
+Note: "Not a formal system — just keeping track of things that have happened."
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+EVENT: Credential stuffing attack on customer accounts
+Date: August 2024
+What happened: Shopify's fraud detection flagged ~40 accounts showing unusual login patterns (logins from new locations immediately followed by address changes). Looked like credential stuffing using passwords from a third-party breach list.
+What we did: Forced password resets on the affected accounts. Enabled Shopify's bot protection settings. Emailed affected customers.
+Did we notify OAIC? No — Remy's assessment was that since we don't store payment data and Shopify confirmed the accounts weren't breached via our systems, it wasn't our breach. [NOTE: No formal privacy assessment documented. No legal review.]
+Outcome: Attacks stopped after bot protection enabled. No customer complaints about unauthorised purchases confirmed.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+EVENT: Dependabot critical vulnerability — node package
+Date: November 2024
+What happened: Dependabot flagged a critical CVE in a node package used in our order processing Lambda (lodash, prototype pollution).
+What we did: Kai merged the Dependabot PR within 48 hours. Redeployed Lambda.
+Any exploitation? CloudTrail logs checked — no evidence of exploitation.
+Outcome: Resolved.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+EVENT: GitHub Actions secret accidentally committed
+Date: January 2025
+What happened: Dev intern (Aiko) committed a .env file containing the Stripe test API key and a dev database connection string to a public GitHub repo (a personal portfolio fork of a Thatch project). GitHub secret scanning alerted within minutes.
+What we did: Repo made private immediately. Stripe test key rotated. Dev DB credentials rotated. Aiko briefed.
+Was production impacted? No — these were test credentials. Production secrets are in a separate AWS Secrets Manager (set up by Kai in Dec 2024, not everyone's using it yet).
+Outcome: No breach.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+EVENT: Suspicious CloudTrail activity
+Date: March 2025
+What happened: Kai noticed unusual CloudTrail entries — describe-instances and list-buckets API calls from an IP that didn't belong to the team, using dev.kai's IAM access key.
+What we did: Immediately rotated dev.kai's access key. Reviewed what was accessed — only read calls (list, describe), no data exfiltration confirmed from S3 logs. Root account and other IAM accounts not touched.
+Root cause: dev.kai's old access key (18+ months old, not rotated) had been exposed. Kai thinks it was in a dotfile in a personal project repo — can't confirm.
+Outcome: Key rotated. Access key rotation policy promised by Remy — not yet implemented as a formal control.
+NDB assessment: No customer personal data confirmed accessed — no notification. [NOTE: No formal privacy assessment done. No external legal advice sought.]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SUPPLIER / VENDOR NOTES
+Remy Okafor — March 2025
+
+Shopify: Our storefront. We clicked through their standard merchant agreement. We've never done a formal security assessment — they're Shopify. SOC2 Type II is public. We rely on that.
+
+Stripe: Payment processor. PCI compliant. SAQ A signed off by Remy. No formal security assessment beyond relying on their public compliance documentation.
+
+AWS: Standard business account. We've never reviewed the AWS shared responsibility model formally. Remy has a general understanding of it.
+
+Google Workspace: Standard agreement. MFA available — not enforced for all users (see below). No DLP configured.
+
+Klaviyo (email marketing): Has access to customer email addresses and purchase history for marketing. Signed up via self-service. Standard T&Cs. No security assessment or DPA. Customer data synced automatically via Shopify integration.
+
+Gorgias (customer support): Has access to customer order data and email history. Signed up self-service. No security assessment. Standard T&Cs.
+
+AfterShip (shipment tracking): Access to order data and customer contact info. No assessment.
+
+[Remy note: "We've got a bunch of SaaS tools with access to customer data that I haven't really thought about from a security perspective. If any of them got breached, that's our customers' data. Something to think about."]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SLACK MESSAGES (selected, relevant to security)
+
+[#general | Remy Okafor | 14 Oct 2024]
+Hey team — reminder to make sure 2FA is on for Google Workspace and GitHub. Had a scare with a client of a friend (not us, but similar company) who got their GitHub account compromised. Takes 30 seconds to set up.
+
+[#general | dev.kai | 14 Oct 2024]
+Done for GitHub. Google already had it.
+
+[#general | dev.priya | 15 Oct 2024]
+GitHub done! Google — I think I have it on? Will check.
+
+[#general | ops.mia | 15 Oct 2024]
+Do I need to do this for Google? I mainly use it for email. Will do if needed!
+
+[#general | Remy Okafor | 15 Oct 2024]
+Yes Mia! Especially for email. Go to your Google account settings and look for 2-Step Verification.
+
+[No confirmation reply from Mia found in archive]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[#dev | Kai | 28 Jan 2025]
+Hey Remy — contractor_felix's IAM account. I checked. It's still active. Should disable it.
+[Remy | 28 Jan 2025] Oh no. Yeah do it now.
+[Kai | 28 Jan 2025] Done. Also MFA still wasn't on it so whoever had the credentials could have just logged in from anywhere.
+[Remy | 28 Jan 2025] 😬 No activity since November?
+[Kai | 28 Jan 2025] CloudTrail shows last activity 3 Dec 2024 (day after we know Felix was still around). Nothing after that. Fine.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[#general | Remy | 02 April 2025]
+Hey all — quick reminder that our customer data (emails, orders) is sensitive. Please don't export customer lists to personal Google Sheets or download order CSVs to personal devices for "analysis." Use the admin panel or ask me. We've had a couple of cases where people have done this without thinking. Not blaming anyone, just want to be careful.
