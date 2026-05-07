@@ -1,0 +1,64 @@
+ARCTURUS FINANCIAL SERVICES PTY LTD
+Security Awareness Training Register
+Owner: People & Culture + IT Security
+Reporting Period: FY2025 (July 2024 – April 2025)
+Last Updated: 25 April 2025
+Classification: Internal
+
+─────────────────────────────────────────────
+ANNUAL SECURITY AWARENESS TRAINING
+
+Platform: KnowBe4
+Module: AFS Annual Security Awareness (2024/25 edition)
+Completion deadline: 31 March 2025
+
+COMPLETION SUMMARY:
+Total staff enrolled: 214
+Completed: 201 (93.9%)
+Incomplete: 13
+
+INCOMPLETE STAFF (as at 25 April 2025):
+- 4 x staff on parental leave — training deferred to return date
+- 3 x staff on extended sick leave — HR handling
+- 6 x staff have not completed despite reminders (3 reminder emails sent)
+  Escalated to line managers on 10 April 2025
+
+NOTES: Policy requires 100% completion. 6 outstanding completions without medical/leave excuse have been escalated. HR confirmed disciplinary process initiated for non-compliance.
+
+─────────────────────────────────────────────
+PHISHING SIMULATION LOG
+
+Platform: KnowBe4
+Frequency: Quarterly
+
+SIMULATION DATE | CAMPAIGN NAME          | CLICK RATE | REPORTED RATE | ACTION
+----------------|------------------------|------------|---------------|------------------------
+Aug 2024        | Fake IT password reset | 11.2%      | 24.1%         | Targeted training for clickers
+Nov 2024        | Fake invoice from supplier | 8.7%   | 31.4%         | Finance team additional session
+Feb 2025        | Fake HR portal update  | 7.3%       | 38.2%         | None required (below threshold)
+Apr 2025        | Fake executive request | 9.1%       | 35.6%         | In progress
+
+TREND: Click rate declining QoQ. Reporting rate increasing. Training is effective.
+
+─────────────────────────────────────────────
+ROLE-SPECIFIC TRAINING
+
+MODULE                          | TARGET AUDIENCE  | COMPLETION | DATE
+--------------------------------|------------------|------------|------------
+Privileged User Security        | 28 IT/Dev staff  | 28/28 100% | October 2024
+Data Handling & Privacy         | All staff        | 198/214 93%| November 2024
+Developer Secure Coding         | 15 Developers    | 13/15 87%  | January 2025
+Incident Reporting Procedure    | All staff        | 202/214 94%| January 2025
+
+NOTE: 2 developers (A. Patel and B. Nguyen) did not complete Secure Coding training — escalated to Lead Developer (A. Singh) on 15 February 2025. No response received as of report date.
+
+─────────────────────────────────────────────
+NEW STARTER INDUCTION
+
+Security induction is part of the new starter onboarding checklist (HR-FORM-003). Completion is confirmed by IT Security sign-off before systems access is granted.
+
+New starters in FY2025 (to Apr 2025): 22
+Security induction completed before access granted: 22/22
+
+─────────────────────────────────────────────
+TRAINING POLICY REFERENCE: Staff Training and Awareness Policy v2.1 (October 2024)

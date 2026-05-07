@@ -1,0 +1,81 @@
+MERIDIAN LEGAL PARTNERS LLP
+Backup and Recovery Procedure
+Document Reference: MLP-SEC-010
+Version: 1.3
+Owner: IT Director — Cassandra Holt
+Last Reviewed: 20 January 2025
+Classification: Internal
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+BACKUP SCHEDULE
+
+ASSET           | TYPE         | FREQUENCY  | RETENTION | LOCATION               | ENCRYPTED | WORM/IMMUTABLE
+----------------|--------------|------------|-----------|------------------------|-----------|---------------
+iManage DMS     | Vendor-mgd   | Continuous | 10 years  | iManage Cloud (US)     | Yes (TLS+AES) | Yes (vendor)
+LEAP            | Vendor-mgd   | Daily      | 7 years   | LEAP Cloud (AU)        | Yes       | Yes (vendor)
+FS01 (on-prem)  | Full weekly + incr daily | Daily | 7 years | Azure Backup (immutable) | Yes | Yes (immutable vault)
+O365 (email/SP) | Veeam 365    | Daily      | 7 years   | Azure Blob             | Yes       | No — standard Veeam 365 retention
+Endpoints       | OneDrive     | Continuous | 180 days  | O365 cloud             | Yes       | No
+VMs (network/VPN)| Veeam daily | Daily      | 30 days   | Azure                  | Yes       | No
+
+RESTORE TEST LOG:
+
+Date       | Asset        | Tester     | Outcome | Time Taken | Notes
+-----------|--------------|------------|---------|------------|------------------------------
+Nov 2024   | FS01         | IT team    | PASS    | 3h 20min   | Within 4-hour RTO target
+Jan 2025   | O365 email   | IT team    | PASS    | 45 min     | Single mailbox restore test
+Mar 2025   | FS01         | IT team    | PASS    | 3h 05min   | Improved from November
+Apr 2025   | Azure VMs    | IT team    | PASS    | 1h 10min   |
+
+iManage restore: Tested by iManage as part of SOC2 audit. HBR has not independently tested iManage restore — relying on vendor assurance.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+BUSINESS CONTINUITY PLAN — SUMMARY
+Document Reference: MLP-SEC-004 | Version: 1.2 | Last Reviewed: November 2024
+
+Critical systems: iManage, LEAP, O365, FS01, VPN
+RTO targets: iManage 4h, LEAP 4h, O365 4h, FS01 8h
+Fallback: Cloud SaaS (iManage, LEAP) operable from any internet-connected device. VPN failover via secondary ISP.
+Crisis team: Managing Partner, IT Director, COO, Practice Group Heads (2)
+
+BCP Exercise Log:
+Oct 2023: Tabletop — ransomware scenario — PASS. Gap: LEAP recovery untested.
+Nov 2024: Tabletop — ISP failure + FS01 loss scenario — PASS. Gap: Identified that 3 staff didn't know the crisis communication channel (Teams — mobile).
+
+Next exercise: October 2025.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECURITY AWARENESS TRAINING
+Owner: IT Director
+Platform: KnowBe4
+
+Annual Security Awareness (FY2025):
+Enrolled: 94
+Completed: 88 (94%)
+Incomplete: 6 — 3 on leave (deferred), 2 recently joined (in progress), 1 overdue (partner H. Beaumont — ironic given INC-2025-008; escalated to Managing Partner)
+
+Phishing simulations (KnowBe4):
+Oct 2024: "Fake O365 password expiry" — click rate 14.3%, report rate 21.7% [HIGH click rate — Finance and Admin staff primary clickers]
+Jan 2025: "Fake DHL delivery" — click rate 9.8%, report rate 29.4%
+Apr 2025: "Fake IT security alert" (variant of INC-2025-008 phishing type) — click rate 11.2%, report rate 33.1%
+
+NOTE: The April 2025 simulation click rate of 11.2% is concerning given the recent real incident used a near-identical lure. Targeted retraining initiated for all staff who clicked.
+
+New starter induction: Security induction completed before systems access in all cases. 11 new starters FY2025 — 11/11.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CHANGE MANAGEMENT — SUMMARY
+No formal Change Advisory Board. IT Director approves all production changes.
+Changes are logged in JIRA IT project.
+
+Selected recent changes:
+Date       | Change                                    | Approved by  | Post-impl
+-----------|-------------------------------------------|--------------|----------
+Oct 2024   | DLP rule update (post INC-2024-017)       | IT Director  | Verified
+Nov 2024   | Veeam 365 retention extension to 7 years  | IT Director  | Verified
+Jan 2025   | Conditional Access policy update (BYOD)   | IT Director  | Verified
+Feb 2025   | YubiKey rollout — 6 partners              | Managing Partner + IT Dir | Verified
+Mar 2025   | DMARC enforcement — p=reject              | IT Director  | Verified
+Apr 2025   | iManage Conditional Access tightening     | IT Director  | In verification
+
+NOTE: No formal peer review or CAB process. IT Director makes and approves changes solo for most items. Risk of misconfiguration without a second set of eyes. Flagged internally by IT Director in November 2024 team planning session — "we're too small for a full CAB but I should at least have Synapse Networks review significant changes." No formal process change implemented yet.

@@ -1,0 +1,35 @@
+MERIDIAN LEGAL PARTNERS LLP
+Information Security Risk Register
+Document Reference: MLP-RISK-001
+Version: 2.1
+Owner: IT Director — Cassandra Holt
+Reviewed by: Risk and Compliance Committee
+Last Updated: 14 March 2025
+Classification: Strictly Confidential
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SCORING: Likelihood (1–5) × Impact (1–5) = Inherent. Residual after controls.
+Appetite: Accept ≤ 6; Review 7–12; Treat ≥ 13.
+
+RISK_ID | DESCRIPTION                                                | L | I | INHERENT | CONTROLS IN PLACE                                             | RESIDUAL | TREATMENT                  | OWNER     | STATUS
+--------|------------------------------------------------------------|---|---|----------|---------------------------------------------------------------|----------|----------------------------|-----------|--------
+R-001   | Ransomware attack on DMS or file server — client data loss | 3 | 5 | 15       | Immutable backups (Azure), EDR (Defender for Endpoint), VPN  | 9        | Treat: IR playbook, annual BCP test | ITDIR | Open
+R-002   | Phishing attack — credential compromise leading to client data access | 4 | 5 | 20 | MFA enforced, email filtering (Defender), KnowBe4 training | 10       | Treat: ongoing training, DMARC enforced | ITDIR | Open
+R-003   | Insider threat — partner or staff exfiltrating client data  | 2 | 5 | 10       | iManage audit log, DLP (O365 Purview), offboarding process   | 6        | Accept                     | ITDIR     | Closed (accepted)
+R-004   | Breach at cloud provider (iManage, LEAP, Relativity)        | 2 | 5 | 10       | Supplier assessments, SOC2 review, DPAs, encryption at rest  | 6        | Accept                     | COO       | Closed (accepted)
+R-005   | Accidental disclosure of client data by staff               | 3 | 4 | 12       | DLP policies, training, matter access controls in iManage    | 7        | Review: DLP rule tuning ongoing | ITDIR | Open — DLP tuning Q2 2025
+R-006   | Loss or theft of endpoint containing client data            | 2 | 4 | 8        | BitLocker, MDM remote wipe, managed app container (BYOD)     | 4        | Accept                     | ITDIR     | Closed (accepted)
+R-007   | Overly broad partner access to iManage matters              | 3 | 3 | 9        | iManage access logging; policy in place but enforcement inconsistent | 7  | Treat: access review project Q2 2025 | ITDIR | Open — see IT Director memo Nov 2024
+R-008   | BYOD device not enrolled in MDM used to access client data  | 3 | 4 | 12       | Conditional Access blocks unmanaged devices from iManage     | 6        | Accept — 2 known devices chased | ITDIR | Open — 2 unenrolled BYOD pending
+R-009   | BEC/CEO fraud targeting firm accounts or trust account      | 3 | 5 | 15       | DMARC/DKIM/SPF enforced, dual-auth for trust account transfers, training | 8 | Treat: ongoing vigilance | ITDIR | Open
+R-010   | Legal matter data retention failure — regulatory breach      | 2 | 5 | 10       | Data Retention Policy MLP-SEC-005, iManage retention tags    | 6        | Accept                     | COO/Legal | Closed (accepted)
+R-011   | Legacy matter archive (pre-2018) — access control gap       | 3 | 4 | 12       | Archive on FS01, restricted share, AD permissions            | 8        | Treat: access and encryption audit Q2 2025 | ITDIR | Open
+R-012   | Supplier breach — BigHand dictation files compromised       | 2 | 3 | 6        | Dictation files don't contain full privileged content        | 4        | Accept — assessment renewal in progress | COO | Closed (accepted)
+R-013   | Vulnerability in on-premise infrastructure (FS01, network)  | 2 | 4 | 8        | Patch management, vulnerability scanning (Tenable monthly)   | 5        | Accept                     | ITDIR     | Closed (accepted)
+R-014   | Unauthorised access via unmanaged barristers' devices       | 2 | 4 | 8        | SharePoint Conditional Access for counsel portal; MFA required | 5       | Accept                     | ITDIR     | Closed (accepted)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RCC REVIEW NOTE (March 2025 meeting):
+R-002 inherent score elevated after Q1 phishing incident (see INC-2025-008). Committee discussed whether additional controls such as hardware security keys for all partners are warranted. Decision deferred to Q2 meeting pending cost/benefit analysis by IT Director. Cassandra to present options.
+
+R-007: IT Director reiterated concern about partner access sprawl in iManage. Partners often retain access to matters from completed engagements. A project to implement matter-closure access revocation has been scoped — JIRA project MLP-IT-219, estimated completion June 2025.

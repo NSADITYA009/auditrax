@@ -1,0 +1,39 @@
+THATCH & CO PTY LTD
+IT and Security Policy
+Version: 1.0
+Author: Co-founder / CTO — Remy Okafor
+Date: June 2023
+Status: Active (never updated)
+Classification: Internal
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+We're a small but growing e-commerce company. This document is our attempt to write down how we handle IT and security. We know it's not perfect but it covers the basics.
+
+1. PASSWORDS
+Use a password manager (we use 1Password — ask Remy for access). Don't reuse passwords. Use strong passwords (1Password generates these).
+
+2. TWO-FACTOR AUTHENTICATION
+Turn on 2FA wherever you can. Especially for:
+- Shopify (our store)
+- AWS (engineering team)
+- Google Workspace (email, Drive, Docs)
+- Stripe (payments)
+- GitHub
+
+3. DEVICES
+Keep your work laptop updated. Don't use it for dodgy stuff. Lock it when you're away.
+
+4. DATA
+Customer data (names, email addresses, order history) lives in Shopify and our database. Don't copy it to personal email or Google Drive personal accounts. Use company Google accounts only.
+
+5. INCIDENTS
+If something goes wrong — you think you've been hacked, you've lost a device, you've clicked something suspicious — tell Remy immediately. Don't wait.
+
+6. WORKING FROM HOME
+Use the company VPN if you're on public wifi.
+[NOTE added by Remy, October 2024: "We don't actually have a VPN set up yet. For now just avoid public wifi for anything sensitive or use your phone hotspot."]
+
+7. CLOUD SERVICES
+Before signing up for a new SaaS tool, check with Remy or the ops team. We've had people sign up for things without telling anyone and then we don't know what data's in there.
+
+Last updated: June 2023. We should probably update this. — Remy

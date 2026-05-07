@@ -1,0 +1,74 @@
+REDROCK CONSTRUCTION SERVICES
+Staff Onboarding Checklist
+Author: Sandra Budd (HR & Admin)
+Date: 2022 (version unknown)
+
+─────────────────────────────────────────────
+Welcome to Redrock! When a new staff member starts, please complete the following:
+
+☑ Give them a Redrock email address (Sandra sets up)
+☑ Add them to Teams
+☑ Set up laptop (Datafix does this or Sandra if Craig not available)
+☑ Show them where the toilets are / kitchen / fire exits
+☑ Introduce to the team
+☑ Give them the IT policy (printed copy in the desk drawer)
+☑ Register their vehicle for parking if needed
+□ Site induction (for site-based staff — done by site manager)
+
+Notes: "The IT policy handout hasn't been updated. We hand them the 2020 version. Should probably update it. — Sandra 2024"
+
+─────────────────────────────────────────────
+REDROCK CONSTRUCTION SERVICES
+Supplier/Subcontractor List (admin use)
+Updated: March 2025
+
+This is the list of suppliers and subcontractors we use regularly. Not a security document — just for invoicing and procurement.
+
+Datafix Solutions — IT managed service provider
+Procore — project management software (SaaS)
+Xero — accounting software (SaaS)
+Microsoft — Office 365
+Optus — internet and mobile
+Westpac — banking
+Various subcontractors (labour hire, materials) — see procurement folder
+
+Note from Sandra: "There are no formal IT security requirements in any of our supplier contracts that I know of. The subcontractors don't really have access to our systems anyway."
+
+─────────────────────────────────────────────
+REDROCK CONSTRUCTION SERVICES
+Remote Desktop Access — Notes from Datafix
+Steve Pham, Datafix Solutions
+Date of setup: October 2022
+
+Set up Windows Remote Desktop Services on the NAS/server at Surry Hills office. Staff can access the shared file drive (S:\) remotely using their Windows username and password.
+
+Port 3389 (RDP) is open on the Optus router, forwarded to the internal file server at 192.168.1.50.
+
+Users: All staff have been given the external IP address (203.x.x.x) to connect.
+
+NOTE FROM SANDRA (Feb 2025): "Steve mentioned something once about RDP not being very secure. He said something about adding a VPN. Not sure if anything was done about that. I should ask him."
+
+─────────────────────────────────────────────
+REDROCK CONSTRUCTION SERVICES
+Cyber Insurance Certificate (excerpt)
+Policy No: CY-2024-7821
+Insurer: Hollard Insurance
+Policy Period: 1 July 2024 – 30 June 2025
+Insured: Redrock Construction Services Pty Ltd
+
+Coverage summary:
+- First-party data recovery: Up to $250,000
+- Business interruption (cyber): Up to $150,000
+- Third-party liability (data breach): Up to $500,000
+- Social engineering / BEC: Up to $50,000
+
+─────────────────────────────────────────────
+REDROCK CONSTRUCTION SERVICES
+Password sharing note — found in Sandra's desk drawer (scanned)
+Handwritten note:
+
+"S:\ drive — username: redrock_shared / password: Redrock2020!
+Use this if you can't log in with your own account.
+— Sandra"
+
+[Note: This shared account credential was found during documentation review. It is unknown if this account is still active or how widely shared this note has been.]

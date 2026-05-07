@@ -193,6 +193,24 @@ export const runAssessment = inngest.createFunction(
       results.push(result);
     }
 
+    // save json locally 
+    await step.run("save-results", async () => {
+      const fs = require("fs");
+      const path = require("path");
+      
+      const output = {
+        jobId,
+        orgId,
+        assessedAt: new Date().toISOString(),
+        results,
+      };
+
+      const filePath = path.join(process.cwd(), "assessment-results", `${orgId}_${jobId}.json`);
+      fs.mkdirSync(path.dirname(filePath), { recursive: true });
+      fs.writeFileSync(filePath, JSON.stringify(output, null, 2));
+      console.log(`Saved to ${filePath}`);
+    });
+
     // Save results and mark complete
     await step.run("save-results", async () => {
         // Mongo
