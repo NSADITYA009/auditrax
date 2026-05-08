@@ -1,5 +1,5 @@
 import LandingPage from './LandingPage'
 
-export default function Page() {
+export default function Home() {
   return <LandingPage />
 }

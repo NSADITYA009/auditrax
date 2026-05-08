@@ -1,0 +1,123 @@
+// This is your Prisma schema file.
+// Learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============= USER MODEL =============
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  passwordHash  String?
+  avatar        String?
+  emailVerified DateTime?
+  role          Role      @default(AUDITOR)
+
+  organisation   Organisation @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+  organisationId String
+
+  assessments    Assessment[]
+  evidence       Evidence[]
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([organisationId])
+  @@index([email])
+}
+
+// ============= ORGANISATION MODEL =============
+model Organisation {
+  id          String       @id @default(cuid())
+  name        String
+  logo        String?
+  industry    String?
+  size        String?
+
+  users       User[]
+  assessments Assessment[]
+
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+// ============= CONTROL MODEL =============
+model Control {
+  id          String       @id @default(cuid())
+  controlId   String       @unique
+  name        String
+  description String?
+  category    String
+
+  assessments Assessment[]
+
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+// ============= ASSESSMENT MODEL =============
+model Assessment {
+  id             String           @id @default(cuid())
+  status         AssessmentStatus @default(NOT_STARTED)
+  notes          String?
+  dueDate        DateTime?
+
+  control        Control          @relation(fields: [controlId], references: [id])
+  controlId      String
+
+  organisation   Organisation     @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+  organisationId String
+
+  assignee       User?            @relation(fields: [assigneeId], references: [id])
+  assigneeId     String?
+
+  evidence       Evidence[]
+
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  @@unique([controlId, organisationId])
+  @@index([organisationId])
+  @@index([controlId])
+}
+
+// ============= EVIDENCE MODEL =============
+model Evidence {
+  id           String     @id @default(cuid())
+  name         String
+  fileUrl      String?
+  description  String?
+
+  assessment   Assessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  assessmentId String
+
+  uploadedBy   User       @relation(fields: [uploadedById], references: [id])
+  uploadedById String
+
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@index([assessmentId])
+}
+
+// ============= ENUMS =============
+enum Role {
+  ADMIN
+  AUDITOR
+  VIEWER
+}
+
+enum AssessmentStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLIANT
+  NON_COMPLIANT
+  NOT_APPLICABLE
+}
