@@ -17,7 +17,7 @@ export async function POST(req) {
     //   orgId,
     //   status: "pending",
     //   progress: 0,
-    //   total: 0,
+    //   total: 93,
     //   createdAt: new Date(),
     // });
 

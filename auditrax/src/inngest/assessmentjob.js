@@ -239,6 +239,9 @@ export const runAssessment = inngest.createFunction(
     //     { jobId },
     //     { $set: { status: "completed", completedAt: new Date() } }
     //   );
+
+      // save assessment to mongo db
+
     console.log("Assessment complete!");
   console.log("Total results:", results.length);
   console.log(JSON.stringify(results, null, 2));
