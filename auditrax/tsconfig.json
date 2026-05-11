@@ -31,12 +31,12 @@
   "include": [
     "next-env.d.ts",
     "**/*.ts",
-    "**/*.tsx",
     ".next/types/**/*.ts",
     "**/*.js",
     "**/*.jsx",
-    ".next/dev/types/**/*.ts"
-  ],
+    ".next/dev/types/**/*.ts",
+    "**/*.tsx", 
+  "middleware.js"  ],
   "exclude": [
     "node_modules"
   ]
