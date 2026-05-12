@@ -48,29 +48,29 @@ function chunkText(text) {
 }
 
 // --- Embedding with open ai text embeddings ---
-// async function embedChunks(chunks) {
-//   const response = await openai.embeddings.create({
-//     model: "text-embedding-3-small",
-//     input: chunks,
-//   });
-//   return response.data.map((d) => d.embedding);
-// }
+async function embedChunks(chunks) {
+  const response = await openai.embeddings.create({
+    model: "text-embedding-3-small",
+    input: chunks,
+  });
+  return response.data.map((d) => d.embedding);
+}
 
 // --- Local Embedding ---
-async function embedChunks(chunks) {
-  const embeddings = [];
-  for (const chunk of chunks) {
-    const res = await fetch("http://localhost:11434/api/embeddings", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ model: "nomic-embed-text", prompt: chunk }),
-    });
-    const data = await res.json();
-    console.log("Ollama response:", data.embedding?.length);
-    embeddings.push(data.embedding);
-  }
-  return embeddings;
-}
+// async function embedChunks(chunks) {
+//   const embeddings = [];
+//   for (const chunk of chunks) {
+//     const res = await fetch("http://localhost:11434/api/embeddings", {
+//       method: "POST",
+//       headers: { "Content-Type": "application/json" },
+//       body: JSON.stringify({ model: "nomic-embed-text", prompt: chunk }),
+//     });
+//     const data = await res.json();
+//     console.log("Ollama response:", data.embedding?.length);
+//     embeddings.push(data.embedding);
+//   }
+//   return embeddings;
+// }
 
 // --- Main Route ---
 export async function POST(req) {
