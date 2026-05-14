@@ -1,9 +1,4 @@
-// Loads .env into process.env and exposes a typed config object.
-// This is the ONE place env vars are read. Everywhere else imports from here.
-// If a required var is missing, the server fails fast at startup — not later
-// at request time when it's harder to debug.
-
-import 'dotenv/config';
+import "dotenv/config";
 
 function required(name) {
   const value = process.env[name];
@@ -18,11 +13,18 @@ function optional(name, fallback) {
 }
 
 export const env = {
-  nodeEnv: optional('NODE_ENV', 'development'),
-  port: parseInt(optional('PORT', '4000'), 10),
-  mongoUri: required('MONGODB_URI'),
-  // Used to verify JWTs issued by NextAuth. MUST match NEXTAUTH_SECRET in the frontend.
-  jwtSecret: optional('NEXTAUTH_SECRET', 'dev-secret-change-me'),
-  // Frontend origin for CORS. Default is local Next.js dev server.
-  corsOrigin: optional('CORS_ORIGIN', 'http://localhost:3000'),
+  nodeEnv: optional("NODE_ENV", "development"),
+  port: parseInt(optional("PORT", "4000"), 10),
+  mongoUri: required("MONGODB_URI"),
+  jwtSecret: required("NEXTAUTH_SECRET"),
+  corsOrigin: optional("CORS_ORIGIN", "http://localhost:3000"),
+  frontendUrl: optional("FRONTEND_URL", "http://localhost:3000"),
+
+  // Google OAuth (for Drive access)
+  googleClientId: required("GOOGLE_CLIENT_ID"),
+  googleClientSecret: required("GOOGLE_CLIENT_SECRET"),
+  googleDriveCallbackUrl: optional(
+    "GOOGLE_DRIVE_CALLBACK_URL",
+    "http://localhost:4000/data-sources/google-drive/callback"
+  ),
 };

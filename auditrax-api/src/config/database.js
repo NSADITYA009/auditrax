@@ -1,8 +1,3 @@
-// MongoDB connection setup using Mongoose.
-// Two things matter here that most tutorials skip:
-//   1. We log connection events so you can see what's happening at startup.
-//   2. We close the connection on SIGINT (Ctrl+C) so the server shuts down cleanly.
-//      Without this, dev mode leaves zombie connections and Atlas hits its connection limit.
 
 import mongoose from 'mongoose';
 import { env } from './env.js';
