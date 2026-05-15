@@ -1,7 +1,6 @@
 // Assessment routes.
 // Full CRUD: Create, Read, Update, Delete
-// POST currently creates mock control-level results so the frontend can integrate now.
-// Later, replace the mock result creation with the real LLM/RAG pipeline.
+
 
 import { Router } from "express";
 import mongoose from "mongoose";
