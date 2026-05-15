@@ -28,7 +28,7 @@
 //     </PublicLayout>
 //   );
 // }
-import LandingPage from "./LandingPage";
+import LandingPage from "@/components/homepage/LandingPage";
 export default function HomePage(){
   return <LandingPage />
 }

@@ -95,6 +95,7 @@ ul { list-style: none; }
   transition: color 0.2s;
 }
 .nav-links a:hover { color: var(--t1); }
+.nav-links a.is-active { color: var(--t1); }
 
 .nav-actions { display: flex; gap: 10px; align-items: center; }
 

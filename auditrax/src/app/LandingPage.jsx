@@ -2,7 +2,25 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import './LandingPage.css'
+
+const topNavItems = [
+  { key: 'home', label: 'Home', href: '/' },
+  { key: 'dashboard', label: 'Dashboard', href: '/app/dashboard' },
+  { key: 'standards', label: 'Standards', href: '/app/standards' },
+  { key: 'contact', label: 'Contact', href: '/app/contact' },
+  { key: 'subscription', label: 'Subscription', href: '/app/subscription' },
+]
+
+function deriveActiveNavKey(pathname) {
+  if (pathname === '/' || pathname === '') return 'home'
+  if (pathname.startsWith('/dashboard') || pathname.startsWith('/app/dashboard')) return 'dashboard'
+  if (pathname.startsWith('/standards') || pathname.startsWith('/app/standards')) return 'standards'
+  if (pathname.startsWith('/contact') || pathname.startsWith('/app/contact')) return 'contact'
+  if (pathname.startsWith('/subscription') || pathname.startsWith('/app/subscription')) return 'subscription'
+  return ''
+}
 
 function useCounter(target, duration = 1400, active = false) {
   const [val, setVal] = useState(0)
@@ -170,8 +188,11 @@ function CTABox() {
 }
 
 export default function LandingPage() {
+  const pathname = usePathname()
   const [statsActive, setStatsActive] = useState(false)
   useEffect(() => { const t = setTimeout(() => setStatsActive(true), 3700); return () => clearTimeout(t) }, [])
+
+  const activeNavKey = deriveActiveNavKey(pathname || '')
 
   return (
     <div className="landing">
@@ -181,13 +202,20 @@ export default function LandingPage() {
           AuditTrax
         </Link>
         <ul className="nav-links">
-          <li><a href="#problem">Problem</a></li>
-          <li><a href="#features">Features</a></li>
-          <li><a href="#steps">How it works</a></li>
+          {topNavItems.map((item) => (
+            <li key={item.key}>
+              <Link
+                href={item.href}
+                className={item.key === activeNavKey ? 'is-active' : undefined}
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
         </ul>
         <div className="nav-actions">
-          <Link href="/dashboard" className="btn btn-ghost">Sign in</Link>
-          <Link href="/dashboard" className="btn btn-primary">Get started →</Link>
+          <Link href="/login" className="btn btn-ghost">Sign in</Link>
+          <Link href="/app/dashboard" className="btn btn-primary">Get started →</Link>
         </div>
       </motion.nav>
 
