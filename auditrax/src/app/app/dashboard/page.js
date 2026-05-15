@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import {
@@ -61,7 +61,7 @@ export default function DashboardPage() {
   if (loading || !overview) return <DashboardSkeleton />;
 
   return (
-    <div className="dashboard-page overview-page overview-layout flex w-full flex-col gap-6">
+    <div className="dashboard-page overview-page overview-layout flex w-full flex-col gap-5">
       <PageTitleCard
         backHref="/app/dashboard"
         icon={<Building2 className="size-7" aria-hidden="true" />}
@@ -71,7 +71,6 @@ export default function DashboardPage() {
 
       <OrganisationOverview organisation={overview.organisation} />
       <PageActionBar
-        className="rounded-[20px] border-[rgba(191,219,254,0.56)] bg-[linear-gradient(135deg,rgba(255,255,255,0.92),rgba(239,246,255,0.76))]"
         leftActions={
           <>
             <Button onClick={runAudit} disabled={isRunningAudit} className="h-11 rounded-xl px-5 shadow-[0_16px_38px_rgba(37,99,235,0.24)]">
@@ -89,12 +88,12 @@ export default function DashboardPage() {
       />
       <ComplianceOverview overview={overview} />
 
-      <section className="grid gap-6 xl:grid-cols-[1.05fr_1fr]">
+      <section className="grid gap-5 xl:grid-cols-[1.05fr_1fr]">
         <AuditProgress />
         <ComplianceSummary overview={overview} />
       </section>
 
-      <section className="grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
+      <section className="grid gap-5 xl:grid-cols-[1.15fr_0.85fr]">
         <RecentAssessments rows={overview.recentAssessments} />
         <RecentActivity rows={overview.recentActivity} />
       </section>
@@ -137,18 +136,10 @@ function OrganisationOverview({ organisation }) {
 function ComplianceOverview({ overview }) {
   return (
     <Card>
-      <CardHeader className="px-5 pb-1 pt-5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <CardTitle className="text-xl tracking-[-0.035em]">Compliance Overview</CardTitle>
-            <CardDescription className="mt-1">Live status split across controls, coverage, and evidence quality.</CardDescription>
-          </div>
-          <span className="rounded-full border border-[rgba(191,219,254,0.7)] bg-[rgba(239,246,255,0.82)] px-3 py-1 text-xs font-semibold text-[#1e3a8a]">
-            Updated this cycle
-          </span>
-        </div>
+      <CardHeader className="px-5 pt-5">
+        <CardTitle className="text-xl tracking-[-0.035em]">Compliance Overview</CardTitle>
       </CardHeader>
-      <CardContent className="grid gap-7 px-5 pb-5 pt-4 lg:grid-cols-[260px_1fr_1.05fr] lg:items-center">
+      <CardContent className="grid gap-7 px-5 pb-5 pt-3 lg:grid-cols-[260px_1fr_1.1fr] lg:items-center">
         <div className="flex justify-center lg:justify-start">
           <ComplianceRing value={overview.completion} totalControls={overview.totalControls} />
         </div>
@@ -157,7 +148,7 @@ function ComplianceOverview({ overview }) {
             const value = overview[row.key] ?? 0;
             const percent = Math.round((value / Math.max(overview.totalControls, 1)) * 100);
             return (
-              <div key={row.label} className="grid grid-cols-[1fr_auto_auto] items-center gap-6 rounded-xl border border-[rgba(226,232,240,0.74)] bg-[rgba(248,250,252,0.62)] px-3 py-2.5 text-sm">
+              <div key={row.label} className="grid grid-cols-[1fr_auto_auto] items-center gap-8 text-sm">
                 <div className="flex items-center gap-3 font-semibold text-[#07111f]">
                   <span className="size-3 rounded-full" style={{ background: row.color }} />
                   {row.label}
@@ -168,8 +159,8 @@ function ComplianceOverview({ overview }) {
             );
           })}
         </div>
-        <div className="rounded-[22px] border border-[rgba(191,219,254,0.55)] bg-[linear-gradient(160deg,rgba(239,246,255,0.78),rgba(219,234,254,0.58))] p-5 shadow-sm backdrop-blur-[12px]">
-          <p className="text-base font-semibold tracking-[-0.02em] text-[#07111f]">Key Insights</p>
+        <div className="rounded-[22px] border border-[rgba(191,219,254,0.55)] bg-[rgba(239,246,255,0.58)] p-5 shadow-sm backdrop-blur-[12px]">
+          <p className="text-base font-semibold text-[#07111f]">Key Insights</p>
           <div className="mt-5 flex flex-col gap-4">
             <Insight icon={ChartNoAxesColumn} text={`Evidence coverage is ${overview.evidenceCoverage}% across tracked controls`} />
             <Insight icon={Link2} text={`${overview.highRiskGaps} high-risk gap requires immediate attention`} />
@@ -184,11 +175,11 @@ function ComplianceOverview({ overview }) {
 function ComplianceRing({ value, totalControls }) {
   const safeValue = Math.max(0, Math.min(100, Number(value) || 0));
   return (
-    <div className="relative grid size-52 place-items-center rounded-full p-1.5 shadow-[0_18px_38px_rgba(37,99,235,0.14)]" style={{ background: `conic-gradient(var(--color-accent) ${safeValue * 3.6}deg, rgba(226,232,240,0.78) 0deg)` }}>
-      <div className="grid size-40 place-items-center rounded-full bg-[linear-gradient(160deg,rgba(255,255,255,0.96),rgba(248,250,252,0.86))] text-center shadow-inner backdrop-blur-sm">
+    <div className="relative grid size-48 place-items-center rounded-full" style={{ background: `conic-gradient(var(--color-accent) ${safeValue * 3.6}deg, rgba(226,232,240,0.78) 0deg)` }}>
+      <div className="grid size-36 place-items-center rounded-full bg-[rgba(255,255,255,0.86)] text-center shadow-inner backdrop-blur-sm">
         <div>
           <p className="text-5xl font-semibold tracking-[-0.06em] text-[#07111f]">{safeValue}%</p>
-          <p className="mt-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#334155]">Overall Compliance</p>
+          <p className="mt-2 text-xs font-semibold text-[#07111f]">Overall Compliance</p>
           <p className="mt-1 text-[11px] leading-4 text-[var(--color-muted)]">Based on {totalControls} tracked controls</p>
         </div>
       </div>
@@ -198,8 +189,8 @@ function ComplianceRing({ value, totalControls }) {
 
 function Insight({ icon: Icon, text }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-[rgba(191,219,254,0.55)] bg-[rgba(255,255,255,0.62)] px-3 py-2 text-sm font-semibold text-[#07111f]">
-      <span className="grid size-7 place-items-center rounded-full bg-[rgba(37,99,235,0.1)] text-[var(--color-accent)]">
+    <div className="flex items-center gap-3 text-sm font-semibold text-[#07111f]">
+      <span className="grid size-6 place-items-center rounded-full bg-[rgba(37,99,235,0.1)] text-[var(--color-accent)]">
         <Icon className="size-3.5" aria-hidden="true" />
       </span>
       {text}
@@ -212,15 +203,16 @@ function AuditProgress() {
     <Card>
       <CardHeader>
         <CardTitle className="text-xl tracking-[-0.035em]">Audit Progress</CardTitle>
-        <CardDescription>Follow this recommended workflow to complete your assessment faster with fewer blind spots.</CardDescription>
+        <CardDescription>Follow the recommended audit workflow to complete your assessment.</CardDescription>
       </CardHeader>
       <CardContent className="px-5 pb-5 pt-3">
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="relative grid gap-6 md:grid-cols-4">
+          <div className="absolute left-[10%] right-[10%] top-[42px] hidden h-px bg-[var(--color-border)] md:block" />
           {workflowSteps.map((step, index) => (
             <WorkflowStep key={step.title} step={step} index={index} />
           ))}
         </div>
-        <Link href="/app/assessments" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)] hover:opacity-85">
+        <Link href="/app/assessments" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)]">
           View full workflow
           <ChevronRight className="size-4" aria-hidden="true" />
         </Link>
@@ -232,13 +224,13 @@ function AuditProgress() {
 function WorkflowStep({ step, index }) {
   const Icon = step.icon;
   return (
-    <Link href={step.href} className="group relative flex min-h-[174px] flex-col rounded-2xl border border-[rgba(226,232,240,0.85)] bg-[rgba(255,255,255,0.68)] p-4 shadow-[0_10px_24px_rgba(15,23,42,0.05)] transition hover:-translate-y-0.5 hover:border-[rgba(147,197,253,0.82)] hover:bg-[rgba(255,255,255,0.82)]">
-      <span className="absolute right-3 top-3 grid size-6 place-items-center rounded-full bg-[rgba(37,99,235,0.84)] text-[11px] font-bold text-white shadow-sm">{index + 1}</span>
-      <span className="grid size-12 place-items-center rounded-xl border border-[rgba(203,213,225,0.8)] bg-[rgba(255,255,255,0.76)] text-[var(--color-muted)] backdrop-blur-[12px] transition group-hover:border-[rgba(37,99,235,0.4)] group-hover:text-[var(--color-accent)]">
-        <Icon className="size-5" aria-hidden="true" />
+    <Link href={step.href} className="group relative flex flex-col items-center text-center">
+      <span className="relative z-10 grid size-7 place-items-center rounded-full bg-[rgba(37,99,235,0.86)] text-xs font-semibold text-white shadow-sm">{index + 1}</span>
+      <span className="relative z-10 mt-2 grid size-14 place-items-center rounded-full border border-[rgba(203,213,225,0.8)] bg-[rgba(255,255,255,0.72)] text-[var(--color-muted)] shadow-sm backdrop-blur-[12px] transition group-hover:border-[rgba(37,99,235,0.32)] group-hover:text-[var(--color-accent)]">
+        <Icon className="size-6" aria-hidden="true" />
       </span>
-      <span className="mt-4 text-sm font-semibold tracking-[-0.01em] text-[#07111f]">{step.title}</span>
-      <span className="mt-2 text-xs leading-5 text-[var(--color-muted)]">{step.text}</span>
+      <span className="mt-3 text-xs font-semibold text-[#07111f]">{step.title}</span>
+      <span className="mt-2 max-w-36 text-xs leading-5 text-[var(--color-muted)]">{step.text}</span>
     </Link>
   );
 }
@@ -251,7 +243,7 @@ function ComplianceSummary({ overview }) {
         <CardDescription>Current ISO 27001 readiness overview based on tracked controls and available evidence.</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-5 px-5 pb-5 pt-2 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-        <div className="grid gap-3 rounded-xl border border-[rgba(226,232,240,0.76)] bg-[rgba(248,250,252,0.58)] p-4 text-sm">
+        <div className="grid gap-3 text-sm">
           {[
             ["Tracked controls", overview.totalControls],
             ["Overall compliance", `${overview.completion}%`],
@@ -266,7 +258,7 @@ function ComplianceSummary({ overview }) {
             </div>
           ))}
         </div>
-        <div className="grid gap-4 rounded-xl border border-[rgba(226,232,240,0.76)] bg-[rgba(248,250,252,0.58)] p-4 sm:grid-cols-[150px_1fr] sm:items-center">
+        <div className="grid gap-4 sm:grid-cols-[150px_1fr] sm:items-center">
           <DonutBreakdown overview={overview} />
           <div className="flex flex-col gap-3">
             {statusRows.map((row) => {
@@ -313,10 +305,10 @@ function RecentAssessments({ rows }) {
         <CardTitle className="text-xl tracking-[-0.035em]">Recent Assessments</CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="overflow-x-auto rounded-2xl border border-[rgba(226,232,240,0.78)] bg-[rgba(255,255,255,0.62)]">
+        <div className="overflow-x-auto">
           <table className="min-w-full border-collapse text-left">
             <thead>
-              <tr className="border-b border-[var(--color-border)] bg-[rgba(241,245,249,0.85)] backdrop-blur-xl">
+              <tr className="border-b border-[var(--color-border)] bg-[rgba(248,250,252,0.65)] backdrop-blur-xl">
                 {["Control", "Status", "Evidence", "Confidence", "Last Evaluated", "Action"].map((column) => (
                   <th key={column} className="px-3 py-3 pr-5 text-[11px] font-semibold uppercase tracking-wide text-[var(--color-muted)] first:rounded-l-xl last:rounded-r-xl">
                     {column}
@@ -326,7 +318,7 @@ function RecentAssessments({ rows }) {
             </thead>
             <tbody>
               {rows.map((item) => (
-                <tr key={item.id} className="border-b border-[rgba(226,232,240,0.72)] transition hover:bg-[rgba(248,250,252,0.86)] last:border-b-0">
+                <tr key={item.id} className="border-b border-[rgba(226,232,240,0.72)] last:border-b-0">
                   <td className="max-w-80 px-3 py-3 pr-5 text-sm font-semibold text-[#07111f]">{item.fullTitle}</td>
                   <td className="py-3 pr-5"><Badge variant={item.status} showIcon={false} /></td>
                   <td className="py-3 pr-5 text-sm font-semibold text-[#07111f]">{item.evidenceCount} {item.evidenceCount === 1 ? "file" : "files"}</td>
@@ -342,7 +334,7 @@ function RecentAssessments({ rows }) {
             </tbody>
           </table>
         </div>
-        <Link href="/app/assessments" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)] hover:opacity-85">
+        <Link href="/app/assessments" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)]">
           View all assessments
           <ChevronRight className="size-4" aria-hidden="true" />
         </Link>
@@ -362,7 +354,7 @@ function RecentActivity({ rows }) {
         {rows.slice(0, 4).map((item, index) => {
           const Icon = icons[index % icons.length];
           return (
-            <div key={`${item.title}-${item.time}`} className="grid grid-cols-[auto_1fr_auto] items-start gap-4 rounded-xl border border-[rgba(226,232,240,0.76)] bg-[rgba(248,250,252,0.6)] p-3">
+            <div key={`${item.title}-${item.time}`} className="grid grid-cols-[auto_1fr_auto] items-start gap-4">
               <span className="grid size-10 place-items-center rounded-full bg-[rgba(37,99,235,0.08)] text-[var(--color-accent)]">
                 <Icon className="size-5" aria-hidden="true" />
               </span>
@@ -374,7 +366,7 @@ function RecentActivity({ rows }) {
             </div>
           );
         })}
-        <Link href="/app/reports" className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)] hover:opacity-85">
+        <Link href="/app/reports" className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)]">
           View all activity
           <ChevronRight className="size-4" aria-hidden="true" />
         </Link>
@@ -385,9 +377,9 @@ function RecentActivity({ rows }) {
 
 function SupportCTA() {
   return (
-    <Card className="border-[rgba(191,219,254,0.74)] bg-[linear-gradient(145deg,rgba(255,255,255,0.88),rgba(239,246,255,0.66))]">
-      <CardContent className="grid gap-4 px-6 py-5 md:grid-cols-[auto_1fr_auto] md:items-center">
-        <span className="grid size-14 place-items-center rounded-2xl bg-[rgba(37,99,235,0.12)] text-[var(--color-accent)]">
+    <Card className="border-[rgba(226,232,240,0.8)] bg-[rgba(255,255,255,0.62)]">
+      <CardContent className="grid gap-4 px-6 py-4 md:grid-cols-[auto_1fr_auto] md:items-center">
+        <span className="grid size-14 place-items-center rounded-2xl bg-[rgba(37,99,235,0.08)] text-[var(--color-accent)]">
           <Headphones className="size-8" aria-hidden="true" />
         </span>
         <div>
@@ -397,7 +389,7 @@ function SupportCTA() {
           </p>
         </div>
         <Link href="/app/contact">
-          <Button className="h-12 rounded-xl px-6 shadow-[0_14px_32px_rgba(37,99,235,0.22)]">Contact Us</Button>
+          <Button variant="secondary" className="h-12 rounded-xl px-6">Contact Us</Button>
         </Link>
       </CardContent>
     </Card>
