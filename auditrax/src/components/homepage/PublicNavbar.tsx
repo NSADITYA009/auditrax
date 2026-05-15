@@ -1,24 +1,40 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Menu, Shield, X } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
-type PublicPageKey = "home" | "dashboard" | "standards" | "contact" | "subscription";
+import {
+  getSessionUser,
+  isAuthenticated as isSessionAuthenticated,
+  signOutSession,
+} from "@/lib/session-state";
+
+type PublicPageKey =
+  | "home"
+  | "dashboard"
+  | "standards"
+  | "contact"
+  | "subscription";
+
+type NavbarUser = {
+  id?: string;
+  name?: string;
+  email?: string;
+  initials?: string;
+  avatarUrl?: string;
+  role?: "owner" | "admin" | "auditor" | "viewer" | "member";
+  onboardingComplete?: boolean;
+};
 
 type PublicNavbarProps = {
   activePage?: PublicPageKey;
+  isAuthenticated?: boolean;
+  user?: NavbarUser;
+  onSignOut?: () => void;
 };
-
-const navLinks: Array<{ key: PublicPageKey; label: string; href: string }> = [
-  { key: "home", label: "Home", href: "/" },
-  { key: "dashboard", label: "Dashboard", href: "/app/dashboard" },
-  { key: "standards", label: "Standards", href: "/app/standards" },
-  { key: "contact", label: "Contact", href: "/app/contact" },
-  { key: "subscription", label: "Subscription", href: "/app/subscription" },
-];
 
 function deriveActivePage(pathname: string): PublicPageKey {
   if (pathname === "/") return "home";
@@ -29,12 +45,87 @@ function deriveActivePage(pathname: string): PublicPageKey {
   return "home";
 }
 
-export function PublicNavbar({ activePage }: PublicNavbarProps = {}) {
+function deriveInitials(user?: NavbarUser | null) {
+  const provided = String(user?.initials ?? "").trim().toUpperCase();
+  if (provided) return provided.slice(0, 2);
+
+  const fullName = String(user?.name ?? "").trim();
+  if (fullName) {
+    const words = fullName.split(/\s+/).filter(Boolean);
+    if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+    return `${words[0][0] ?? ""}${words[1][0] ?? ""}`.toUpperCase();
+  }
+
+  const email = String(user?.email ?? "").trim();
+  if (email.includes("@")) return email.split("@")[0].slice(0, 2).toUpperCase();
+  return "AU";
+}
+
+export function PublicNavbar({
+  activePage,
+  isAuthenticated,
+  user,
+  onSignOut,
+}: PublicNavbarProps = {}) {
   const pathname = usePathname();
+  const router = useRouter();
   const prefersReducedMotion = useReducedMotion();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [sessionAuthenticated, setSessionAuthenticated] = useState(
+    () => isSessionAuthenticated()
+  );
+  const [sessionUser, setSessionUserState] = useState<NavbarUser | null>(
+    () => getSessionUser()
+  );
 
+  const resolvedIsAuthenticated = isAuthenticated ?? sessionAuthenticated;
+  const resolvedUser = user ?? sessionUser ?? null;
+  const userInitials = deriveInitials(resolvedUser);
+  const userName = resolvedUser?.name?.trim() || "Auditrax User";
+  const userEmail = resolvedUser?.email?.trim() || "No email added";
+  const dashboardHref = resolvedIsAuthenticated
+    ? "/app/dashboard"
+    : "/login?redirect=/app/dashboard";
   const resolvedActive = activePage ?? deriveActivePage(pathname);
+
+  const navLinks: Array<{ key: PublicPageKey; label: string; href: string }> = useMemo(
+    () => [
+      { key: "home", label: "Home", href: "/" },
+      { key: "dashboard", label: "Dashboard", href: dashboardHref },
+      { key: "standards", label: "Standards", href: "/standards" },
+      { key: "contact", label: "Contact", href: "/contact" },
+      { key: "subscription", label: "Subscription", href: "/subscription" },
+    ],
+    [dashboardHref]
+  );
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const syncFromSession = () => {
+      setSessionAuthenticated(isSessionAuthenticated());
+      setSessionUserState(getSessionUser());
+    };
+
+    syncFromSession();
+    window.addEventListener("storage", syncFromSession);
+    window.addEventListener("focus", syncFromSession);
+
+    return () => {
+      window.removeEventListener("storage", syncFromSession);
+      window.removeEventListener("focus", syncFromSession);
+    };
+  }, []);
+
+  async function handleSignOut() {
+    if (onSignOut) await Promise.resolve(onSignOut());
+    signOutSession();
+
+    setSessionAuthenticated(false);
+    setSessionUserState(null);
+    setIsMenuOpen(false);
+    router.push("/");
+  }
 
   return (
     <motion.header
@@ -80,18 +171,74 @@ export function PublicNavbar({ activePage }: PublicNavbarProps = {}) {
         </div>
 
         <div className="hidden items-center gap-3 xl:flex">
-          <Link
-            href="/login"
-            className="inline-flex h-11 items-center rounded-[14px] border border-[rgba(186,215,247,0.14)] bg-[rgba(255,255,255,0.045)] px-5 text-sm font-semibold text-[#D8ECF8] transition hover:border-[rgba(186,215,247,0.24)] hover:bg-[rgba(255,255,255,0.07)]"
-          >
-            Sign in
-          </Link>
-          <Link
-            href="/app/dashboard"
-            className="inline-flex h-11 items-center rounded-[14px] bg-[linear-gradient(135deg,#22D3EE,#2563EB)] px-5 text-sm font-bold text-[#020617] shadow-[0_14px_30px_rgba(34,211,238,0.22),inset_0_1px_0_rgba(255,255,255,0.22)] transition hover:-translate-y-px"
-          >
-            Get started -&gt;
-          </Link>
+          {resolvedIsAuthenticated ? (
+            <>
+              <details className="relative">
+                <summary
+                  className="profile-button flex h-[42px] w-[42px] cursor-pointer list-none items-center justify-center overflow-hidden rounded-full border border-[rgba(186,215,247,0.18)] text-[13px] font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.10),0_10px_24px_rgba(2,6,23,0.24)] transition hover:border-[rgba(96,165,250,0.34)] hover:bg-[rgba(255,255,255,0.10)]"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, rgba(15, 23, 42, 0.72), rgba(6, 17, 31, 0.62))",
+                  }}
+                >
+                  {resolvedUser?.avatarUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={resolvedUser.avatarUrl}
+                      alt={userName}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    userInitials
+                  )}
+                </summary>
+                <div className="absolute right-0 z-50 mt-2 w-64 rounded-2xl border border-[rgba(186,215,247,0.16)] bg-[rgba(6,17,31,0.94)] p-2 text-[#E2E8F0] shadow-[0_18px_36px_rgba(2,6,23,0.38)] backdrop-blur-xl">
+                  <div className="rounded-xl border border-[rgba(186,215,247,0.12)] bg-[rgba(255,255,255,0.04)] px-3 py-2">
+                    <p className="truncate text-sm font-semibold text-white">{userName}</p>
+                    <p className="truncate text-xs text-[rgba(226,232,240,0.72)]">{userEmail}</p>
+                  </div>
+                  <div className="mt-2 grid gap-1">
+                    <Link href="/app/dashboard" className="rounded-lg px-3 py-2 text-sm hover:bg-white/10">
+                      Dashboard
+                    </Link>
+                    <Link href="/app/settings" className="rounded-lg px-3 py-2 text-sm hover:bg-white/10">
+                      Settings
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={handleSignOut}
+                      className="rounded-lg px-3 py-2 text-left text-sm hover:bg-white/10"
+                    >
+                      Sign out
+                    </button>
+                  </div>
+                </div>
+              </details>
+
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="signout-button inline-flex h-[42px] items-center rounded-[14px] border border-[rgba(186,215,247,0.14)] bg-[rgba(255,255,255,0.045)] px-[18px] text-sm font-semibold text-[#D8ECF8] transition hover:border-[rgba(186,215,247,0.24)] hover:bg-[rgba(255,255,255,0.08)] hover:text-white"
+              >
+                Sign out
+              </button>
+            </>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                className="inline-flex h-11 items-center rounded-[14px] border border-[rgba(186,215,247,0.14)] bg-[rgba(255,255,255,0.045)] px-5 text-sm font-semibold text-[#D8ECF8] transition hover:border-[rgba(186,215,247,0.24)] hover:bg-[rgba(255,255,255,0.07)]"
+              >
+                Sign in
+              </Link>
+              <Link
+                href="/signup"
+                className="inline-flex h-11 items-center rounded-[14px] bg-[linear-gradient(135deg,#22D3EE,#2563EB)] px-5 text-sm font-bold text-[#020617] shadow-[0_14px_30px_rgba(34,211,238,0.22),inset_0_1px_0_rgba(255,255,255,0.22)] transition hover:-translate-y-px"
+              >
+                Get started -&gt;
+              </Link>
+            </>
+          )}
         </div>
 
         <button
@@ -106,6 +253,33 @@ export function PublicNavbar({ activePage }: PublicNavbarProps = {}) {
 
         {isMenuOpen ? (
           <div className="mobile-nav-menu absolute inset-x-0 top-[calc(100%+10px)] z-50 rounded-[22px] border border-[rgba(148,163,184,0.22)] bg-[rgba(6,17,31,0.88)] p-4 shadow-[0_18px_44px_rgba(2,6,23,0.34)] backdrop-blur-[24px] xl:hidden">
+            {resolvedIsAuthenticated ? (
+              <div className="mb-3 flex items-center gap-3 rounded-xl border border-[rgba(186,215,247,0.14)] bg-white/5 px-3 py-2">
+                <span
+                  className="grid h-10 w-10 place-items-center overflow-hidden rounded-full border border-[rgba(186,215,247,0.18)] text-xs font-bold text-white"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, rgba(15, 23, 42, 0.72), rgba(6, 17, 31, 0.62))",
+                  }}
+                >
+                  {resolvedUser?.avatarUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={resolvedUser.avatarUrl}
+                      alt={userName}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    userInitials
+                  )}
+                </span>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-white">{userName}</p>
+                  <p className="truncate text-xs text-[rgba(226,232,240,0.72)]">{userEmail}</p>
+                </div>
+              </div>
+            ) : null}
+
             <div className="grid gap-1.5">
               {navLinks.map((link) => {
                 const active = resolvedActive === link.key;
@@ -126,22 +300,42 @@ export function PublicNavbar({ activePage }: PublicNavbarProps = {}) {
                 );
               })}
             </div>
-            <div className="mt-3 grid gap-2">
-              <Link
-                href="/login"
-                onClick={() => setIsMenuOpen(false)}
-                className="inline-flex h-11 w-full items-center justify-center rounded-[14px] border border-[rgba(186,215,247,0.14)] bg-[rgba(255,255,255,0.045)] px-5 text-sm font-semibold text-[#D8ECF8]"
-              >
-                Sign in
-              </Link>
-              <Link
-                href="/app/dashboard"
-                onClick={() => setIsMenuOpen(false)}
-                className="inline-flex h-11 w-full items-center justify-center rounded-[14px] bg-[linear-gradient(135deg,#22D3EE,#2563EB)] px-6 text-sm font-bold text-[#020617]"
-              >
-                Get started -&gt;
-              </Link>
-            </div>
+
+            {resolvedIsAuthenticated ? (
+              <div className="mt-3 grid gap-2">
+                <Link
+                  href="/app/settings"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="inline-flex h-11 w-full items-center justify-center rounded-[14px] border border-[rgba(186,215,247,0.14)] bg-[rgba(255,255,255,0.045)] px-5 text-sm font-semibold text-[#D8ECF8]"
+                >
+                  Profile / Settings
+                </Link>
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  className="inline-flex h-11 w-full items-center justify-center rounded-[14px] border border-[rgba(186,215,247,0.14)] bg-[rgba(255,255,255,0.045)] px-5 text-sm font-semibold text-[#D8ECF8]"
+                >
+                  Sign out
+                </button>
+              </div>
+            ) : (
+              <div className="mt-3 grid gap-2">
+                <Link
+                  href="/login"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="inline-flex h-11 w-full items-center justify-center rounded-[14px] border border-[rgba(186,215,247,0.14)] bg-[rgba(255,255,255,0.045)] px-5 text-sm font-semibold text-[#D8ECF8]"
+                >
+                  Sign in
+                </Link>
+                <Link
+                  href="/signup"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="inline-flex h-11 w-full items-center justify-center rounded-[14px] bg-[linear-gradient(135deg,#22D3EE,#2563EB)] px-6 text-sm font-bold text-[#020617]"
+                >
+                  Get started -&gt;
+                </Link>
+              </div>
+            )}
           </div>
         ) : null}
       </nav>

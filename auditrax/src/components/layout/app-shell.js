@@ -28,10 +28,9 @@ const navItems = [
 
 const topNavItems = [
   { href: "/", label: "Home" },
-  { href: "/app/standards", label: "Standards" },
   { href: "/app/dashboard", label: "Dashboard" },
   { href: "/app/contact", label: "Contact" },
-  { href: "/app/subscription", label: "Subscription" },
+  { href: "/subscription", label: "Subscription" },
 ];
 
 function isActive(pathname, href) {
@@ -98,13 +97,11 @@ export function AppShell({ children }) {
     router.push("/");
   }
 
-  const topNavActiveLabel = pathname.startsWith("/app/standards")
-    ? "Standards"
-    : pathname.startsWith("/app/dashboard")
-      ? "Dashboard"
-      : pathname.startsWith("/app/contact")
-        ? "Contact"
-        : pathname.startsWith("/app/subscription")
+  const topNavActiveLabel = pathname.startsWith("/app/dashboard")
+    ? "Dashboard"
+    : pathname.startsWith("/app/contact")
+      ? "Contact"
+      : pathname.startsWith("/app/subscription") || pathname.startsWith("/subscription")
           ? "Subscription"
           : "Dashboard";
 
@@ -164,7 +161,7 @@ export function AppShell({ children }) {
               <div className="flex justify-center">
                 <TooltipWrapper label={`Current plan: ${organisation?.currentPlan ?? "Pro"}`}>
                   <Link
-                    href="/app/subscription"
+                    href="/subscription"
                     aria-label={`Current plan: ${organisation?.currentPlan ?? "Pro"}`}
                     className="grid h-10 w-10 place-items-center rounded-xl border border-[rgba(148,163,184,0.18)] bg-[rgba(255,255,255,0.08)] text-[rgba(226,232,240,0.86)] transition hover:bg-[rgba(255,255,255,0.14)] hover:text-white"
                   >
@@ -191,7 +188,7 @@ export function AppShell({ children }) {
                     <p className="mt-2 text-right text-xs font-semibold text-[rgba(226,232,240,0.82)]">6 / 10</p>
                   </div>
                 </div>
-                <Link href="/app/subscription">
+                <Link href="/subscription">
                   <Button variant="secondary" size="sm" className="w-full border-white/10 bg-white/10 text-white hover:bg-white/15">
                     Manage Subscription
                     <ExternalIcon />
@@ -428,7 +425,7 @@ function MobileSidebarDrawer({ open, onClose, pathname, organisation, logout }) 
                 <p className="mt-2 text-sm font-semibold text-white">{organisation?.currentPlan ?? "Pro"}</p>
                 <p className="mt-2 text-xs text-[rgba(203,213,225,0.72)]">Renews on 24 May 2026</p>
               </div>
-              <Link href="/app/subscription" onClick={onClose}>
+              <Link href="/subscription" onClick={onClose}>
                 <Button variant="secondary" size="sm" className="w-full border-white/10 bg-white/10 text-white hover:bg-white/15">
                   Manage Subscription
                   <ExternalIcon />

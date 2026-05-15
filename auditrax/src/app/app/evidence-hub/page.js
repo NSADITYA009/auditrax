@@ -2,6 +2,7 @@
 
 import {
   AlertCircle,
+  ChevronRight,
   CheckCircle2,
   CloudUpload,
   FileImage,
@@ -65,6 +66,19 @@ const controlOptions = [
 
 const detailCardClass =
   "rounded-[22px] border-[rgba(148,163,184,0.34)] bg-[rgba(255,255,255,0.82)] shadow-[0_14px_32px_rgba(15,23,42,0.08)] backdrop-blur-[20px]";
+
+const uploadTrustSignals = [
+  "Secure upload",
+  "Encrypted",
+  "Virus scanned",
+  "Auto-tagged",
+];
+
+const connectedSourceFolders = [
+  { name: "ISO 27001 Policies", files: 86 },
+  { name: "Security Procedures", files: 24 },
+  { name: "Audit Evidence", files: 18 },
+];
 
 function getFileTypeInfo(item) {
   const name = item.name.toLowerCase();
@@ -349,7 +363,7 @@ export default function EvidenceHubPage() {
         </p>
       ) : null}
 
-      <section className="mb-5 grid gap-4 xl:grid-cols-[1.2fr_1fr]">
+      <section className="mb-5 grid gap-4 xl:grid-cols-2">
         <div ref={uploadCardRef}>
         <Card className={detailCardClass}>
           <CardHeader>
@@ -393,8 +407,8 @@ export default function EvidenceHubPage() {
               }}
               className={`grid min-h-[220px] cursor-pointer place-items-center rounded-[20px] border-[1.5px] border-dashed px-6 py-10 text-center transition ${
                 isDragOver || isUploadFocused
-                  ? "border-[rgba(37,99,235,0.75)] bg-[rgba(239,246,255,0.70)]"
-                  : "border-[rgba(37,99,235,0.45)] bg-[rgba(255,255,255,0.60)]"
+                  ? "border-[rgba(37,99,235,0.75)] bg-[rgba(239,246,255,0.84)] shadow-[0_10px_26px_rgba(37,99,235,0.12)]"
+                  : "border-[rgba(37,99,235,0.35)] bg-[rgba(255,255,255,0.58)]"
               }`}
             >
               <div>
@@ -408,11 +422,39 @@ export default function EvidenceHubPage() {
                   Supports PDF, DOCX, XLSX, CSV, PNG, JPG
                 </p>
                 <p className="mt-1 text-xs text-[var(--color-muted)]">Max 200MB per file</p>
-                <Button className="mt-5" type="button" onClick={openFilePicker}>
+                <Button
+                  className="mt-5"
+                  type="button"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    openFilePicker();
+                  }}
+                >
                   Add File
                 </Button>
-                <p className="mt-2 text-xs text-[var(--color-muted)]">or click to browse</p>
+                <button
+                  type="button"
+                  className="mt-2 text-xs font-medium text-[var(--color-accent)] hover:underline"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    openFilePicker();
+                  }}
+                >
+                  or click to browse
+                </button>
               </div>
+            </div>
+
+            <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {uploadTrustSignals.map((signal) => (
+                <div
+                  key={signal}
+                  className="flex items-center gap-1.5 rounded-[10px] border border-[rgba(37,99,235,0.18)] bg-[rgba(239,246,255,0.56)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--color-muted)]"
+                >
+                  <CheckCircle2 className="size-3.5 text-[var(--color-accent)]" />
+                  <span>{signal}</span>
+                </div>
+              ))}
             </div>
 
             {uploadQueue.length ? (
@@ -484,27 +526,32 @@ export default function EvidenceHubPage() {
 
         <Card className={detailCardClass}>
           <CardHeader>
-            <CardTitle>Connected Source</CardTitle>
+            <CardTitle>Connected Sources</CardTitle>
             <CardDescription>
-              Google Drive
+              Sync and import files from your connected sources.
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <article className="rounded-[14px] border border-[var(--color-border)] bg-white/64 p-4">
+            <article className="rounded-[16px] border border-[rgba(148,163,184,0.24)] bg-white/68 p-4">
               <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <p className="text-sm font-semibold text-[var(--color-foreground)]">
-                      {googleDrive.name}
+                <div className="flex min-w-0 items-start gap-3">
+                  <span className="mt-0.5 shrink-0 rounded-lg border border-[rgba(148,163,184,0.22)] bg-white p-1.5 shadow-sm">
+                    <GoogleDriveIcon />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <p className="text-sm font-semibold text-[var(--color-foreground)]">
+                        {googleDrive.name}
+                      </p>
+                      <Badge variant="indexed">{googleDrive.status}</Badge>
+                    </div>
+                    <p className="mt-2 text-xs text-[var(--color-muted)]">
+                      Last synced: {googleDrive.lastSynced} . {googleDrive.filesIndexed} files indexed
                     </p>
-                    <Badge variant="indexed">Connected</Badge>
                   </div>
-                  <p className="mt-2 text-xs text-[var(--color-muted)]">
-                    Last synced: {googleDrive.lastSynced} . {googleDrive.filesIndexed} files indexed
-                  </p>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center justify-end gap-2">
                   <Button
                     size="sm"
                     variant="secondary"
@@ -518,35 +565,35 @@ export default function EvidenceHubPage() {
                   <Button size="sm" variant="secondary">
                     Manage
                   </Button>
-
-                  <details className="relative">
-                    <summary className="grid h-8 w-8 list-none place-items-center rounded-lg border border-[var(--color-border)] bg-white/60 text-[var(--color-muted)] hover:bg-white">
-                      <MoreHorizontal className="size-4" />
-                    </summary>
-                    <div className="absolute right-0 z-10 mt-2 grid w-40 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white/96 p-1 text-sm shadow-[0_14px_26px_rgba(15,23,42,0.12)]">
-                      <button type="button" className="rounded px-2 py-1.5 text-left hover:bg-slate-100">
-                        Change folders
-                      </button>
-                      <button type="button" className="rounded px-2 py-1.5 text-left hover:bg-slate-100">
-                        View sync history
-                      </button>
-                      <button
-                        type="button"
-                        className="rounded px-2 py-1.5 text-left text-[var(--color-danger)] hover:bg-red-50"
-                      >
-                        Disconnect
-                      </button>
-                    </div>
-                  </details>
                 </div>
               </div>
 
               <div className="mt-4 border-t border-[rgba(226,232,240,0.9)] pt-3">
                 <p className="text-xs text-[var(--color-muted)]">Selected folders</p>
-                <div className="mt-1 flex items-center gap-2 text-sm font-semibold text-[var(--color-foreground)]">
-                  <FolderOpen className="size-4 text-[var(--color-accent)]" />
-                  3 folders connected
-                </div>
+                <ul className="mt-2 divide-y divide-[rgba(226,232,240,0.92)] overflow-hidden rounded-[12px] border border-[rgba(226,232,240,0.92)] bg-white/76">
+                  {connectedSourceFolders.map((folder) => (
+                    <li
+                      key={folder.name}
+                      className="flex items-center justify-between gap-3 px-3 py-2.5 text-sm"
+                    >
+                      <span className="flex items-center gap-2 font-medium text-[var(--color-foreground)]">
+                        <FolderOpen className="size-4 text-[var(--color-accent)]" />
+                        {folder.name}
+                      </span>
+                      <span className="text-xs font-semibold text-[var(--color-muted)]">
+                        {folder.files} files
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <button
+                  type="button"
+                  className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-accent)] hover:underline"
+                >
+                  View all files in source
+                  <ChevronRight className="size-3.5" />
+                </button>
               </div>
             </article>
           </CardContent>
@@ -736,6 +783,16 @@ function Select({ options, value, onChange, labelMap = {} }) {
         </option>
       ))}
     </select>
+  );
+}
+
+function GoogleDriveIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-4" aria-hidden="true">
+      <polygon points="9,2.2 14.8,2.2 22,14.5 16.2,14.5" fill="#F4B400" />
+      <polygon points="9,2.2 2,14.5 7.8,14.5 14.8,2.2" fill="#0F9D58" />
+      <polygon points="7.8,14.5 16.2,14.5 13.1,20 4.7,20" fill="#4285F4" />
+    </svg>
   );
 }
 

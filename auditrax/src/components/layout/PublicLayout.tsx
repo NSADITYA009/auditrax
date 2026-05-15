@@ -13,8 +13,21 @@ type PublicPageKey =
   | "contact"
   | "subscription";
 
+type PublicLayoutUser = {
+  id?: string;
+  name?: string;
+  email?: string;
+  initials?: string;
+  avatarUrl?: string;
+  role?: "owner" | "admin" | "auditor" | "viewer" | "member";
+  onboardingComplete?: boolean;
+};
+
 type PublicLayoutProps = {
   activePage?: PublicPageKey;
+  isAuthenticated?: boolean;
+  user?: PublicLayoutUser;
+  onSignOut?: () => void;
   children: ReactNode;
   className?: string;
   contentClassName?: string;
@@ -23,6 +36,9 @@ type PublicLayoutProps = {
 
 export function PublicLayout({
   activePage,
+  isAuthenticated,
+  user,
+  onSignOut,
   children,
   className,
   contentClassName,
@@ -37,7 +53,12 @@ export function PublicLayout({
         className
       )}
     >
-      <Navbar activePage={activePage} />
+      <Navbar
+        activePage={activePage}
+        isAuthenticated={isAuthenticated}
+        user={user}
+        onSignOut={onSignOut}
+      />
       <PageTransition>
         <main
           className={cn(

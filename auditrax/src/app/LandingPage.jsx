@@ -8,15 +8,13 @@ import './LandingPage.css'
 const topNavItems = [
   { key: 'home', label: 'Home', href: '/' },
   { key: 'dashboard', label: 'Dashboard', href: '/app/dashboard' },
-  { key: 'standards', label: 'Standards', href: '/app/standards' },
   { key: 'contact', label: 'Contact', href: '/app/contact' },
-  { key: 'subscription', label: 'Subscription', href: '/app/subscription' },
+  { key: 'subscription', label: 'Subscription', href: '/subscription' },
 ]
 
 function deriveActiveNavKey(pathname) {
   if (pathname === '/' || pathname === '') return 'home'
   if (pathname.startsWith('/dashboard') || pathname.startsWith('/app/dashboard')) return 'dashboard'
-  if (pathname.startsWith('/standards') || pathname.startsWith('/app/standards')) return 'standards'
   if (pathname.startsWith('/contact') || pathname.startsWith('/app/contact')) return 'contact'
   if (pathname.startsWith('/subscription') || pathname.startsWith('/app/subscription')) return 'subscription'
   return ''

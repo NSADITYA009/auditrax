@@ -1,0 +1,429 @@
+﻿.page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% 12%, rgba(37, 99, 235, 0.14), transparent 32%),
+    radial-gradient(circle at 80% 40%, rgba(34, 211, 238, 0.08), transparent 28%),
+    linear-gradient(180deg, #05060f 0%, #06111f 52%, #05060f 100%);
+  color: #f8fafc;
+}
+
+.main {
+  width: min(1240px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 126px 0 58px;
+}
+
+.heroSection {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.heroBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(186, 215, 247, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(216, 236, 248, 0.86);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.heroTitle {
+  margin-top: 18px;
+  font-size: clamp(48px, 6vw, 84px);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  font-weight: 750;
+  color: #ffffff;
+}
+
+.gradientText {
+  background: linear-gradient(135deg, #60a5fa, #2563eb);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.heroSubtitle {
+  margin: 18px auto 0;
+  max-width: 760px;
+  font-size: 18px;
+  line-height: 1.62;
+  color: rgba(216, 236, 248, 0.74);
+}
+
+.billingRow {
+  margin-top: 34px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.billingToggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(186, 215, 247, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.billingOption {
+  height: 40px;
+  padding: 0 22px;
+  border-radius: 999px;
+  color: rgba(216, 236, 248, 0.72);
+  font-weight: 600;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.billingOptionActive {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  box-shadow:
+    0 10px 24px rgba(37, 99, 235, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.billingSave {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(216, 236, 248, 0.72);
+}
+
+.pricingGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 1220px;
+  margin: 48px auto 0;
+}
+
+.pricingCard {
+  position: relative;
+  padding: 32px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.48), rgba(6, 17, 31, 0.38));
+  backdrop-filter: blur(24px) saturate(135%);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  border: 1px solid rgba(186, 215, 247, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 24px 48px rgba(168, 216, 245, 0.035),
+    0 24px 48px rgba(0, 0, 0, 0.24);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.pricingCard:hover {
+  transform: translateY(-3px);
+  border-color: rgba(96, 165, 250, 0.32);
+}
+
+.proCard {
+  border: 1px solid rgba(37, 99, 235, 0.58);
+  box-shadow:
+    0 26px 64px rgba(37, 99, 235, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 24px 48px rgba(168, 216, 245, 0.045);
+}
+
+.recommendedBadge {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.32);
+}
+
+.planHeader {
+  display: grid;
+  gap: 10px;
+}
+
+.planIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(186, 215, 247, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: #93c5fd;
+}
+
+.planName {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 750;
+  color: #ffffff;
+}
+
+.planDescription {
+  margin: 0;
+  min-height: 50px;
+  color: rgba(216, 236, 248, 0.68);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.priceValue {
+  font-size: 48px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+}
+
+.priceSuffix {
+  font-size: 15px;
+  color: rgba(216, 236, 248, 0.64);
+}
+
+.annualNote {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: rgba(216, 236, 248, 0.6);
+}
+
+.planButton {
+  margin-top: 24px;
+}
+
+.pricingPrimaryButton,
+.pricingSecondaryButton {
+  height: 52px;
+  width: 100%;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.pricingPrimaryButton {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  box-shadow:
+    0 14px 30px rgba(37, 99, 235, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.pricingSecondaryButton {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(186, 215, 247, 0.16);
+  color: #d8ecf8;
+}
+
+.pricingPrimaryButton:hover,
+.pricingSecondaryButton:hover {
+  transform: translateY(-2px);
+}
+
+.divider {
+  height: 1px;
+  margin: 22px 0;
+  background: linear-gradient(90deg, transparent, rgba(186, 215, 247, 0.26), transparent);
+}
+
+.featureList {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.featureItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: rgba(216, 236, 248, 0.78);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.checkIcon {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  color: #60a5fa;
+  flex-shrink: 0;
+}
+
+.comparisonTableCard {
+  max-width: 1220px;
+  margin: 72px auto 0;
+  border-radius: 28px;
+  background: rgba(15, 23, 42, 0.38);
+  border: 1px solid rgba(186, 215, 247, 0.12);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  padding: 28px;
+}
+
+.sectionTitle {
+  margin: 0 0 18px;
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.comparisonTable {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+}
+
+.comparisonTable th,
+.comparisonTable td {
+  text-align: left;
+  padding: 12px 12px;
+  border-bottom: 1px solid rgba(186, 215, 247, 0.1);
+  font-size: 14px;
+}
+
+.comparisonTable th {
+  color: rgba(216, 236, 248, 0.76);
+  font-weight: 700;
+}
+
+.comparisonTable td {
+  color: rgba(216, 236, 248, 0.82);
+}
+
+.faqSection {
+  max-width: 1220px;
+  margin: 52px auto 0;
+}
+
+.faqGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.faqCard {
+  border-radius: 18px;
+  border: 1px solid rgba(186, 215, 247, 0.12);
+  background: rgba(15, 23, 42, 0.3);
+  padding: 18px;
+}
+
+.faqCard h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.faqCard p {
+  margin: 8px 0 0;
+  color: rgba(216, 236, 248, 0.72);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.contactCtaCard {
+  margin: 56px auto 0;
+  max-width: 1220px;
+  border-radius: 28px;
+  border: 1px solid rgba(96, 165, 250, 0.2);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.2), transparent 45%),
+    rgba(15, 23, 42, 0.42);
+  padding: 32px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  align-items: center;
+}
+
+.contactCtaCard h3 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  font-weight: 760;
+}
+
+.contactCtaCard p {
+  margin: 10px 0 0;
+  color: rgba(216, 236, 248, 0.72);
+  font-size: 15px;
+  line-height: 1.56;
+  max-width: 760px;
+}
+
+.contactCtaCard .pricingPrimaryButton {
+  width: 220px;
+}
+
+.footer {
+  width: min(1240px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 26px 0 36px;
+  color: rgba(216, 236, 248, 0.56);
+  font-size: 13px;
+}
+
+@media (max-width: 1100px) {
+  .pricingGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .faqGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .main {
+    width: calc(100% - 30px);
+    padding-top: 118px;
+  }
+
+  .pricingGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .contactCtaCard {
+    grid-template-columns: 1fr;
+  }
+
+  .contactCtaCard .pricingPrimaryButton {
+    width: 100%;
+  }
+}

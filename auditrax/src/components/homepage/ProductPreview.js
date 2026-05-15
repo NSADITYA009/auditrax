@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight, BarChart3, FileCheck2, ShieldCheck, TriangleAlert } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { isAuthenticated } from "@/lib/session-state";
@@ -15,15 +15,11 @@ const previewRows = [
 ];
 
 export function ProductPreview() {
-  const [isAuthed, setIsAuthed] = useState(false);
-
-  useEffect(() => {
-    setIsAuthed(isAuthenticated());
-  }, []);
+  const [isAuthed] = useState(() => isAuthenticated());
 
   const dashboardHref = isAuthed
     ? "/app/dashboard"
-    : "/login?next=/app/dashboard&reason=dashboard";
+    : "/login?redirect=/app/dashboard&reason=dashboard";
 
   return (
     <section className="bg-white py-24">
