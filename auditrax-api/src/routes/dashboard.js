@@ -2,15 +2,26 @@
 // Aggregated stats for the org's dashboard view.
 
 import { Router } from "express";
+import mongoose from "mongoose";
 import { requireAuth } from "../middleware/requireAuth.js";
-import { Assessment, Evaluation, Document, DataSource } from "../models/index.js";
+import { Assessment, Evaluation, Document, DataSource, User } from "../models/index.js";
 
 const router = Router();
 
-// GET /dashboard/summary — high-level numbers for the dashboard
-router.get("/summary", requireAuth, async (req, res) => {
+async function getMongoOrgId(req) {
+  if (req.user?.org_id && mongoose.Types.ObjectId.isValid(req.user.org_id)) {
+    return req.user.org_id.toString();
+  }
+  if (!req.user?.email) return null;
+  const user = await User.findOne({ email: req.user.email.toLowerCase() }).lean();
+  return user?.org_id?.toString() || null;
+}
+
+// GET /dashboard/summary
+router.get("/summary", requireAuth, async (req, res, next) => {
   try {
-    const orgId = req.user.org_id;
+    const orgId = await getMongoOrgId(req);
+    if (!orgId) return res.status(400).json({ error: { message: "User is not synced with MongoDB" } });
 
     // Latest assessment
     const latestAssessment = await Assessment.findOne({ org_id: orgId })
@@ -91,7 +102,7 @@ router.get("/summary", requireAuth, async (req, res) => {
     });
   } catch (err) {
     console.error("[dashboard] summary error:", err);
-    res.status(500).json({ error: { message: "Failed to fetch dashboard summary" } });
+    next(err);
   }
 });
 

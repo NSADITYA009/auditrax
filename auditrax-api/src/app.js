@@ -12,6 +12,7 @@ import documentsRouter from "./routes/documents.js";
 import assessmentsRouter from "./routes/assessments.js";
 import evaluationsRouter from "./routes/evaluations.js";
 import dashboardRouter from "./routes/dashboard.js";
+import reportsRouter from "./routes/reports.js";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js";
 
 export function createApp() {
@@ -45,6 +46,7 @@ export function createApp() {
   app.use("/assessments", assessmentsRouter);
   app.use("/evaluations", evaluationsRouter);
   app.use("/dashboard", dashboardRouter);
+  app.use("/reports", reportsRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
