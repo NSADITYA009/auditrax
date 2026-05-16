@@ -14,7 +14,7 @@ export function PageActionBar({ leftActions, rightActions, className }: PageActi
   return (
     <section
       className={cn(
-        "mb-5 rounded-[18px] border border-[rgba(148,163,184,0.26)] bg-[rgba(255,255,255,0.80)] px-4 py-3.5 shadow-[0_12px_28px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.72)] backdrop-blur-[18px]",
+        "app-action-bar mb-5 rounded-[18px] border border-[rgba(148,163,184,0.26)] bg-[rgba(255,255,255,0.80)] px-4 py-3.5 shadow-[0_12px_28px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.72)] backdrop-blur-[18px]",
         className
       )}
     >

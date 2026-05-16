@@ -71,12 +71,8 @@ export function PublicNavbar({
   const router = useRouter();
   const prefersReducedMotion = useReducedMotion();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [sessionAuthenticated, setSessionAuthenticated] = useState(
-    () => isSessionAuthenticated()
-  );
-  const [sessionUser, setSessionUserState] = useState<NavbarUser | null>(
-    () => getSessionUser()
-  );
+  const [sessionAuthenticated, setSessionAuthenticated] = useState(false);
+  const [sessionUser, setSessionUserState] = useState<NavbarUser | null>(null);
 
   const resolvedIsAuthenticated = isAuthenticated ?? sessionAuthenticated;
   const resolvedUser = user ?? sessionUser ?? null;
@@ -91,7 +87,6 @@ export function PublicNavbar({
   const navLinks: Array<{ key: PublicPageKey; label: string; href: string }> = useMemo(
     () => [
       { key: "home", label: "Home", href: "/" },
-      { key: "dashboard", label: "Dashboard", href: dashboardHref },
       { key: "standards", label: "Standards", href: "/standards" },
       { key: "contact", label: "Contact", href: "/contact" },
       { key: "subscription", label: "Subscription", href: "/subscription" },
@@ -129,7 +124,7 @@ export function PublicNavbar({
 
   return (
     <motion.header
-      initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -14, filter: "blur(8px)" }}
+      initial={{ opacity: 0, y: -14, filter: "blur(8px)" }}
       animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       transition={{ duration: prefersReducedMotion ? 0.2 : 0.62, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
       className="public-navbar-wrapper pointer-events-none fixed inset-x-0 top-5 z-50 flex justify-center"

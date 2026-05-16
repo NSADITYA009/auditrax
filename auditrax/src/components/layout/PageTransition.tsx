@@ -11,15 +11,9 @@ type PageTransitionProps = {
 export function PageTransition({ children, className = "" }: PageTransitionProps) {
   const prefersReducedMotion = useReducedMotion();
 
-  const initial = prefersReducedMotion
-    ? { opacity: 0 }
-    : { opacity: 0, y: 10, filter: "blur(4px)" };
-  const animate = prefersReducedMotion
-    ? { opacity: 1 }
-    : { opacity: 1, y: 0, filter: "blur(0px)" };
-  const exit = prefersReducedMotion
-    ? { opacity: 0 }
-    : { opacity: 0, y: -8, filter: "blur(4px)" };
+  const initial = { opacity: 0, y: 10, filter: "blur(4px)" };
+  const animate = { opacity: 1, y: 0, filter: "blur(0px)" };
+  const exit = { opacity: 0, y: -8, filter: "blur(4px)" };
 
   return (
     <motion.div

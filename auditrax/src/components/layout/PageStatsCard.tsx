@@ -48,7 +48,7 @@ export function PageStatsCard({ metrics, contextItems = [], className }: PageSta
   return (
     <section
       className={cn(
-        "mb-5 rounded-[22px] border border-[rgba(148,163,184,0.28)] bg-[rgba(255,255,255,0.84)] p-5 shadow-[0_18px_42px_rgba(15,23,42,0.08),-8px_0_28px_rgba(15,23,42,0.025),8px_0_28px_rgba(15,23,42,0.025),inset_0_1px_0_rgba(255,255,255,0.78)] backdrop-blur-[20px] md:px-6 md:py-5",
+        "app-stats-card mb-5 rounded-[22px] border border-[rgba(148,163,184,0.28)] bg-[rgba(255,255,255,0.84)] p-5 shadow-[0_18px_42px_rgba(15,23,42,0.08),-8px_0_28px_rgba(15,23,42,0.025),8px_0_28px_rgba(15,23,42,0.025),inset_0_1px_0_rgba(255,255,255,0.78)] backdrop-blur-[20px] md:px-6 md:py-5",
         className
       )}
     >
@@ -59,7 +59,7 @@ export function PageStatsCard({ metrics, contextItems = [], className }: PageSta
             return (
               <article
                 key={metric.label}
-                className="rounded-[16px] border border-[rgba(148,163,184,0.22)] bg-[rgba(248,250,252,0.72)] px-4 py-3.5"
+                className="app-stats-metric rounded-[16px] border border-[rgba(148,163,184,0.22)] bg-[rgba(248,250,252,0.72)] px-4 py-3.5"
               >
                 <div className="flex items-center gap-2">
                   {metric.icon ? (
@@ -67,9 +67,9 @@ export function PageStatsCard({ metrics, contextItems = [], className }: PageSta
                       {renderMetricIcon(metric.icon)}
                     </span>
                   ) : null}
-                  <p className="text-xs font-semibold text-[#64748B]">{metric.label}</p>
+                  <p className="app-theme-muted text-xs font-semibold text-[#64748B]">{metric.label}</p>
                 </div>
-                <p className="mt-2 text-[28px] font-[750] leading-none tracking-[-0.03em] text-[#0F172A]">
+                <p className="app-theme-heading mt-2 text-[28px] font-[750] leading-none tracking-[-0.03em] text-[#0F172A]">
                   {metric.value}
                 </p>
               </article>
@@ -78,14 +78,14 @@ export function PageStatsCard({ metrics, contextItems = [], className }: PageSta
         </div>
 
         {contextItems.length ? (
-          <aside className="rounded-[16px] border border-[rgba(148,163,184,0.2)] bg-[rgba(248,250,252,0.7)] px-4 py-3.5 xl:min-w-[240px] xl:border-l-[3px] xl:border-l-[rgba(148,163,184,0.26)]">
+          <aside className="app-stats-context rounded-[16px] border border-[rgba(148,163,184,0.2)] bg-[rgba(248,250,252,0.7)] px-4 py-3.5 xl:min-w-[240px] xl:border-l-[3px] xl:border-l-[rgba(148,163,184,0.26)]">
             <div className="space-y-3">
               {contextItems.map((item) => (
                 <div key={item.label}>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">
+                  <p className="app-theme-muted text-[11px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">
                     {item.label}
                   </p>
-                  <p className="mt-1 text-sm font-semibold text-[#0F172A]">{item.value}</p>
+                  <p className="app-theme-heading mt-1 text-sm font-semibold text-[#0F172A]">{item.value}</p>
                 </div>
               ))}
             </div>

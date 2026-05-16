@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
-import { Crown, Menu, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
+import { Crown, Menu, Moon, PanelLeftClose, PanelLeftOpen, Sun, X } from "lucide-react";
 
 import { PageTransition } from "@/components/layout/PageTransition";
 import { Button } from "@/components/ui/button";
@@ -14,6 +14,7 @@ import { getOrganisation } from "@/lib/services";
 import { signOutSession } from "@/lib/session-state";
 
 const SIDEBAR_STORAGE_KEY = "auditrax-sidebar-collapsed";
+const APP_BACKGROUND_STORAGE_KEY = "auditrax-app-background";
 
 const navItems = [
   { href: "/app/dashboard", label: "Overview", icon: DashboardIcon },
@@ -27,10 +28,8 @@ const navItems = [
 ];
 
 const topNavItems = [
-  { href: "/", label: "Home" },
   { href: "/app/dashboard", label: "Dashboard" },
-  { href: "/app/contact", label: "Contact" },
-  { href: "/subscription", label: "Subscription" },
+  { href: "/app/contact", label: "Support" },
 ];
 
 function isActive(pathname, href) {
@@ -63,25 +62,40 @@ export function AppShell({ children }) {
   const [hoveredSidebarHref, setHoveredSidebarHref] = useState(null);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
+  const [appBackground, setAppBackground] = useState("white");
 
   useEffect(() => {
     getOrganisation().then(setOrganisation);
   }, []);
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(SIDEBAR_STORAGE_KEY);
-    if (stored === "true" || stored === "false") {
-      setIsSidebarCollapsed(stored === "true");
-      return;
-    }
+    const timer = window.setTimeout(() => {
+      const stored = window.localStorage.getItem(SIDEBAR_STORAGE_KEY);
+      if (stored === "true" || stored === "false") {
+        setIsSidebarCollapsed(stored === "true");
+        return;
+      }
 
-    if (window.matchMedia("(min-width: 1024px) and (max-width: 1280px)").matches) {
-      setIsSidebarCollapsed(true);
-    }
+      if (window.matchMedia("(min-width: 1024px) and (max-width: 1280px)").matches) {
+        setIsSidebarCollapsed(true);
+      }
+    }, 0);
+
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
-    setIsMobileDrawerOpen(false);
+    const timer = window.setTimeout(() => {
+      const stored = window.localStorage.getItem(APP_BACKGROUND_STORAGE_KEY);
+      setAppBackground(stored === "landing" ? "landing" : "white");
+    }, 0);
+
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setIsMobileDrawerOpen(false), 0);
+    return () => window.clearTimeout(timer);
   }, [pathname]);
 
   function toggleSidebar() {
@@ -97,6 +111,14 @@ export function AppShell({ children }) {
     router.push("/");
   }
 
+  function toggleAppBackground() {
+    setAppBackground((current) => {
+      const next = current === "landing" ? "white" : "landing";
+      window.localStorage.setItem(APP_BACKGROUND_STORAGE_KEY, next);
+      return next;
+    });
+  }
+
   const topNavActiveLabel = pathname.startsWith("/app/dashboard")
     ? "Dashboard"
     : pathname.startsWith("/app/contact")
@@ -106,9 +128,15 @@ export function AppShell({ children }) {
           : "Dashboard";
 
   const desktopSidebarWidth = isSidebarCollapsed ? "76px" : "260px";
+  const isLandingBackground = appBackground === "landing";
 
   return (
-    <div className="app-shell min-h-screen w-full overflow-x-clip bg-[radial-gradient(circle_at_80%_10%,rgba(37,99,235,0.10),transparent_28%),radial-gradient(circle_at_20%_85%,rgba(99,102,241,0.08),transparent_30%),#f5f7fb] text-[var(--color-foreground)]">
+    <div
+      className={cn(
+        "app-shell min-h-screen w-full overflow-x-clip text-[var(--color-foreground)]",
+        isLandingBackground ? "app-shell-landing-bg" : "app-shell-white-bg"
+      )}
+    >
       <div
         className="min-h-screen w-full lg:grid lg:transition-[grid-template-columns] lg:duration-[240ms] lg:ease-out"
         style={{ gridTemplateColumns: `${desktopSidebarWidth} minmax(0,1fr)` }}
@@ -120,7 +148,7 @@ export function AppShell({ children }) {
               className={cn("flex items-center gap-3 text-lg font-semibold text-white", isSidebarCollapsed ? "justify-center" : "")}
               aria-label="Auditrax home"
             >
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-white text-sm font-bold text-[var(--color-sidebar)]">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-dark text-sm font-bold text-[var(--color-sidebar)]">
                 A
               </span>
               <span
@@ -265,6 +293,15 @@ export function AppShell({ children }) {
                   <input placeholder="Search controls, evidence, policies..." className="min-w-0 flex-1 bg-transparent text-sm text-[#F8FAFC] outline-none placeholder:text-[#94A3B8]" />
                   <span className="search-kbd">Cmd K</span>
                 </label>
+                <button
+                  type="button"
+                  className="nav-icon-button"
+                  onClick={toggleAppBackground}
+                  aria-label={isLandingBackground ? "Switch app background to white" : "Switch app background to landing page colour"}
+                  title={isLandingBackground ? "Use white background" : "Use landing background"}
+                >
+                  {isLandingBackground ? <Sun className="size-4" aria-hidden="true" /> : <Moon className="size-4" aria-hidden="true" />}
+                </button>
                 <button className="nav-icon-button relative" aria-label="Notifications">
                   <BellIcon />
                   <span className="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-red-500 text-[10px] font-bold text-white">2</span>

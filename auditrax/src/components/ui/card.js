@@ -4,7 +4,7 @@ export function Card({ className, ...props }) {
   return (
     <div
       className={cn(
-        "glass-panel rounded-[20px] ring-1 ring-white/35",
+        "app-card glass-panel rounded-[20px] ring-1 ring-white/35",
         className
       )}
       {...props}

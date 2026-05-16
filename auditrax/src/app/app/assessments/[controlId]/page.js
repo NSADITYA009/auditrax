@@ -13,7 +13,9 @@ import { PageHeader } from "@/components/ui/page-header";
 import { getAssessmentByControlId, listEvidenceForControl, reEvaluateAssessment } from "@/lib/services";
 
 export default function ControlDetailPage() {
-  const { controlId } = useParams();
+  const params = useParams();
+  const rawControlId = params?.controlId;
+  const controlId = Array.isArray(rawControlId) ? rawControlId[0] : rawControlId;
   const [assessment, setAssessment] = useState(null);
   const [evidenceItems, setEvidenceItems] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -21,17 +23,57 @@ export default function ControlDetailPage() {
   const [message, setMessage] = useState("");
 
   useEffect(() => {
+    let isActive = true;
+
     async function load() {
-      const [assessmentResult, evidenceResult] = await Promise.all([getAssessmentByControlId(controlId), listEvidenceForControl(controlId)]);
-      setAssessment(assessmentResult); setEvidenceItems(evidenceResult); setLoading(false);
+      setLoading(true);
+      setMessage("");
+      const [assessmentResult, evidenceResult] = await Promise.all([
+        getAssessmentByControlId(controlId),
+        listEvidenceForControl(controlId),
+      ]);
+
+      if (!isActive) return;
+      setAssessment(assessmentResult);
+      setEvidenceItems(evidenceResult);
+      setLoading(false);
     }
-    if (controlId) load();
+
+    if (controlId) {
+      load();
+    } else {
+      const resetTimer = window.setTimeout(() => {
+        if (!isActive) return;
+        setAssessment(null);
+        setEvidenceItems([]);
+        setLoading(false);
+      }, 0);
+
+      return () => {
+        isActive = false;
+        window.clearTimeout(resetTimer);
+      };
+    }
+
+    return () => {
+      isActive = false;
+    };
   }, [controlId]);
 
   async function handleReevaluate() {
-    setIsReevaluating(true); setMessage("");
-    const updated = await reEvaluateAssessment(assessment.id);
-    setAssessment(updated); setIsReevaluating(false); setMessage("Control re-evaluated. Status, findings, confidence, and audit trail were refreshed.");
+    if (!assessment?.id || isReevaluating) return;
+
+    setIsReevaluating(true);
+    setMessage("");
+    try {
+      const updated = await reEvaluateAssessment(assessment.id);
+      setAssessment(updated);
+      setMessage("Control re-evaluated. Status, findings, confidence, and audit trail were refreshed.");
+    } catch (error) {
+      setMessage("Unable to re-evaluate this control. Please try again.");
+    } finally {
+      setIsReevaluating(false);
+    }
   }
 
   if (loading) return <p className="text-sm text-[var(--color-muted)]">Loading control detail...</p>;
