@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Crown, Menu, Moon, PanelLeftClose, PanelLeftOpen, Sun, X } from "lucide-react";
 
 import { PageTransition } from "@/components/layout/PageTransition";
@@ -62,7 +62,7 @@ export function AppShell({ children }) {
   const [hoveredSidebarHref, setHoveredSidebarHref] = useState(null);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
-  const [appBackground, setAppBackground] = useState("white");
+  const [appBackground, setAppBackground] = useState("landing");
 
   useEffect(() => {
     getOrganisation().then(setOrganisation);
@@ -87,7 +87,7 @@ export function AppShell({ children }) {
   useEffect(() => {
     const timer = window.setTimeout(() => {
       const stored = window.localStorage.getItem(APP_BACKGROUND_STORAGE_KEY);
-      setAppBackground(stored === "landing" ? "landing" : "white");
+      setAppBackground(stored === "white" ? "white" : "landing");
     }, 0);
 
     return () => window.clearTimeout(timer);

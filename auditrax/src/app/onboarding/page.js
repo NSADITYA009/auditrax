@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import { ArrowLeft } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -87,11 +88,12 @@ export default function OnboardingPage() {
   if (!canAccessOnboarding) return null;
 
   return (
-    <div className="min-h-screen bg-[var(--color-background)] px-4 py-10">
-      <div className="app-container max-w-5xl">
+    <div className="app-shell-landing-bg min-h-screen">
+      <div className="app-page-content min-h-screen px-4 py-10">
+        <div className="app-container max-w-5xl">
         <Card>
           <CardHeader>
-            <div className="mb-4 flex items-center justify-between gap-4"><button className="text-sm font-medium text-[var(--color-muted)] hover:text-[var(--color-foreground)]" type="button" onClick={handleBack}>? Back</button><Badge variant="neutral">Step {step} of 4</Badge></div>
+            <div className="mb-4 flex items-center justify-between gap-4"><button className="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-muted)] hover:text-[var(--color-foreground)]" type="button" onClick={handleBack}><ArrowLeft className="size-4" aria-hidden="true" />Back</button><Badge variant="neutral">Step {step} of 4</Badge></div>
             <CardTitle>Onboarding</CardTitle>
             <CardDescription>Set up your organisation, selected standard, evidence source, and first AI audit.</CardDescription>
           </CardHeader>
@@ -112,6 +114,7 @@ export default function OnboardingPage() {
             <div className="mt-7 flex flex-wrap justify-between gap-2"><Button variant="secondary" onClick={handleBack}>Back</Button><Button onClick={handleNext} disabled={isStartingAudit}>{isStartingAudit ? "Starting AI Audit..." : step === 4 ? "Start AI Audit" : "Continue"}</Button></div>
           </CardContent>
         </Card>
+        </div>
       </div>
     </div>
   );
