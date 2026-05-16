@@ -69,14 +69,14 @@ Respond ONLY with a JSON object in this exact format:
 
 export async function POST(req) {
   const { jobId, orgId } = await req.json();
-  const db = await getDb();
+  // const db = await getDb();
 
   try {
-    // Update job to running
-    await db.collection("jobs").updateOne(
-      { jobId },
-      { $set: { status: "running", total: controls.length, startedAt: new Date() } }
-    );
+    // // Update job to running
+    // await db.collection("jobs").updateOne(
+    //   { jobId },
+    //   { $set: { status: "running", total: controls.length, startedAt: new Date() } }
+    // );
 
     const results = [];
 
@@ -107,31 +107,31 @@ export async function POST(req) {
         });
       }
 
-      // Update progress after each control
-      await db.collection("jobs").updateOne(
-        { jobId },
-        { $set: { progress: i + 1 } }
-      );
+      // // Update progress after each control
+      // await db.collection("jobs").updateOne(
+      //   { jobId },
+      //   { $set: { progress: i + 1 } }
+      // );
     }
 
-    // Save all results and mark job complete
-    await db.collection("assessments").insertOne({
-      jobId,
-      orgId,
-      results,
-      completedAt: new Date(),
-    });
+    // // Save all results and mark job complete
+    // await db.collection("assessments").insertOne({
+    //   jobId,
+    //   orgId,
+    //   results,
+    //   completedAt: new Date(),
+    // });
 
-    await db.collection("jobs").updateOne(
-      { jobId },
-      { $set: { status: "completed", completedAt: new Date() } }
-    );
+    // await db.collection("jobs").updateOne(
+    //   { jobId },
+    //   { $set: { status: "completed", completedAt: new Date() } }
+    // );
 
   } catch (err) {
-    await db.collection("jobs").updateOne(
-      { jobId },
-      { $set: { status: "failed", error: err.message } }
-    );
+    // await db.collection("jobs").updateOne(
+    //   { jobId },
+    //   { $set: { status: "failed", error: err.message } }
+    // );
   }
 
   return NextResponse.json({ ok: true });
