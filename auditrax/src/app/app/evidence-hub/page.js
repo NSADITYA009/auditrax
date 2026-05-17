@@ -64,10 +64,7 @@ const detailCardClass =
   "rounded-[22px] border-[rgba(148,163,184,0.34)] bg-[rgba(255,255,255,0.82)] shadow-[0_14px_32px_rgba(15,23,42,0.08)] backdrop-blur-[20px]";
 
 const uploadTrustSignals = [
-  "Secure upload",
-  "Encrypted",
-  "Virus scanned",
-  "Auto-tagged",
+  "Secure upload"
 ];
 
 const connectedSourceFolders = [
@@ -774,13 +771,13 @@ export default function EvidenceHubPage() {
                           <Link href={`/app/evidence-hub/${item.id}`} className="rounded px-2 py-1.5 hover:bg-slate-100">
                             Open Evidence Detail
                           </Link>
-                          <button
+                          {/* <button
                             type="button"
                             className="rounded px-2 py-1.5 text-left hover:bg-slate-100"
                             onClick={() => handlePrimaryAction(item)}
                           >
                             Reprocess
-                          </button>
+                          </button> */}
                           <button type="button" className="rounded px-2 py-1.5 text-left hover:bg-slate-100">
                             Download
                           </button>
