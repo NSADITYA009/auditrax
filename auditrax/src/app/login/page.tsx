@@ -1,5 +1,6 @@
 "use client";
 
+import { signIn, useSession } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo } from "react";
 
@@ -7,8 +8,6 @@ import { AuthLayout } from "@/components/auth/AuthLayout";
 import { LoginForm } from "@/components/auth/LoginForm";
 import {
   buildUserInitials,
-  getSessionUser,
-  isAuthenticated,
   SESSION_KEYS,
   setSessionUser,
   setSessionValue,
@@ -54,6 +53,7 @@ function resolvePostLoginPath({
 export default function LoginPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { data: session, status } = useSession();
 
   const redirectPath = useMemo(
     () => searchParams.get("redirect") || searchParams.get("next") || "/app/dashboard",
@@ -69,10 +69,13 @@ export default function LoginPage() {
   );
 
   useEffect(() => {
-    if (isAuthenticated()) {
-      const existingUser = getSessionUser();
-      const role = normaliseRole(existingUser?.role);
-      const onboardingComplete = Boolean(existingUser?.onboardingComplete);
+    if (status === "authenticated") {
+      const sessionUser = session?.user as {
+        role?: string;
+        onboardingComplete?: boolean;
+      } | undefined;
+      const role = normaliseRole(sessionUser?.role);
+      const onboardingComplete = Boolean(sessionUser?.onboardingComplete);
       router.replace(
         resolvePostLoginPath({
           role,
@@ -83,25 +86,38 @@ export default function LoginPage() {
       return;
     }
     setSessionValue(SESSION_KEYS.loginRedirect, redirectPath);
-  }, [redirectPath, router]);
+  }, [redirectPath, router, session, status]);
 
   async function handleCredentialsSuccess(payload: {
     email?: string;
+    password?: string;
   }) {
-    const existingUser = getSessionUser();
-    const email = payload?.email?.trim() || existingUser?.email || "";
-    const role = normaliseRole(existingUser?.role);
-    const onboardingComplete = Boolean(existingUser?.onboardingComplete);
-    const name = existingUser?.name || "Auditrax User";
+    const result = await signIn("credentials", {
+      redirect: false,
+      email: payload.email,
+      password: payload.password,
+    });
+
+    if (!result?.ok) {
+      throw new Error("Invalid email or password");
+    }
+
+    const response = await fetch("/api/auth/me");
+    const body = response.ok ? await response.json() : null;
+    const user = body?.user;
+    const email = user?.email || payload?.email?.trim() || "";
+    const name = user?.name || "Auditrax User";
+    const role = normaliseRole(user?.role);
+    const onboardingComplete = Boolean(user?.onboardingComplete);
 
     setSessionUser({
-      id: existingUser?.id || "",
+      id: user?.user_id || "",
       name,
       email,
-      avatarUrl: existingUser?.avatarUrl || "",
+      avatarUrl: user?.image || "",
       role,
       onboardingComplete,
-      initials: existingUser?.initials || buildUserInitials({ name, email }),
+      initials: buildUserInitials({ name, email }),
     });
     signInSession();
     router.push(
@@ -114,28 +130,13 @@ export default function LoginPage() {
   }
 
   async function handleGoogleAuthSuccess() {
-    const existingUser = getSessionUser();
-    const role = normaliseRole(existingUser?.role);
-    const onboardingComplete = Boolean(existingUser?.onboardingComplete);
-    const name = existingUser?.name || "Auditrax User";
-
-    setSessionUser({
-      id: existingUser?.id || "",
-      name,
-      email: existingUser?.email || "",
-      avatarUrl: existingUser?.avatarUrl || "",
-      role,
-      onboardingComplete,
-      initials: existingUser?.initials || buildUserInitials({ name, email: existingUser?.email || "" }),
-    });
-    signInSession();
-    router.push(
-      resolvePostLoginPath({
-        role,
-        onboardingComplete,
+    await signIn("google", {
+      callbackUrl: resolvePostLoginPath({
+        role: "admin",
+        onboardingComplete: true,
         redirectPath,
-      })
-    );
+      }),
+    });
   }
 
   return (

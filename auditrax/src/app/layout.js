@@ -1,6 +1,7 @@
 import "./globals.css";
 import { RouteLoadingBar } from "@/components/layout/RouteLoadingBar";
 import { StartupLoader } from "@/components/ui/startup-loader";
+import Providers from "./providers";
 
 export const metadata = {
   title: "Auditrax",
@@ -12,9 +13,11 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className="h-full antialiased" suppressHydrationWarning>
       <body className="min-h-full flex flex-col">
-        <StartupLoader />
-        <RouteLoadingBar />
-        {children}
+        <Providers>
+          <StartupLoader />
+          <RouteLoadingBar />
+          {children}
+        </Providers>
       </body>
     </html>
   );

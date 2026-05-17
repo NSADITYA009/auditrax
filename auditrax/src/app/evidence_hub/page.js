@@ -6,7 +6,7 @@ export default async function evidence() {
   const session = await getServerSession(authOptions);
 
   if (!session) {
-    redirect("/auth/signin");
+    redirect("/login?redirect=/evidence_hub");
   }
 
   return <div>evidence</div>

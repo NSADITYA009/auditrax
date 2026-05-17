@@ -13,6 +13,7 @@ const userSchema = new Schema(
     email: { type: String, required: true, unique: true, lowercase: true },
     name: { type: String, required: true },
     image: { type: String },
+    passwordHash: { type: String },
     role: { type: String, enum: ['admin', 'member', 'viewer'], default: 'admin' },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
