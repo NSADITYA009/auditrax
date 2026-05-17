@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useSession } from "next-auth/react";
@@ -20,7 +21,9 @@ import {
 } from "@/lib/session-state";
 
 const steps = ["Create or Join Organisation", "Select Standard", "Connect Evidence", "Start AI Audit"];
-const standardOptions = ["ISO/IEC 27001:2022", "SOC 2", "GDPR", "Custom Standard"];
+const standardOptions = ["ISO/IEC 27001:2022", "SOC 2", "GDPR", "Custom Standard"]; // display list; only ISO is selectable
+
+const selectableStandardOptions = ["ISO/IEC 27001:2022"];
 
 export default function OnboardingPage() {
   const router = useRouter();
@@ -44,7 +47,7 @@ export default function OnboardingPage() {
 
   const [step, setStep] = useState(() => Number(getSessionValue(SESSION_KEYS.onboardingStep, "1")) || 1);
   const [mode, setMode] = useState("create");
-  const [org, setOrg] = useState({ name: "Audit Sandbox", industry: "B2B SaaS", size: "51-200", region: "Australia" });
+  const [org, setOrg] = useState({ name: ""});
   const [inviteCode, setInviteCode] = useState("");
   const [standard, setStandard] = useState("ISO/IEC 27001:2022");
   const [customStandard, setCustomStandard] = useState("");
@@ -76,7 +79,7 @@ export default function OnboardingPage() {
   }
 
   async function createOrganisationHandler() {
-    if (!org.name || !org.industry || !org.size || !org.region) {
+    if (!org.name) {
       setError("Please complete the organisation fields.");
       return;
     }
@@ -86,10 +89,7 @@ export default function OnboardingPage() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: org.name,
-          industry: org.industry,
-          size: org.size,
-          region: org.region,
+          name: org.name
         }),
       });
       
@@ -229,11 +229,101 @@ export default function OnboardingPage() {
             <ProgressBar value={progress} />
             <div className="mt-5 grid gap-2 md:grid-cols-4">{steps.map((label, index) => <div key={label} className={`rounded-[var(--radius-sm)] border px-3 py-2 text-sm ${step === index + 1 ? "border-[rgba(37,99,235,0.28)] bg-white/70 backdrop-blur-xl text-[var(--color-accent)] shadow-sm" : "border-[var(--color-border)] text-[var(--color-muted)]"}`}>{label}</div>)}</div>
 
-            {step === 1 ? <section className="mt-7 space-y-4"><h2 className="text-lg font-semibold">Create or Join Organisation</h2><div className="flex gap-2"><Button variant={mode === "create" ? "primary" : "secondary"} onClick={() => setMode("create")}>Create Organisation</Button><Button variant={mode === "join" ? "primary" : "secondary"} onClick={() => setMode("join")}>Join Organisation</Button></div>{mode === "create" ? <div className="grid gap-3 md:grid-cols-2"><Input value={org.name} onChange={(event) => setOrg((current) => ({ ...current, name: event.target.value }))} placeholder="Organisation name" /><Input value={org.industry} onChange={(event) => setOrg((current) => ({ ...current, industry: event.target.value }))} placeholder="Industry" /><Input value={org.size} onChange={(event) => setOrg((current) => ({ ...current, size: event.target.value }))} placeholder="Company size" /><Input value={org.region} onChange={(event) => setOrg((current) => ({ ...current, region: event.target.value }))} placeholder="Region" /></div> : <Input value={inviteCode} onChange={(event) => setInviteCode(event.target.value)} placeholder="Invite code" />}</section> : null}
+            {step === 1 ? <section className="mt-7 space-y-4"><h2 className="text-lg font-semibold">Create or Join Organisation</h2><div className="flex gap-2"><Button variant={mode === "create" ? "primary" : "secondary"} onClick={() => setMode("create")}>Create Organisation</Button><Button variant={mode === "join" ? "primary" : "secondary"} onClick={() => setMode("join")}>Join Organisation</Button></div>{mode === "create" ? <div className="grid gap-3 md:grid-cols-2"><Input value={org.name} onChange={(event) => setOrg((current) => ({ ...current, name: event.target.value }))} placeholder="Organisation name" /></div> : <Input value={inviteCode} onChange={(event) => setInviteCode(event.target.value)} placeholder="Invite code" />}</section> : null}
 
-            {step === 2 ? <section className="mt-7 space-y-4"><h2 className="text-lg font-semibold">Select Standard</h2><div className="grid gap-3 md:grid-cols-2">{standardOptions.map((option) => <button key={option} type="button" onClick={() => setStandard(option)} className={`rounded-[var(--radius-md)] border p-4 text-left transition ${standard === option ? "border-[rgba(37,99,235,0.58)] bg-[rgba(37,99,235,0.08)] shadow-md ring-2 ring-[rgba(37,99,235,0.3)]" : "border-[var(--color-border)] bg-white/62 backdrop-blur-xl hover:bg-white/78"}`}><span className="text-sm font-semibold">{option}</span><span className="mt-1 block text-xs text-[var(--color-muted)]">{option === "Custom Standard" ? "Add your own requirements." : "Use Auditrax built-in mappings."}</span></button>)}</div>{standard === "Custom Standard" ? <Input value={customStandard} onChange={(event) => setCustomStandard(event.target.value)} placeholder="Custom standard name" /> : null}</section> : null}
+{step === 2 ? <section className="mt-7 space-y-4"><h2 className="text-lg font-semibold">Select Standard</h2>
+            <div className="grid gap-3 md:grid-cols-2">
+              {standardOptions.map((option) => {
+                const isSelectable = selectableStandardOptions.includes(option);
+                const isSelected = standard === option;
 
-            {step === 3 ? <section className="mt-7 space-y-4"><h2 className="text-lg font-semibold">Connect Evidence</h2><div className="grid gap-3 md:grid-cols-3">{["Manual Uploads", "Google Drive", "Google Drive + Manual Uploads", "Skip for now"].map((option) => <button key={option} type="button" onClick={() => setEvidenceSource(option)} className={`rounded-[var(--radius-md)] border p-4 text-left transition ${evidenceSource === option ? "border-[rgba(37,99,235,0.58)] bg-[rgba(37,99,235,0.08)] shadow-md ring-2 ring-[rgba(37,99,235,0.3)]" : "border-[var(--color-border)] bg-white/62 backdrop-blur-xl hover:bg-white/78"}`}><span className="text-sm font-semibold">{option}</span><span className="mt-1 block text-xs text-[var(--color-muted)]">{option === "Skip for now" ? "Start with empty states." : "Prepare evidence for indexing."}</span></button>)}</div></section> : null}
+                if (!isSelectable) {
+                  return (
+                    <button
+                      key={option}
+                      type="button"
+                      disabled
+                      aria-disabled="true"
+                      className="cursor-not-allowed rounded-[var(--radius-md)] border border-[rgba(148,163,184,0.45)] bg-[rgba(248,250,252,0.55)] p-4 text-left transition opacity-75"
+                    >
+                      <span className="text-sm font-semibold">{option}</span>
+                      <span className="mt-1 block text-xs text-[var(--color-muted)]">Coming soon</span>
+                      <span className="mt-2 inline-flex items-center gap-2 text-[10px] font-semibold text-[#94a3b8]">
+                        <span className="inline-flex h-2 w-2 rounded-full bg-[rgba(148,163,184,0.7)]" aria-hidden="true" />
+                        Not available in onboarding
+                      </span>
+                    </button>
+                  );
+                }
+
+                return (
+                  <button
+                    key={option}
+                    type="button"
+                    onClick={() => setStandard(option)}
+                    className={`rounded-[var(--radius-md)] border p-4 text-left transition ${
+                      isSelected
+                        ? "border-[rgba(37,99,235,0.58)] bg-[rgba(37,99,235,0.08)] shadow-md ring-2 ring-[rgba(37,99,235,0.3)]"
+                        : "border-[var(--color-border)] bg-white/62 backdrop-blur-xl hover:bg-white/78"
+                    }`}
+                  >
+                    <span className="text-sm font-semibold">{option}</span>
+                    <span className="mt-1 block text-xs text-[var(--color-muted)]">Use Auditrax built-in mappings.</span>
+                  </button>
+                );
+              })}
+            </div>
+{standard === "Custom Standard" && false ? (
+              <Input
+                value={customStandard}
+                onChange={(event) => setCustomStandard(event.target.value)}
+                placeholder="Custom standard name"
+                disabled
+              />
+            ) : null}
+          </section> : null}
+
+{step === 3 ? <section className="mt-7 space-y-4"><h2 className="text-lg font-semibold">Connect Evidence</h2><div className="grid gap-3 md:grid-cols-3">{["Manual Uploads", "Google Drive", "Skip for now"].map((option) => {
+              const selectable = ["Manual Uploads", "Skip for now"].includes(option);
+              const isSelected = evidenceSource === option;
+
+              if (!selectable) {
+                return (
+                  <button
+                    key={option}
+                    type="button"
+                    disabled
+                    aria-disabled="true"
+                    className="cursor-not-allowed rounded-[var(--radius-md)] border border-[rgba(148,163,184,0.45)] bg-[rgba(248,250,252,0.55)] p-4 text-left transition opacity-75"
+                  >
+                    <span className="text-sm font-semibold">{option}</span>
+                    <span className="mt-1 block text-xs text-[var(--color-muted)]">Coming soon</span>
+                    <span className="mt-2 inline-flex items-center gap-2 text-[10px] font-semibold text-[#94a3b8]">
+                      <span className="inline-flex h-2 w-2 rounded-full bg-[rgba(148,163,184,0.7)]" aria-hidden="true" />
+                      Not available in onboarding
+                    </span>
+                  </button>
+                );
+              }
+
+              return (
+                <button
+                  key={option}
+                  type="button"
+                  onClick={() => setEvidenceSource(option)}
+                  className={`rounded-[var(--radius-md)] border p-4 text-left transition ${
+                    isSelected
+                      ? "border-[rgba(37,99,235,0.58)] bg-[rgba(37,99,235,0.08)] shadow-md ring-2 ring-[rgba(37,99,235,0.3)]"
+                      : "border-[var(--color-border)] bg-white/62 backdrop-blur-xl hover:bg-white/78"
+                  }`}
+                >
+                  <span className="text-sm font-semibold">{option}</span>
+                  <span className="mt-1 block text-xs text-[var(--color-muted)]">
+                    {option === "Skip for now" ? "Start with empty states." : "Prepare evidence for indexing."}
+                  </span>
+                </button>
+              );
+            })}</div></section> : null}
 
             {step === 4 ? <section className="mt-7 space-y-4"><h2 className="text-lg font-semibold">Review and Start AI Audit</h2><div className="grid gap-3 md:grid-cols-2"><Summary label="Organisation" value={mode === "create" ? org.name : "Joined via invite"} /><Summary label="Selected standard" value={standard === "Custom Standard" ? customStandard : standard} /><Summary label="Evidence source" value={evidenceSource} /><Summary label="Estimated controls" value={standard.includes("27001") ? "93 controls" : "MVP control set"} /></div><Badge variant="active">Audit setup ready</Badge></section> : null}
 

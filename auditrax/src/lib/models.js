@@ -5,9 +5,6 @@ const { Schema, model, models } = mongoose;
 const organizationSchema = new Schema(
   {
     name: { type: String, required: true },
-    industry: { type: String },
-    size: { type: String },
-    region: { type: String },
     invite_code: { type: String, unique: true, sparse: true },
     created_by: { type: Schema.Types.ObjectId, ref: 'User' },
   },
