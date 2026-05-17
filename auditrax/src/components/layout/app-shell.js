@@ -1,17 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { signOut, useSession } from "next-auth/react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { Crown, Menu, Moon, PanelLeftClose, PanelLeftOpen, Sun, X } from "lucide-react";
+import { CircleUserRound, Crown, Menu, Moon, PanelLeftClose, PanelLeftOpen, Sun, X } from "lucide-react";
 
 import { PageTransition } from "@/components/layout/PageTransition";
 import { Button } from "@/components/ui/button";
 import { ProgressBar } from "@/components/ui/progress";
 import { cn } from "@/lib/cn";
 import { getOrganisation } from "@/lib/services";
-import { signOutSession } from "@/lib/session-state";
+import { buildUserInitials, getSessionUser, signOutSession } from "@/lib/session-state";
 
 const SIDEBAR_STORAGE_KEY = "auditrax-sidebar-collapsed";
 const APP_BACKGROUND_STORAGE_KEY = "auditrax-app-background";
@@ -57,7 +58,7 @@ function ExternalIcon() { return <SidebarIcon className="h-3.5 w-3.5"><path d="M
 
 export function AppShell({ children }) {
   const pathname = usePathname();
-  const router = useRouter();
+  const { data: session } = useSession();
   const [organisation, setOrganisation] = useState(null);
   const [hoveredSidebarHref, setHoveredSidebarHref] = useState(null);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
@@ -106,9 +107,10 @@ export function AppShell({ children }) {
     });
   }
 
-  function logout() {
+  async function logout() {
     signOutSession();
-    router.push("/");
+    await signOut({ redirect: false });
+    window.location.assign("/");
   }
 
   function toggleAppBackground() {
@@ -129,6 +131,14 @@ export function AppShell({ children }) {
 
   const desktopSidebarWidth = isSidebarCollapsed ? "76px" : "260px";
   const isLandingBackground = appBackground === "landing";
+  const storedUser = getSessionUser();
+  const currentUser = session?.user || storedUser || {};
+  const profileName = currentUser.name || storedUser?.name || "Auditrax User";
+  const profileEmail = currentUser.email || storedUser?.email || "";
+  const profileRole = String(currentUser.role || storedUser?.role || "member").trim().toLowerCase();
+  const profileRoleLabel = profileRole ? profileRole.charAt(0).toUpperCase() + profileRole.slice(1) : "Member";
+  const profileImage = currentUser.image || storedUser?.avatarUrl || "";
+  const workspaceName = organisation?.name || "Audit Sandbox";
 
   return (
     <div
@@ -226,19 +236,24 @@ export function AppShell({ children }) {
             )}
 
             <div className={cn("flex items-center", isSidebarCollapsed ? "justify-center" : "rounded-xl border border-[rgba(148,163,184,0.16)] bg-[rgba(255,255,255,0.07)] px-3 py-2")}>
-              <TooltipWrapper label="Kasra Admin">
-                <button
-                  type="button"
-                  aria-label="Kasra Admin profile"
-                  className={cn("group flex items-center gap-2 text-left", isSidebarCollapsed ? "justify-center" : "w-full")}
-                >
-                  <span className="grid size-9 place-items-center rounded-full border border-[rgba(148,163,184,0.22)] bg-[rgba(255,255,255,0.10)] text-sm font-bold text-white">
-                    AP
+                <TooltipWrapper label={profileName}>
+                  <button
+                    type="button"
+                    aria-label={`${profileName} profile`}
+                    className={cn("group flex items-center gap-2 text-left", isSidebarCollapsed ? "justify-center" : "w-full")}
+                  >
+                  <span className="grid size-9 place-items-center overflow-hidden rounded-full border border-[rgba(148,163,184,0.22)] bg-[rgba(255,255,255,0.10)] text-sm font-bold text-white">
+                    {profileImage ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={profileImage} alt={profileName} className="h-full w-full object-cover" />
+                    ) : (
+                      <CircleUserRound className="size-5 text-white" aria-hidden="true" />
+                    )}
                   </span>
                   {!isSidebarCollapsed ? (
                     <span className="min-w-0">
-                      <span className="block truncate text-xs font-semibold text-white">Kasra Admin</span>
-                      <span className="block truncate text-[11px] text-[rgba(203,213,225,0.76)]">Owner</span>
+                      <span className="block truncate text-xs font-semibold text-white">{profileName}</span>
+                      <span className="block truncate text-[11px] text-[rgba(203,213,225,0.76)]">{profileRoleLabel}</span>
                     </span>
                   ) : null}
                 </button>
@@ -263,7 +278,7 @@ export function AppShell({ children }) {
                 <button className="workspace-selector" type="button">
                   <span className="flex min-w-0 items-center gap-3">
                     <span className="grid size-6 shrink-0 place-items-center rounded-md bg-[rgba(37,99,235,0.2)] text-blue-200"><BuildingIcon /></span>
-                    <span className="truncate">Audit Sandbox</span>
+                    <span className="truncate">{workspaceName}</span>
                   </span>
                   <ChevronIcon />
                 </button>
@@ -308,10 +323,21 @@ export function AppShell({ children }) {
                 </button>
                 <details className="relative">
                   <summary className="avatar-button flex cursor-pointer list-none items-center gap-2 text-sm font-medium">
-                    <span className="avatar-chip grid size-7 place-items-center rounded-full text-xs font-bold text-white">AP</span>
+                    <span className="avatar-chip grid size-7 place-items-center overflow-hidden rounded-full text-xs font-bold text-white">
+                      {profileImage ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={profileImage} alt={profileName} className="h-full w-full object-cover" />
+                      ) : (
+                        <CircleUserRound className="size-4 text-white" aria-hidden="true" />
+                      )}
+                    </span>
                     <ChevronIcon />
                   </summary>
                   <div className="absolute right-0 mt-2 grid w-44 gap-1 rounded-[var(--radius-sm)] border border-[rgba(148,163,184,0.24)] bg-[rgba(6,17,31,0.92)] p-2 text-[#CBD5E1] shadow-[0_18px_36px_rgba(2,6,23,0.36)] backdrop-blur-2xl">
+                    <div className="border-b border-white/10 px-2 py-1.5">
+                      <p className="truncate text-sm font-semibold text-white">{profileName}</p>
+                      <p className="truncate text-[11px] text-[rgba(203,213,225,0.76)]">{profileEmail || profileRoleLabel}</p>
+                    </div>
                     <Link href="/app/settings" className="rounded px-2 py-1.5 text-sm hover:bg-white/10 hover:text-white">Profile</Link>
                     <Link href="/app/settings" className="rounded px-2 py-1.5 text-sm hover:bg-white/10 hover:text-white">Settings</Link>
                     <button className="rounded px-2 py-1.5 text-left text-sm hover:bg-white/10 hover:text-white" type="button" onClick={logout}>Logout</button>

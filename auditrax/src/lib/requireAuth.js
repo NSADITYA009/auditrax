@@ -27,6 +27,7 @@ export async function requireAuthApi(req, res) {
     user_id: user._id?.toString(),
     org_id: user.org_id?.toString(),
     name: user.name,
+    image: user.image,
     role: user.role,
   };
 }

@@ -55,7 +55,7 @@ export function SignupForm({ onSubmit, onGoogleAuth }: SignupFormProps) {
     else if (!emailRegex.test(email.trim())) nextErrors.email = "Please enter a valid email address.";
     if (!companyName.trim()) nextErrors.companyName = "Company name is required.";
     if (!password) nextErrors.password = "Password is required.";
-    else if (password.length < 6) nextErrors.password = "Password must be at least 6 characters.";
+    else if (password.length < 8) nextErrors.password = "Password must be at least 8 characters.";
     if (!confirmPassword) nextErrors.confirmPassword = "Confirm password is required.";
     else if (confirmPassword !== password) nextErrors.confirmPassword = "Passwords must match.";
     if (!acceptTerms) nextErrors.acceptTerms = "You must accept the Terms of Service and Privacy Policy.";

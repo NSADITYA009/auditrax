@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { signOut, useSession } from "next-auth/react";
 import { usePathname, useRouter } from "next/navigation";
-import { Menu, Shield, X } from "lucide-react";
+import { CircleUserRound, Menu, Shield, X } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 
@@ -28,6 +29,29 @@ type NavbarUser = {
   role?: "owner" | "admin" | "auditor" | "viewer" | "member";
   onboardingComplete?: boolean;
 };
+
+type SessionNavbarUser = {
+  id?: string;
+  name?: string | null;
+  email?: string | null;
+  image?: string | null;
+  role?: string;
+  onboardingComplete?: boolean;
+};
+
+function normalizeRole(role?: string): NavbarUser["role"] {
+  const normalized = String(role ?? "").trim().toLowerCase();
+  if (
+    normalized === "owner" ||
+    normalized === "admin" ||
+    normalized === "auditor" ||
+    normalized === "viewer" ||
+    normalized === "member"
+  ) {
+    return normalized;
+  }
+  return undefined;
+}
 
 type PublicNavbarProps = {
   activePage?: PublicPageKey;
@@ -69,14 +93,26 @@ export function PublicNavbar({
 }: PublicNavbarProps = {}) {
   const pathname = usePathname();
   const router = useRouter();
+  const { data: nextAuthSession, status } = useSession();
   const prefersReducedMotion = useReducedMotion();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [sessionAuthenticated, setSessionAuthenticated] = useState(false);
   const [sessionUser, setSessionUserState] = useState<NavbarUser | null>(null);
 
-  const resolvedIsAuthenticated = isAuthenticated ?? sessionAuthenticated;
-  const resolvedUser = user ?? sessionUser ?? null;
-  const userInitials = deriveInitials(resolvedUser);
+  const nextAuthSessionUser = nextAuthSession?.user as SessionNavbarUser | undefined;
+  const nextAuthUser: NavbarUser | null = nextAuthSessionUser
+    ? {
+        id: nextAuthSessionUser.id,
+        name: nextAuthSessionUser.name ?? undefined,
+        email: nextAuthSessionUser.email ?? undefined,
+        avatarUrl: nextAuthSessionUser.image ?? undefined,
+        role: normalizeRole(nextAuthSessionUser.role),
+        onboardingComplete: nextAuthSessionUser.onboardingComplete,
+      }
+    : null;
+  const resolvedIsAuthenticated =
+    isAuthenticated ?? (status === "authenticated" ? true : sessionAuthenticated);
+  const resolvedUser = user ?? nextAuthUser ?? sessionUser ?? null;
   const userName = resolvedUser?.name?.trim() || "Auditrax User";
   const userEmail = resolvedUser?.email?.trim() || "No email added";
   const dashboardHref = resolvedIsAuthenticated
@@ -98,8 +134,16 @@ export function PublicNavbar({
     if (typeof window === "undefined") return;
 
     const syncFromSession = () => {
+      const storedUser = getSessionUser();
       setSessionAuthenticated(isSessionAuthenticated());
-      setSessionUserState(getSessionUser());
+      setSessionUserState(
+        storedUser
+          ? {
+              ...storedUser,
+              role: normalizeRole(storedUser.role),
+            }
+          : null
+      );
     };
 
     syncFromSession();
@@ -119,7 +163,9 @@ export function PublicNavbar({
     setSessionAuthenticated(false);
     setSessionUserState(null);
     setIsMenuOpen(false);
-    router.push("/");
+    await signOut({ redirect: false });
+    router.replace("/");
+    router.refresh();
   }
 
   return (
@@ -184,7 +230,7 @@ export function PublicNavbar({
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    userInitials
+                    <CircleUserRound className="size-5 text-[#D8ECF8]" aria-hidden="true" />
                   )}
                 </summary>
                 <div className="absolute right-0 z-50 mt-2 w-64 rounded-2xl border border-[rgba(186,215,247,0.16)] bg-[rgba(6,17,31,0.94)] p-2 text-[#E2E8F0] shadow-[0_18px_36px_rgba(2,6,23,0.38)] backdrop-blur-xl">
@@ -265,7 +311,7 @@ export function PublicNavbar({
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    userInitials
+                    <CircleUserRound className="size-5 text-[#D8ECF8]" aria-hidden="true" />
                   )}
                 </span>
                 <div className="min-w-0">

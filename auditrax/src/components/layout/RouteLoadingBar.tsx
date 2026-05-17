@@ -10,9 +10,12 @@ export function RouteLoadingBar() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    setLoading(true);
+    const startTimer = window.setTimeout(() => setLoading(true), 0);
     const timer = window.setTimeout(() => setLoading(false), 420);
-    return () => window.clearTimeout(timer);
+    return () => {
+      window.clearTimeout(startTimer);
+      window.clearTimeout(timer);
+    };
   }, [pathname]);
 
   return (

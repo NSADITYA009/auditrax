@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getToken } from "next-auth/jwt";
 
-const protectedRoutes = ["/evidence_hub", "/assessments"];
+const protectedRoutes = ["/app", "/evidence_hub", "/assessments", "/dashboard"];
 
 function isProtectedRoute(pathname) {
   return protectedRoutes.some(
@@ -25,8 +25,8 @@ export async function proxy(request) {
     return NextResponse.next();
   }
 
-  const signInUrl = new URL("/auth/signin", request.url);
-  signInUrl.searchParams.set("callbackUrl", `${pathname}${search}`);
+  const signInUrl = new URL("/login", request.url);
+  signInUrl.searchParams.set("redirect", `${pathname}${search}`);
 
   return NextResponse.redirect(signInUrl);
 }

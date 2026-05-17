@@ -15,6 +15,7 @@ import {
   Users,
 } from "lucide-react";
 import Link from "next/link";
+import { useSession } from "next-auth/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
@@ -93,6 +94,7 @@ function GlassCard({ children, className = "" }) {
 }
 
 export default function OrganisationPage() {
+  const { data: session } = useSession();
   const [user, setUser] = useState(null);
   const [organisation, setOrganisation] = useState(null);
   const [members, setMembers] = useState([]);
@@ -147,6 +149,7 @@ export default function OrganisationPage() {
   }
 
   const canManage = ["admin", "owner"].includes(user.role.toLowerCase());
+  const currentUserName = session?.user?.name || user.name || "Auditrax User";
   if (!canManage) {
     return (
       <EmptyState
@@ -266,7 +269,7 @@ export default function OrganisationPage() {
         metrics={metrics}
         contextItems={[
           { label: "Organisation", value: organisation.name },
-          { label: "Owner / Manager", value: "Kasra Admin" },
+          { label: "Owner / Manager", value: currentUserName },
           { label: "Plan", value: organisation.currentPlan },
           { label: "Last updated", value: organisation.createdAt },
         ]}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft } from "lucide-react";
@@ -13,7 +14,6 @@ import {
   completeOnboardingSession,
   getSessionUser,
   getSessionValue,
-  isAuthenticated,
   SESSION_KEYS,
   setSessionUser,
   setSessionValue,
@@ -24,8 +24,19 @@ const standardOptions = ["ISO/IEC 27001:2022", "SOC 2", "GDPR", "Custom Standard
 
 export default function OnboardingPage() {
   const router = useRouter();
-  const authed = isAuthenticated();
-  const sessionUser = getSessionUser();
+  const { data: nextAuthSession, status } = useSession();
+  const storedUser = getSessionUser();
+  const sessionUser = nextAuthSession?.user
+    ? {
+        id: nextAuthSession.user.id,
+        name: nextAuthSession.user.name,
+        email: nextAuthSession.user.email,
+        avatarUrl: nextAuthSession.user.image,
+        role: nextAuthSession.user.role,
+        onboardingComplete: nextAuthSession.user.onboardingComplete,
+      }
+    : storedUser;
+  const authed = status === "authenticated";
   const userRole = String(sessionUser?.role ?? "").trim().toLowerCase() || "owner";
   const onboardingComplete = Boolean(sessionUser?.onboardingComplete);
   const isOwnerLike = userRole === "owner" || userRole === "admin";
@@ -43,6 +54,8 @@ export default function OnboardingPage() {
   const [selectedPlan] = useState(() => getSessionValue(SESSION_KEYS.selectedPlan));
 
   useEffect(() => {
+    if (status === "loading") return;
+
     if (!authed) {
       router.replace("/login?redirect=/onboarding");
       return;
@@ -51,7 +64,7 @@ export default function OnboardingPage() {
     if (!isOwnerLike || onboardingComplete) {
       router.replace("/app/dashboard");
     }
-  }, [authed, isOwnerLike, onboardingComplete, router]);
+  }, [authed, isOwnerLike, onboardingComplete, router, status]);
 
   useEffect(() => { setSessionValue(SESSION_KEYS.onboardingStep, String(step)); }, [step]);
   const progress = useMemo(() => Math.round((step / steps.length) * 100), [step]);
@@ -85,7 +98,7 @@ export default function OnboardingPage() {
     setStep((current) => current + 1);
   }
 
-  if (!canAccessOnboarding) return null;
+  if (status === "loading" || !canAccessOnboarding) return null;
 
   return (
     <div className="app-shell-landing-bg min-h-screen">
