@@ -388,9 +388,15 @@ function SupportCTA() {
             Our team can help you configure evidence sources, review audit results, or choose the right subscription plan.
           </p>
         </div>
-        <Link href="/app/contact">
-          <Button variant="secondary" className="h-12 rounded-xl px-6">Contact Us</Button>
-        </Link>
+        <div className="cursor-not-allowed">
+          <Button
+            variant="secondary"
+            disabled
+            className="h-12 rounded-xl px-6 opacity-50 cursor-not-allowed"
+          >
+            Contact Us
+          </Button>
+        </div>
       </CardContent>
     </Card>
   );
