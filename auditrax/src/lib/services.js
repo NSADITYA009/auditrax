@@ -46,11 +46,54 @@ export async function getOrganisation() {
     return clone(organisation);
   }
 }
-export async function updateOrganisation(input) { await shortDelay(); organisation = { ...organisation, ...input }; return clone(organisation); }
-export async function listOrganisationMembers() { await shortDelay(); return clone(organisationMembers); }
-export async function inviteOrganisationMember({ email, role = "Viewer" }) { await shortDelay(); const member = { id: makeId("user"), name: email.split("@")[0], email, role, status: "Invited" }; organisationMembers = [member, ...organisationMembers]; return clone(member); }
-export async function updateOrganisationMemberRole(memberId, role) { await shortDelay(); organisationMembers = organisationMembers.map((member) => member.id === memberId ? { ...member, role } : member); return clone(organisationMembers); }
-export async function removeOrganisationMember(memberId) { await shortDelay(); organisationMembers = organisationMembers.filter((member) => member.id !== memberId); return clone(organisationMembers); }
+export async function updateOrganisation(input) {
+  // Backend route for PATCH /organisation not implemented in this repo yet.
+  // Keep current behaviour but still try to persist via API if available.
+  try {
+    const response = await fetch('/api/organisations', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(input),
+      cache: 'no-store',
+    });
+    if (!response.ok) throw new Error('Failed to update organisation');
+    const data = await response.json();
+    return data.organisation ?? clone({ ...organisation, ...input });
+  } catch (err) {
+    await shortDelay();
+    organisation = { ...organisation, ...input };
+    return clone(organisation);
+  }
+}
+
+export async function listOrganisationMembers() {
+  // Members endpoints are not present in this repo yet.
+  // Keep mock fallback for now.
+  await shortDelay();
+  return clone(organisationMembers);
+}
+
+export async function inviteOrganisationMember({ email, role = "Viewer" }) {
+  // Invites endpoints are not present in this repo yet.
+  await shortDelay();
+  const member = { id: makeId("user"), name: email.split("@")[0], email, role, status: "Invited" };
+  organisationMembers = [member, ...organisationMembers];
+  return clone(member);
+}
+
+export async function updateOrganisationMemberRole(memberId, role) {
+  // Member role update endpoint not present in this repo yet.
+  await shortDelay();
+  organisationMembers = organisationMembers.map((member) => (member.id === memberId ? { ...member, role } : member));
+  return clone(organisationMembers);
+}
+
+export async function removeOrganisationMember(memberId) {
+  // Member removal endpoint not present in this repo yet.
+  await shortDelay();
+  organisationMembers = organisationMembers.filter((member) => member.id !== memberId);
+  return clone(organisationMembers);
+}
 
 export async function listStandards() { await shortDelay(); return clone(standards); }
 export async function createCustomStandard({ name, description }) { await shortDelay(); const standard = { id: makeId("std_custom"), name, type: "custom", description, categories: 1, controlCount: 0, status: "Active" }; standards = [standard, ...standards]; return clone(standard); }

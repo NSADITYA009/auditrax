@@ -275,9 +275,9 @@ export default function OrganisationPage() {
         ]}
       />
 
-      <PageActionBar
+      {/* <PageActionBar
         leftActions={<Button onClick={focusInviteCard}>Invite User</Button>}
-      />
+      /> */}
 
       {message ? (
         <p className="mb-4 rounded-[var(--radius-sm)] border border-[rgba(37,99,235,0.22)] bg-white/64 px-4 py-3 text-sm text-[var(--color-accent)] shadow-sm backdrop-blur-xl">
@@ -320,16 +320,16 @@ export default function OrganisationPage() {
                 />
               </div>
 
-              <div>
+              {/* <div>
                 <label className="mb-1.5 block text-xs font-semibold text-[var(--color-label)]">Company size</label>
                 <Input
                   value={draft.companySize}
                   onChange={(event) => setDraft((current) => ({ ...current, companySize: event.target.value }))}
                   placeholder="51-200 employees"
                 />
-              </div>
+              </div> */}
 
-              <div>
+              {/* <div>
                 <label className="mb-1.5 block text-xs font-semibold text-[var(--color-label)]">Framework</label>
                 <div className="relative">
                   <select
@@ -345,7 +345,7 @@ export default function OrganisationPage() {
                   </select>
                   <ChevronDown className="pointer-events-none absolute right-3 top-2.5 size-4 text-[var(--color-muted)]" />
                 </div>
-              </div>
+              </div> */}
 
               <div>
                 <label className="mb-1.5 block text-xs font-semibold text-[var(--color-label)]">Created date</label>
@@ -366,56 +366,10 @@ export default function OrganisationPage() {
           <GlassCard>
             <CardHeader>
               <CardTitle>Invite User</CardTitle>
-              <CardDescription>Invite admins, auditors, or viewers to this workspace.</CardDescription>
+              <CardDescription>Invite admins, auditors, or viewers to this workspace by giving them the invite code.</CardDescription>
             </CardHeader>
             <CardContent>
-              <form className="grid gap-3 md:grid-cols-2" onSubmit={sendInvite}>
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-[var(--color-label)]">Email address</label>
-                <Input
-                  ref={inviteEmailRef}
-                  type="email"
-                  value={invite.email}
-                  onChange={(event) => setInvite((current) => ({ ...current, email: event.target.value }))}
-                  placeholder="name@company.com"
-                />
-              </div>
-
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-[var(--color-label)]">Role</label>
-                <div className="relative">
-                  <select
-                    value={invite.role}
-                    onChange={(event) => setInvite((current) => ({ ...current, role: event.target.value }))}
-                    className="h-10 w-full appearance-none rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white/62 px-3 pr-9 text-sm shadow-sm backdrop-blur-xl"
-                  >
-                    {editableRoles.map((role) => (
-                      <option key={role}>{role}</option>
-                    ))}
-                  </select>
-                  <ChevronDown className="pointer-events-none absolute right-3 top-2.5 size-4 text-[var(--color-muted)]" />
-                </div>
-              </div>
-
-              <div className="md:col-span-2">
-                <label className="mb-1.5 block text-xs font-semibold text-[var(--color-label)]">
-                  Optional message (visible to the invited user)
-                </label>
-                <textarea
-                  value={invite.message}
-                  onChange={(event) => setInvite((current) => ({ ...current, message: event.target.value }))}
-                  placeholder="Add a personal message..."
-                  className="min-h-24 w-full rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white/62 px-3 py-2.5 text-sm shadow-sm backdrop-blur-xl placeholder:text-[var(--color-muted)]/80 focus:border-[var(--color-accent)] focus:bg-white/82 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/20"
-                />
-              </div>
-
-                <div className="md:col-span-2">
-                  <Button type="submit">
-                    <Mail className="size-4" />
-                    Send Invite
-                  </Button>
-                </div>
-              </form>
+              
             </CardContent>
           </GlassCard>
         </div>
@@ -609,7 +563,7 @@ export default function OrganisationPage() {
         </GlassCard>
       </section>
 
-      <GlassCard>
+      {/* <GlassCard>
         <CardContent className="flex flex-col items-start justify-between gap-4 py-5 md:flex-row md:items-center">
           <div>
             <h3 className="text-lg font-semibold tracking-[-0.03em] text-[var(--color-foreground)]">
@@ -623,7 +577,7 @@ export default function OrganisationPage() {
             <Button variant="secondary">Contact Support</Button>
           </Link>
         </CardContent>
-      </GlassCard>
+      </GlassCard> */}
     </div>
   );
 }
