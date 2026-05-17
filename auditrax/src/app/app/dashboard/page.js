@@ -69,7 +69,6 @@ export default function DashboardPage() {
         subtitle="Overview of your organisation's ISO 27001 compliance readiness, evidence coverage, and audit progress."
       />
 
-      <OrganisationOverview organisation={overview.organisation} />
       <PageActionBar
         leftActions={
           <>
