@@ -29,13 +29,13 @@ export function PageTitleCard({
     >
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0">
-          <Link
+          {/* <Link
             href={backHref}
             className="inline-flex h-[34px] items-center gap-2 rounded-full border border-[rgba(186,215,247,0.16)] bg-[rgba(255,255,255,0.06)] px-3.5 text-xs font-semibold text-[#D8ECF8] transition hover:bg-[rgba(255,255,255,0.11)] hover:text-white"
           >
             <span aria-hidden="true">←</span>
             Back
-          </Link>
+          </Link> */}
 
           <div className="mt-5 flex items-start gap-4">
             {icon ? (

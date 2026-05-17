@@ -19,8 +19,8 @@ const APP_BACKGROUND_STORAGE_KEY = "auditrax-app-background";
 
 const navItems = [
   { href: "/app/dashboard", label: "Overview", icon: DashboardIcon },
-  { href: "/app/assessments", label: "Assessments", icon: ClipboardIcon },
   { href: "/app/evidence-hub", label: "Evidence Hub", icon: FolderIcon },
+  { href: "/app/assessments", label: "Assessments", icon: ClipboardIcon },
   { href: "/app/organisation", label: "Organisation", icon: UsersIcon },
   { href: "/app/standards", label: "Standards", icon: ShieldIcon, locked: true },
   { href: "/app/reports", label: "Reports", icon: ChartIcon, locked: true },
