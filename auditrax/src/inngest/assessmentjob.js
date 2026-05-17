@@ -1,6 +1,7 @@
 import { inngest } from "./client";
 import { Pinecone } from "@pinecone-database/pinecone";
-// import { getDb } from "../lib/mongodb";
+import { Assessment, Evaluation, Job, DocumentChunk, Organization } from "../lib/models.js";
+import ensureDb from "../lib/db.js";
 import controls from "../data/iso27001-controls.json";
 
 const pinecone = new Pinecone({ apiKey: process.env.PINECONE_API_KEY });
@@ -13,7 +14,6 @@ async function queryPinecone(orgId, queryText) {
   });
   const data = await res.json();
 
-  // return null if no result
   if (!data.embedding) {
     return null;
   }
@@ -27,44 +27,20 @@ async function queryPinecone(orgId, queryText) {
     includeMetadata: true,
   });
 
-  return results.matches.map((m) => m.metadata.text).filter(Boolean);
+  return results.matches.map((m) => ({
+    text: m.metadata.text,
+    vectorId: m.id,
+  })).filter(m => m.text);
 }
-// Open ai embedding
-// async function queryPinecone(orgId, queryText) {
-//   const res = await fetch("https://api.openai.com/v1/embeddings", {
-//     method: "POST",
-//     headers: {
-//       "Content-Type": "application/json",
-//       "Authorization": `Bearer ${process.env.OPENAI_API_KEY}`,
-//     },
-//     body: JSON.stringify({ 
-//       model: "text-embedding-3-small",
-//       input: queryText,
-//     }),
-//   });
-//   const data = await res.json();
-//   const queryEmbedding = data.data[0].embedding;
-
-//   const index = pinecone.index(process.env.PINECONE_INDEX_NAME).namespace(orgId);
-//   const results = await index.query({
-//     vector: queryEmbedding,
-//     topK: 5,
-//     includeMetadata: true,
-//   });
-
-//   return results.matches.map((m) => m.metadata.text).filter(Boolean);
-// }
 
 async function assessControl(control, evidenceChunks) {
-  // if evidence is null
   let evidence = "";
   if (!evidenceChunks || evidenceChunks.length === 0) {
     evidence = "No relevant evidence found.";
   } else {
-    evidence = evidenceChunks.join("\n\n---\n\n");
+    evidence = evidenceChunks.map(e => e.text).join("\n\n---\n\n");
   }
 
-  // Open ai 
   const res = await fetch("https://api.openai.com/v1/chat/completions", {
     method: "POST",
     headers: {
@@ -72,7 +48,7 @@ async function assessControl(control, evidenceChunks) {
       "Authorization": `Bearer ${process.env.OPENAI_API_KEY}`,
     },
     body: JSON.stringify({
-      model: "gpt-4o-mini",
+      model: "gpt-4o",
       messages: [
         {
           role: "system",
@@ -106,142 +82,234 @@ RULE: If the retrieved evidence chunks do not mention the topic of this control 
 Respond ONLY with this JSON object, no other text:
 {
   "status": "compliant" | "partially_compliant" | "non_compliant" | "insufficient_evidence",
+  "confidence": 0-100,
   "rationale": "2-3 sentences explaining your decision referencing specific evidence",
   "evidence_used": "Exact quote or phrase from the evidence that most supports your decision, or 'No relevant evidence found' if insufficient"
 }`,
         },
       ],
       response_format: { type: "json_object" },
+      temperature: 0.7,
+      max_tokens: 500,
     }),
   });
 
   const data = await res.json();
   return JSON.parse(data.choices[0].message.content);
-
-// const prompt = `
-// You are an ISO/IEC 27001:2022 compliance auditor.
-
-// Your task is to assess whether the organization meets the following control requirement based solely on the evidence provided.
-
-// CONTROL ID: ${control.id}
-// CONTROL TITLE: ${control.title}
-// CONTROL REQUIREMENT: ${control.description}
-
-// EVIDENCE FROM ORGANIZATION'S DOCUMENTS:
-// ${evidence || "No relevant evidence found."}
-
-// Based on the evidence above, determine compliance status. Respond ONLY with a JSON object in this exact format:
-// {
-//   "status": "compliant" | "partially_compliant" | "non_compliant",
-//   "rationale": "Brief explanation of your decision based on the evidence",
-//   "evidence_used": "Direct quote or reference from the evidence that supports your decision"
-// }
-
-// Rules:
-// - Use "insufficient_evidence" if the documents don't address this control at all
-// - Use "partially_compliant" if some but not all aspects of the control are addressed
-// - Base your assessment ONLY on the provided evidence, not assumptions
-// - Keep rationale concise (2-3 sentences max)
-// `;
-
-//   const res = await fetch("http://localhost:11434/api/generate", {
-//     method: "POST",
-//     headers: { "Content-Type": "application/json" },
-//     body: JSON.stringify({
-//       model: "llama3.2",
-//       prompt,
-//       stream: false,
-//       format: "json",
-//     }),
-//   });
-
-//     const data = await res.json();
-//     return JSON.parse(data.response); // Ollama returns data.response, not data.choices
-
 }
 
-export const runAssessment = inngest.createFunction(
+export const assessmentJob = inngest.createFunction(
   { 
-    id: "run-assessment",
+    id: "assessment-job",
     retries: 3,
     triggers: [{ event: "assessment/run" }],
   },
   async ({ event, step }) => {
-    const { jobId, orgId } = event.data;
+    const { jobId, assessmentId, orgId } = event.data;
 
-    // Mongodb
-    // const db = await getDb();
-
-    // // Mark job as running
-    // await step.run("mark-running", async () => {
-    //   await db.collection("jobs").updateOne(
-    //     { jobId },
-    //     { $set: { status: "running", total: controls.length, startedAt: new Date() } }
-    //   );
-    // });
+    await ensureDb();
 
     const results = [];
+    let assessment = null;
+    let job = null;
 
-    // Assess each control as a separate step (survives failures)
+    // Step 1: Fetch assessment and organization
+    try {
+      await step.run("fetch-assessment-org", async () => {
+        assessment = await Assessment.findById(assessmentId);
+        if (!assessment) {
+          throw new Error(`Assessment ${assessmentId} not found`);
+        }
+
+        const org = await Organization.findById(orgId);
+        if (!org) {
+          throw new Error(`Organization ${orgId} not found`);
+        }
+
+        job = await Job.findOne({ jobId });
+        if (!job) {
+          throw new Error(`Job ${jobId} not found`);
+        }
+      });
+    } catch (err) {
+      console.error("Failed to fetch assessment/org:", err.message);
+      throw err;
+    }
+
+    // Step 2: Initialize job with total control count
+    try {
+      await step.run("mark-running", async () => {
+        await Job.updateOne(
+          { jobId },
+          { 
+            $set: { 
+              status: "running", 
+              total: controls.length,
+              progress: 0,
+            } 
+          }
+        );
+      });
+    } catch (err) {
+      console.error("Failed to mark job as running:", err.message);
+      throw err;
+    }
+
+    // Step 3: Assess each control
     for (let i = 0; i < controls.length; i++) {
       const control = controls[i];
 
       const result = await step.run(`assess-control-${control.id}`, async () => {
-        const evidenceChunks = await queryPinecone(orgId, `${control.title}: ${control.description}`);
-        const assessment = await assessControl(control, evidenceChunks);
+        try {
+          const evidenceChunks = await queryPinecone(
+            orgId,
+            `${control.title}: ${control.description}`
+          );
 
-        // await db.collection("jobs").updateOne(
-        //   { jobId },
-        //   { $set: { progress: i + 1 } }
-        // );
+          const assessment = await assessControl(control, evidenceChunks);
 
-        return {
-          controlId: control.id,
-          controlTitle: control.title,
-          clause: control.clause,
-          ...assessment,
-          assessedAt: new Date(),
-        };
+          const evaluation = await Evaluation.create({
+            assessment_id: assessmentId,
+            org_id: orgId,
+            control_id: control.id,
+            control_title: control.title,
+            compliance: mapStatusToCompliance(assessment.status),
+            confidence_score: assessment.confidence / 100,
+            rationale: assessment.rationale,
+            suggested_action: getSuggestedAction(assessment.status),
+          });
+
+          await Job.updateOne(
+            { jobId },
+            { $set: { progress: i + 1 } }
+          );
+
+          return {
+            controlId: control.id,
+            controlTitle: control.title,
+            clause: control.clause,
+            status: assessment.status,
+            confidence: assessment.confidence,
+            rationale: assessment.rationale,
+            evidenceUsed: assessment.evidence_used,
+            evaluationId: evaluation._id,
+            assessedAt: new Date(),
+          };
+        } catch (err) {
+          console.error(`Error assessing control ${control.id}:`, err.message);
+          
+          const evaluation = await Evaluation.create({
+            assessment_id: assessmentId,
+            org_id: orgId,
+            control_id: control.id,
+            control_title: control.title,
+            compliance: "insufficient_evidence",
+            confidence_score: 0,
+            rationale: `Error during assessment: ${err.message}`,
+            suggested_action: "Review assessment",
+          });
+
+          await Job.updateOne(
+            { jobId },
+            { $set: { progress: i + 1 } }
+          );
+
+          return {
+            controlId: control.id,
+            controlTitle: control.title,
+            clause: control.clause,
+            status: "insufficient_evidence",
+            confidence: 0,
+            rationale: `Error during assessment: ${err.message}`,
+            evidenceUsed: "N/A",
+            evaluationId: evaluation._id,
+            assessedAt: new Date(),
+          };
+        }
       });
 
       results.push(result);
     }
 
-    // save json locally 
-    await step.run("save-results", async () => {
-      const fs = require("fs");
-      const path = require("path");
-      
-      const output = {
-        jobId,
-        orgId,
-        assessedAt: new Date().toISOString(),
-        results,
-      };
+    // Step 4: Calculate counters and finalize assessment
+    try {
+      await step.run("finalize-assessment", async () => {
+        const compliant_count = results.filter(r => r.status === "compliant").length;
+        const partial_count = results.filter(r => r.status === "partially_compliant").length;
+        const non_compliant_count = results.filter(r => r.status === "non_compliant").length;
+        const insufficient_count = results.filter(r => r.status === "insufficient_evidence").length;
 
-      const filePath = path.join(process.cwd(), "assessment-results", `${orgId}_${jobId}.json`);
-      fs.mkdirSync(path.dirname(filePath), { recursive: true });
-      fs.writeFileSync(filePath, JSON.stringify(output, null, 2));
-      console.log(`Saved to ${filePath}`);
-    });
+        const overall_score = ((compliant_count + partial_count * 0.5) / results.length) * 100;
 
-    // Save results and mark complete
-    await step.run("save-results", async () => {
-        // Mongo
-    //   await db.collection("assessments").insertOne({
-    //     jobId,
-    //     orgId,
-    //     results,
-    //     completedAt: new Date(),
-    //   });
+        await Assessment.updateOne(
+          { _id: assessmentId },
+          {
+            $set: {
+              status: "completed",
+              compliant_count,
+              partial_count,
+              non_compliant_count,
+              insufficient_count,
+              overall_score: Math.round(overall_score),
+              completed_at: new Date(),
+            }
+          }
+        );
 
-    //   await db.collection("jobs").updateOne(
-    //     { jobId },
-    //     { $set: { status: "completed", completedAt: new Date() } }
-    //   );
-    console.log("Assessment complete!");
-  console.log("Total results:", results.length);
-  console.log(JSON.stringify(results, null, 2));
-    });
+        await Job.updateOne(
+          { jobId },
+          {
+            $set: {
+              status: "completed",
+              completedAt: new Date(),
+            }
+          }
+        );
+
+        console.log("Assessment completed successfully!");
+        console.log(`Compliant: ${compliant_count}, Partial: ${partial_count}, Non-Compliant: ${non_compliant_count}, Insufficient: ${insufficient_count}`);
+        console.log(`Overall Score: ${overall_score.toFixed(1)}%`);
+      });
+    } catch (err) {
+      console.error("Failed to finalize assessment:", err.message);
+      await Job.updateOne(
+        { jobId },
+        {
+          $set: {
+            status: "failed",
+            error: err.message,
+          }
+        }
+      );
+      throw err;
+    }
+
+    return {
+      success: true,
+      jobId,
+      assessmentId,
+      orgId,
+      controlsEvaluated: results.length,
+    };
   }
 );
+
+function mapStatusToCompliance(status) {
+  const mapping = {
+    "compliant": "compliant",
+    "partially_compliant": "partial",
+    "non_compliant": "non_compliant",
+    "insufficient_evidence": "insufficient_evidence",
+  };
+  return mapping[status] || "insufficient_evidence";
+}
+
+function getSuggestedAction(status) {
+  const suggestions = {
+    "compliant": "Continue monitoring and maintain current practices.",
+    "partially_compliant": "Implement missing aspects of this control.",
+    "non_compliant": "Implement this control immediately.",
+    "insufficient_evidence": "Provide evidence or documentation of this control.",
+  };
+  return suggestions[status] || "Review and assess";
+}

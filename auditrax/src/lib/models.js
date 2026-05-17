@@ -3,7 +3,14 @@ import mongoose from 'mongoose';
 const { Schema, model, models } = mongoose;
 
 const organizationSchema = new Schema(
-  { name: { type: String, required: true } },
+  {
+    name: { type: String, required: true },
+    industry: { type: String },
+    size: { type: String },
+    region: { type: String },
+    invite_code: { type: String, unique: true, sparse: true },
+    created_by: { type: Schema.Types.ObjectId, ref: 'User' },
+  },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
 
@@ -101,7 +108,10 @@ const assessmentSchema = new Schema(
 const evaluationSchema = new Schema(
   {
     assessment_id: { type: Schema.Types.ObjectId, ref: 'Assessment', required: true },
-    requirement_id: { type: Schema.Types.ObjectId, ref: 'IsoRequirement', required: true },
+    org_id: { type: Schema.Types.ObjectId, ref: 'Organization', required: true },
+    requirement_id: { type: Schema.Types.ObjectId, ref: 'IsoRequirement' },
+    control_id: { type: String },
+    control_title: { type: String },
     compliance: { type: String, enum: ['compliant', 'partial', 'non_compliant', 'insufficient_evidence'], required: true },
     confidence_score: { type: Number, min: 0, max: 1 },
     rationale: { type: String },
@@ -131,12 +141,29 @@ const reportSchema = new Schema(
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
 
+const jobSchema = new Schema(
+  {
+    jobId: { type: String, required: true },
+    org_id: { type: Schema.Types.ObjectId, ref: 'Organization', required: true },
+    assessment_id: { type: Schema.Types.ObjectId, ref: 'Assessment', required: true },
+    status: { type: String, enum: ['running', 'completed', 'failed'], default: 'running' },
+    progress: { type: Number, default: 0 },
+    total: { type: Number, default: 0 },
+    error: { type: String },
+    completedAt: { type: Date },
+  },
+  { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
+);
+
 accountSchema.index({ provider: 1, provider_account_id: 1 }, { unique: true });
 documentSchema.index({ org_id: 1, status: 1 });
 documentChunkSchema.index({ document_id: 1, chunk_index: 1 }, { unique: true });
 assessmentSchema.index({ org_id: 1, created_at: -1 });
 evaluationSchema.index({ assessment_id: 1, requirement_id: 1 }, { unique: true });
+evaluationSchema.index({ assessment_id: 1 });
+evaluationSchema.index({ org_id: 1 });
 evidenceSchema.index({ evaluation_id: 1 });
+jobSchema.index({ org_id: 1, jobId: 1 }, { unique: true });
 
 export const Organization = models.Organization || model('Organization', organizationSchema, 'organizations');
 export const User = models.User || model('User', userSchema, 'users');
@@ -149,3 +176,4 @@ export const Assessment = models.Assessment || model('Assessment', assessmentSch
 export const Evaluation = models.Evaluation || model('Evaluation', evaluationSchema, 'evaluations');
 export const Evidence = models.Evidence || model('Evidence', evidenceSchema, 'evidence');
 export const Report = models.Report || model('Report', reportSchema, 'reports');
+export const Job = models.Job || model('Job', jobSchema, 'jobs');

@@ -1,42 +1,58 @@
 import { NextResponse } from "next/server";
-// import { getDb } from "@/lib/mongodb";
 import { inngest } from "../../../../inngest/client";
 import { randomUUID } from "crypto";
 
+import ensureDb from "@/lib/db.js";
+import { requireApiUser } from "@/lib/requireApiUser";
+import { Assessment, Job } from "@/lib/models.js";
+
 export async function POST(req) {
   try {
-    const { orgId } = await req.json();
-    if (!orgId) return NextResponse.json({ error: "orgId is required" }, { status: 400 });
+    const { user, error } = await requireApiUser(req);
+    if (error) return error;
 
-    // const db = await getDb();
+    const body = await req.json().catch(() => ({}));
+    const orgId = body?.orgId || user?.org_id;
+    if (!orgId) {
+      return NextResponse.json({ error: "orgId is required" }, { status: 400 });
+    }
+
+    await ensureDb();
+
+    // Create assessment + job so /api/assess/status can consistently read progress.
+    const assessment = await Assessment.create({
+      org_id: orgId,
+      created_by: user.user_id,
+      name: body?.standard_name || `AI Audit ${new Date().toISOString().slice(0, 10)}`,
+      status: "running",
+      compliant_count: 0,
+      partial_count: 0,
+      non_compliant_count: 0,
+      insufficient_count: 0,
+      overall_score: 0,
+    });
+
     const jobId = randomUUID();
 
-    // Create job document Mongodb
-    // await db.collection("jobs").insertOne({
-    //   jobId,
-    //   orgId,
-    //   status: "pending",
-    //   progress: 0,
-    //   total: 0,
-    //   createdAt: new Date(),
-    // });
+    await Job.create({
+      jobId,
+      org_id: orgId,
+      assessment_id: assessment._id,
+      status: "running",
+      progress: 0,
+      total: 0,
+    });
 
-    // send an event instead
-    await inngest.send({ name: "assessment/run", data: { jobId, orgId } })
+    // Trigger workflow
+    await inngest.send({
+      name: "assessment/run",
+      data: { jobId, assessmentId: assessment._id, orgId },
+    });
 
-    // useless
-    // Trigger background processing (fire and forget)
-    // const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
-    // fetch(`${baseUrl}/api/assess/run`, {
-    //   method: "POST",
-    //   headers: { "Content-Type": "application/json" },
-    //   body: JSON.stringify({ jobId, orgId }),
-    // }).catch(console.error); // fire and forget
-
-    return NextResponse.json({ jobId, status: "pending" });
-
+    return NextResponse.json({ jobId, status: "pending", assessmentId: assessment._id });
   } catch (err) {
     console.error("Start error:", err);
     return NextResponse.json({ error: err.message }, { status: 500 });
   }
 }
+

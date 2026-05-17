@@ -69,21 +69,108 @@ export default function OnboardingPage() {
   useEffect(() => { setSessionValue(SESSION_KEYS.onboardingStep, String(step)); }, [step]);
   const progress = useMemo(() => Math.round((step / steps.length) * 100), [step]);
 
-  function handleBack() { setError(""); if (step === 1) router.push("/"); else setStep((current) => current - 1); }
-  function handleNext() {
-    setError("");
-    if (step === 1 && mode === "create" && (!org.name || !org.industry || !org.size || !org.region)) { setError("Please complete the organisation fields."); return; }
-    if (step === 1 && mode === "join" && !inviteCode) { setError("Please provide an invite code."); return; }
-    if (step === 2 && standard === "Custom Standard" && !customStandard.trim()) { setError("Please name your custom standard."); return; }
-    if (step === 4) {
-      setIsStartingAudit(true);
-      setSessionValue("auditrax.organisationProfile", JSON.stringify({
-        mode,
-        organisation: org,
-        inviteCode: mode === "join" ? inviteCode : "",
+  function handleBack() { 
+    setError(""); 
+    if (step === 1) router.push("/"); 
+    else setStep((current) => current - 1); 
+  }
+
+  async function createOrganisationHandler() {
+    if (!org.name || !org.industry || !org.size || !org.region) {
+      setError("Please complete the organisation fields.");
+      return;
+    }
+    
+    try {
+      const response = await fetch('/api/organisations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: org.name,
+          industry: org.industry,
+          size: org.size,
+          region: org.region,
+        }),
+      });
+      
+      const data = await response.json();
+      if (!response.ok) {
+        setError(data.error?.message || 'Failed to create organisation');
+        return;
+      }
+      
+      setSessionValue('auditrax.orgId', data.organisation.id);
+      setSessionValue('auditrax.inviteCode', data.organisation.invite_code);
+      setSessionValue('auditrax.organisationName', data.organisation.name);
+      
+      setStep(2);
+    } catch (err) {
+      console.error('Create organisation error:', err);
+      setError('Failed to create organisation: ' + err.message);
+    }
+  }
+
+  async function joinOrganisationHandler() {
+    if (!inviteCode) {
+      setError("Please provide an invite code.");
+      return;
+    }
+    
+    try {
+      const response = await fetch('/api/organisations/join', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ invite_code: inviteCode }),
+      });
+      
+      const data = await response.json();
+      if (!response.ok) {
+        setError(data.error?.message || 'Invalid invite code');
+        return;
+      }
+      
+      setSessionValue('auditrax.orgId', data.organisation.id);
+      setSessionValue('auditrax.organisationName', data.organisation.name);
+      setSessionValue('auditrax.organisationProfile', JSON.stringify({
+        mode: 'join',
+        organisation: data.organisation,
       }));
-      setSessionValue("auditrax.selectedStandardName", standard === "Custom Standard" ? customStandard.trim() : standard);
-      setSessionValue("auditrax.connectedEvidenceSource", evidenceSource);
+      
+      setStep(2);
+    } catch (err) {
+      console.error('Join organisation error:', err);
+      setError('Failed to join organisation: ' + err.message);
+    }
+  }
+
+  async function startAuditHandler() {
+    setIsStartingAudit(true);
+    try {
+      const orgId = getSessionValue('auditrax.orgId');
+      if (!orgId) {
+        setError('Organisation not found. Please complete the previous steps.');
+        setIsStartingAudit(false);
+        return;
+      }
+      
+      const response = await fetch('/api/assess/start', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orgId }),
+      });
+      
+      const data = await response.json();
+      if (!response.ok) {
+        setError(data.error?.message || 'Failed to start audit');
+        setIsStartingAudit(false);
+        return;
+      }
+      
+      setSessionValue('auditrax.jobId', data.jobId);
+      setSessionValue('auditrax.assessmentId', data.assessmentId);
+      setSessionValue('auditrax.selectedStandardName', standard === "Custom Standard" ? customStandard.trim() : standard);
+      setSessionValue('auditrax.connectedEvidenceSource', evidenceSource);
+      
       window.setTimeout(() => {
         setSessionUser({
           ...(sessionUser || {}),
@@ -93,8 +180,35 @@ export default function OnboardingPage() {
         completeOnboardingSession();
         router.push("/app/dashboard");
       }, 850);
+    } catch (err) {
+      console.error('Start audit error:', err);
+      setError('Failed to start audit: ' + err.message);
+      setIsStartingAudit(false);
+    }
+  }
+
+  function handleNext() {
+    setError("");
+    
+    if (step === 1) {
+      if (mode === "create") {
+        createOrganisationHandler();
+      } else {
+        joinOrganisationHandler();
+      }
       return;
     }
+    
+    if (step === 2 && standard === "Custom Standard" && !customStandard.trim()) {
+      setError("Please name your custom standard.");
+      return;
+    }
+    
+    if (step === 4) {
+      startAuditHandler();
+      return;
+    }
+    
     setStep((current) => current + 1);
   }
 
