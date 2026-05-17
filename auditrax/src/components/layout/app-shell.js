@@ -31,7 +31,7 @@ const navItems = [
 
 const topNavItems = [
   { href: "/app/dashboard", label: "Dashboard" },
-  { href: "/app/contact", label: "Support" },
+  { href: "/app/contact", label: "Support", locked: true },
 ];
 
 function isActive(pathname, href) {
@@ -213,7 +213,7 @@ export function AppShell({ children }) {
                 <div>
                   <p className="text-xs font-semibold text-[rgba(226,232,240,0.82)]">Current Plan</p>
                   <p className="mt-2 text-sm font-semibold text-white">{organisation?.currentPlan ?? "Pro"}</p>
-                  <p className="mt-2 text-xs text-[rgba(203,213,225,0.72)]">Renews on 24 May 2026</p>
+                  {/* <p className="mt-2 text-xs text-[rgba(203,213,225,0.72)]">Renews on 24 May 2026</p> */}
                 </div>
                 {/* <div className="flex flex-col gap-3">
                   <div>
@@ -281,13 +281,31 @@ export function AppShell({ children }) {
                     <span className="grid size-6 shrink-0 place-items-center rounded-md bg-[rgba(37,99,235,0.2)] text-blue-200"><BuildingIcon /></span>
                     <span className="truncate">{workspaceName}</span>
                   </span>
-                  <ChevronIcon />
                 </button>
               </div>
 
               <nav className="app-navbar-center hidden xl:flex">
                 {topNavItems.map((item) => {
                   const active = item.label === topNavActiveLabel;
+                  const isLocked = item.locked;
+
+                  if (isLocked) {
+                    return (
+                      <div
+                        key={item.href}
+                        aria-label={`${item.label} (Locked)`}
+                        className={cn(
+                          "app-nav-link",
+                          active && "app-nav-link-active",
+                          "cursor-not-allowed select-none opacity-50 grayscale"
+                        )}
+                        title={`${item.label} is coming soon`}
+                      >
+                        {item.label}
+                      </div>
+                    );
+                  }
+
                   return (
                     <Link
                       key={item.href}
@@ -318,10 +336,10 @@ export function AppShell({ children }) {
                 >
                   {isLandingBackground ? <Sun className="size-4" aria-hidden="true" /> : <Moon className="size-4" aria-hidden="true" />}
                 </button>
-                <button className="nav-icon-button relative" aria-label="Notifications">
+                {/* <button className="nav-icon-button relative" aria-label="Notifications">
                   <BellIcon />
                   <span className="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-red-500 text-[10px] font-bold text-white">2</span>
-                </button>
+                </button> */}
                 <details className="relative">
                   <summary className="avatar-button flex cursor-pointer list-none items-center gap-2 text-sm font-medium">
                     <span className="avatar-chip grid size-7 place-items-center overflow-hidden rounded-full text-xs font-bold text-white">
@@ -550,7 +568,7 @@ function MobileSidebarDrawer({ open, onClose, pathname, organisation, logout }) 
               <div>
                 <p className="text-xs font-semibold text-[rgba(226,232,240,0.82)]">Current Plan</p>
                 <p className="mt-2 text-sm font-semibold text-white">{organisation?.currentPlan ?? "Pro"}</p>
-                <p className="mt-2 text-xs text-[rgba(203,213,225,0.72)]">Renews on 24 May 2026</p>
+                {/* <p className="mt-2 text-xs text-[rgba(203,213,225,0.72)]">Renews on 24 May 2026</p> */}
               </div>
               <Link href="/subscription" onClick={onClose}>
                 <Button variant="secondary" size="sm" className="w-full border-white/10 bg-white/10 text-white hover:bg-white/15">
