@@ -13,6 +13,75 @@ import { PageStatsCard } from "@/components/layout/PageStatsCard";
 import { PageTitleCard } from "@/components/layout/PageTitleCard";
 import { getSessionUser, signOutSession } from "@/lib/session-state";
 
+function ChangePasswordForm({ onMessage }) {
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    onMessage?.("");
+
+    if (!currentPassword || !newPassword) {
+      onMessage?.("Please fill in both current and new passwords.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const res = await fetch("/api/auth/change-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ currentPassword, newPassword }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        onMessage?.(data.error || "Failed to change password");
+        return;
+      }
+
+      setCurrentPassword("");
+      setNewPassword("");
+      onMessage?.(data.message || "Password updated");
+    } catch (e) {
+      onMessage?.("Failed to change password");
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
+  return (
+    <form className="space-y-3" onSubmit={handleSubmit}>
+      <div>
+        <label className="mb-1.5 block text-xs font-semibold text-[var(--color-label)]">Current password</label>
+        <Input
+          type="password"
+          value={currentPassword}
+          onChange={(e) => setCurrentPassword(e.target.value)}
+          placeholder="Enter current password"
+          autoComplete="current-password"
+        />
+      </div>
+
+      <div>
+        <label className="mb-1.5 block text-xs font-semibold text-[var(--color-label)]">New password</label>
+        <Input
+          type="password"
+          value={newPassword}
+          onChange={(e) => setNewPassword(e.target.value)}
+          placeholder="Enter new password"
+          autoComplete="new-password"
+        />
+      </div>
+
+      <Button type="submit" disabled={isSubmitting}>
+        {isSubmitting ? "Updating..." : "Update password"}
+      </Button>
+    </form>
+  );
+}
+
 export default function SettingsPage() {
   const { data: session } = useSession();
   const storedUser = getSessionUser();
@@ -48,24 +117,9 @@ export default function SettingsPage() {
         subtitle="Manage profile, notifications, security, and connected accounts."
       />
 
-      <PageStatsCard
-        metrics={[
-          { label: "Profile completion", value: "100%", icon: UserCog, variant: "blue" },
-          { label: "Notification rules", value: 3, icon: BellRing, variant: "amber" },
-          { label: "Security alerts", value: 0, icon: Shield, variant: "green" },
-          { label: "Connected apps", value: 1, icon: Link2, variant: "blue" },
-        ]}
-        contextItems={[
-          { label: "Access level", value: profileRoleLabel },
-          { label: "Workspace", value: "Audit Sandbox" },
-          { label: "Last updated", value: "Today" },
-        ]}
-      />
-
       <PageActionBar
         leftActions={
           <>
-            <Button variant="secondary">Change password</Button>
             <Button variant="danger" onClick={logout}>Logout</Button>
           </>
         }
@@ -104,18 +158,15 @@ export default function SettingsPage() {
                 onChange={(event) =>
                   setProfile((current) => ({ ...current, name: event.target.value }))
                 }
+                readOnly
               />
               <Input
                 value={profile.email || profileEmail}
                 onChange={(event) =>
                   setProfile((current) => ({ ...current, email: event.target.value }))
                 }
+                  readOnly
               />
-              <div className="rounded-2xl border border-[var(--color-border)] px-4 py-3 text-sm">
-                <span className="text-[var(--color-muted)]">Role: </span>
-                <strong>{profileRoleLabel}</strong>
-              </div>
-              <Button type="submit">Update profile</Button>
             </form>
           </CardContent>
         </Card>
@@ -145,13 +196,7 @@ export default function SettingsPage() {
             <CardTitle>Security Settings</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            <Button variant="secondary">Change password</Button>
-            <div className="rounded-2xl border border-[var(--color-border)] px-4 py-3 text-sm">
-              <div className="flex items-center justify-between">
-                <span>Two-factor authentication</span>
-                <Badge variant="insufficient">Placeholder</Badge>
-              </div>
-            </div>
+            <ChangePasswordForm onMessage={setMessage} />
           </CardContent>
         </Card>
 
@@ -163,10 +208,19 @@ export default function SettingsPage() {
             <div className="rounded-2xl border border-[var(--color-border)] px-4 py-3 text-sm">
               <div className="flex items-center justify-between">
                 <span>Google Drive</span>
-                <Badge variant="active">Connected</Badge>
+                <Badge variant="partial">Not Connected</Badge>
               </div>
             </div>
-            <Button variant="secondary">Disconnect Google Drive</Button>
+            <Button
+              variant="secondary"
+              disabled
+              className="cursor-not-allowed opacity-60"
+            >
+              Connect Google Drive
+              <span className="ml-2 rounded-full bg-zinc-200 px-2 py-0.5 text-xs text-zinc-600">
+                Coming Soon
+              </span>
+            </Button>
           </CardContent>
         </Card>
       </section>
