@@ -101,15 +101,15 @@ export function SignupForm({ onSubmit, onGoogleAuth }: SignupFormProps) {
 
   return (
     <AuthCard>
-      <div className="mx-auto mb-8 grid size-24 place-items-center rounded-full border border-[rgba(37,99,235,0.16)] bg-[rgba(37,99,235,0.08)] text-[#2563EB]">
+      <div className="mx-auto mb-8 grid size-24 place-items-center rounded-full border border-[rgba(34,211,238,0.24)] bg-[rgba(34,211,238,0.08)] text-[#67E8F9] shadow-[0_0_34px_rgba(34,211,238,0.18)]">
         <ShieldCheck className="size-10" aria-hidden="true" />
       </div>
 
       <div className="text-center">
-        <h1 className="text-4xl font-bold tracking-[-0.04em] text-[#0B173D] md:text-5xl">
+        <h1 className="text-4xl font-bold tracking-normal text-[#F8FAFC] md:text-5xl">
           Create your account
         </h1>
-        <p className="mt-3 text-lg text-[#64748B]">
+        <p className="mt-3 text-lg text-[rgba(216,236,248,0.72)]">
           Enter your details to start your compliance workspace.
         </p>
       </div>
@@ -191,20 +191,20 @@ export function SignupForm({ onSubmit, onGoogleAuth }: SignupFormProps) {
           />
 
           <div className="space-y-1.5">
-            <label className="inline-flex cursor-pointer items-start gap-2.5 text-sm text-[#475569]">
+            <label className="inline-flex cursor-pointer items-start gap-2.5 text-sm text-[rgba(216,236,248,0.72)]">
               <input
                 type="checkbox"
                 checked={acceptTerms}
                 onChange={(event) => setAcceptTerms(event.target.checked)}
-                className="mt-0.5 size-4 rounded border border-[rgba(148,163,184,0.42)] text-[#2563EB] focus:ring-[#2563EB]"
+                className="mt-0.5 size-4 rounded border border-[rgba(186,215,247,0.26)] bg-[rgba(255,255,255,0.06)] text-[#22D3EE] focus:ring-[#22D3EE]"
               />
               <span>
                 I agree to the{" "}
-                <a href="#" className="font-medium text-[#2563EB] hover:text-[#1D4ED8]">
+                <a href="#" className="font-medium text-[#67E8F9] hover:text-[#A5F3FC]">
                   Terms of Service
                 </a>{" "}
                 and{" "}
-                <a href="#" className="font-medium text-[#2563EB] hover:text-[#1D4ED8]">
+                <a href="#" className="font-medium text-[#67E8F9] hover:text-[#A5F3FC]">
                   Privacy Policy
                 </a>
               </span>
@@ -218,7 +218,7 @@ export function SignupForm({ onSubmit, onGoogleAuth }: SignupFormProps) {
         <button
           type="submit"
           disabled={isBusy}
-          className="flex h-[58px] w-full items-center justify-center gap-2 rounded-2xl bg-[linear-gradient(135deg,#2563EB,#1D4ED8)] px-6 text-lg font-semibold text-white shadow-[0_16px_34px_rgba(37,99,235,0.28)] transition hover:-translate-y-0.5 hover:shadow-[0_20px_42px_rgba(37,99,235,0.34)] disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex h-[58px] w-full items-center justify-center gap-2 rounded-[16px] bg-[linear-gradient(135deg,#22D3EE,#2563EB)] px-6 text-lg font-bold text-[#020617] shadow-[0_16px_34px_rgba(34,211,238,0.22),inset_0_1px_0_rgba(255,255,255,0.22)] transition hover:-translate-y-0.5 hover:shadow-[0_20px_42px_rgba(34,211,238,0.28)] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isSubmitting === "credentials" ? (
             <>
@@ -234,10 +234,10 @@ export function SignupForm({ onSubmit, onGoogleAuth }: SignupFormProps) {
         </button>
       </form>
 
-      <div className="my-7 flex items-center gap-4 text-sm text-[#64748B]">
-        <span className="h-px flex-1 bg-[rgba(148,163,184,0.35)]" />
+      <div className="my-7 flex items-center gap-4 text-sm text-[rgba(216,236,248,0.62)]">
+        <span className="h-px flex-1 bg-[rgba(186,215,247,0.14)]" />
         <span>or continue with</span>
-        <span className="h-px flex-1 bg-[rgba(148,163,184,0.35)]" />
+        <span className="h-px flex-1 bg-[rgba(186,215,247,0.14)]" />
       </div>
 
       <GoogleAuthButton
@@ -246,9 +246,9 @@ export function SignupForm({ onSubmit, onGoogleAuth }: SignupFormProps) {
         disabled={isBusy}
       />
 
-      <p className="mt-7 text-center text-base text-[#64748B]">
+      <p className="mt-7 text-center text-base text-[rgba(216,236,248,0.72)]">
         Already have an account?{" "}
-        <Link href="/login" className="font-semibold text-[#2563EB] hover:text-[#1D4ED8]">
+        <Link href="/login" className="font-semibold text-[#67E8F9] hover:text-[#A5F3FC]">
           Sign in
         </Link>
       </p>

@@ -26,7 +26,7 @@ export function GoogleAuthButton({ label, onClick, disabled }: GoogleAuthButtonP
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        "flex h-14 w-full items-center justify-center gap-3 rounded-2xl border border-[rgba(148,163,184,0.30)] bg-[rgba(255,255,255,0.78)] px-5 text-base font-medium text-[#0F172A] shadow-[inset_0_1px_0_rgba(255,255,255,0.86)] transition hover:bg-white focus:outline-none focus:ring-4 focus:ring-[rgba(37,99,235,0.1)] disabled:cursor-not-allowed disabled:opacity-65"
+        "flex h-14 w-full items-center justify-center gap-3 rounded-[16px] border border-[rgba(186,215,247,0.14)] bg-[rgba(255,255,255,0.045)] px-5 text-base font-semibold text-[#D8ECF8] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition hover:border-[rgba(186,215,247,0.24)] hover:bg-[rgba(255,255,255,0.08)] hover:text-white focus:outline-none focus:ring-4 focus:ring-[rgba(34,211,238,0.10)] disabled:cursor-not-allowed disabled:opacity-65"
       )}
       aria-label={label}
     >

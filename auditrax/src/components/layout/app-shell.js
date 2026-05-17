@@ -204,7 +204,7 @@ export function AppShell({ children }) {
                   <p className="mt-2 text-sm font-semibold text-white">{organisation?.currentPlan ?? "Pro"}</p>
                   <p className="mt-2 text-xs text-[rgba(203,213,225,0.72)]">Renews on 24 May 2026</p>
                 </div>
-                <div className="flex flex-col gap-3">
+                {/* <div className="flex flex-col gap-3">
                   <div>
                     <div className="flex justify-between text-xs font-semibold text-[rgba(226,232,240,0.82)]"><span>Evidence Storage</span></div>
                     <ProgressBar value={48.7} className="mt-2 bg-white/10" />
@@ -215,13 +215,13 @@ export function AppShell({ children }) {
                     <ProgressBar value={60} className="mt-2 bg-white/10" />
                     <p className="mt-2 text-right text-xs font-semibold text-[rgba(226,232,240,0.82)]">6 / 10</p>
                   </div>
-                </div>
-                <Link href="/subscription">
+                </div> */}
+                {/* <Link href="/subscription">
                   <Button variant="secondary" size="sm" className="w-full border-white/10 bg-white/10 text-white hover:bg-white/15">
                     Manage Subscription
                     <ExternalIcon />
                   </Button>
-                </Link>
+                </Link> */}
               </div>
             )}
 

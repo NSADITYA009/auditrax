@@ -39,12 +39,12 @@ export function AuthInput({
 
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-semibold text-[#0F172A]">
+      <label htmlFor={id} className="block text-sm font-semibold text-[#E2E8F0]">
         {label}
       </label>
 
       <div className="relative">
-        <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-[#64748B]">
+        <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-[rgba(216,236,248,0.64)]">
           <Icon className="size-5" aria-hidden="true" />
         </span>
 
@@ -60,7 +60,7 @@ export function AuthInput({
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${id}-error` : undefined}
           className={cn(
-            "h-14 w-full rounded-2xl border border-[rgba(148,163,184,0.35)] bg-[rgba(255,255,255,0.7)] pl-12 pr-12 text-base text-[#0F172A] shadow-[inset_0_1px_0_rgba(255,255,255,0.72)] outline-none transition placeholder:text-[#94A3B8] focus:border-[rgba(37,99,235,0.65)] focus:ring-4 focus:ring-[rgba(37,99,235,0.10)] disabled:cursor-not-allowed disabled:opacity-70",
+            "h-14 w-full rounded-[16px] border border-[rgba(186,215,247,0.16)] bg-[rgba(255,255,255,0.06)] pl-12 pr-12 text-base text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] outline-none transition placeholder:text-[rgba(216,236,248,0.48)] focus:border-[rgba(34,211,238,0.48)] focus:bg-[rgba(255,255,255,0.08)] focus:ring-4 focus:ring-[rgba(34,211,238,0.10)] disabled:cursor-not-allowed disabled:opacity-70",
             !isPassword ? "pr-4" : ""
           )}
         />
@@ -71,7 +71,7 @@ export function AuthInput({
             onClick={onTogglePassword}
             aria-label={showPassword ? "Hide password" : "Show password"}
             disabled={disabled}
-            className="absolute inset-y-0 right-4 flex items-center text-[#64748B] transition hover:text-[#0F172A] disabled:cursor-not-allowed"
+            className="absolute inset-y-0 right-4 flex items-center text-[rgba(216,236,248,0.64)] transition hover:text-white disabled:cursor-not-allowed"
           >
             {showPassword ? <EyeOff className="size-5" aria-hidden="true" /> : <Eye className="size-5" aria-hidden="true" />}
           </button>
