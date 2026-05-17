@@ -7,7 +7,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "setup:api": "node setup-api-routes.js",
+    "test:e2e": "node e2e-test.js"
   },
   "dependencies": {
     "@auth/mongodb-adapter": "^3.11.2",

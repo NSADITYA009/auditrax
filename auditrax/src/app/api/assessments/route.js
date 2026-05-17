@@ -1,70 +1,68 @@
-import { NextResponse } from 'next/server';
-import { getAll } from '@/services/assessmentService';
+import { Assessment, Job } from '@/lib/models';
+import { requireApiUser } from '@/lib/requireApiUser';
+import { inngest } from '@/inngest/client';
+import ensureDb from '@/lib/db';
+import { randomUUID } from 'crypto';
 
-export async function GET() {
+export async function GET(request) {
   try {
-    const assessments = await getAll();
-    return NextResponse.json(assessments);
+    await ensureDb();
+    const { user, error } = await requireApiUser(request);
+    if (error) return error;
+
+    const items = await Assessment.find({ org_id: user.org_id })
+      .select('name status overall_score compliant_count partial_count non_compliant_count insufficient_count created_at completed_at')
+      .sort({ created_at: -1 })
+      .lean();
+    
+    return Response.json({ items, total: items.length });
   } catch (err) {
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    return Response.json({ error: err.message }, { status: 500 });
   }
 }
 
-// import ensureDb from '@/lib/db.js';
-// import { requireApiUser } from '@/lib/requireApiUser.js';
-// import { Assessment, Evaluation, IsoRequirement } from '@/lib/models.js';
+export async function POST(request) {
+  try {
+    await ensureDb();
+    const { user, error } = await requireApiUser(request);
+    if (error) return error;
 
-// export async function GET(request) {
-//   await ensureDb();
-//   const { user, error } = await requireApiUser(request);
-//   if (error) return error;
-//   const items = await Assessment.find({ org_id: user.org_id }).sort({ created_at: -1 }).lean();
-//   return Response.json({ items, total: items.length });
-// }
+    const body = await request.json().catch(() => ({}));
+    const name = body?.standard_name || `AI Audit ${new Date().toISOString().slice(0, 10)}`;
 
-// export async function POST(request) {
-//   await ensureDb();
-//   const { user, error } = await requireApiUser(request);
-//   if (error) return error;
+    const assessment = await Assessment.create({
+      org_id: user.org_id,
+      created_by: user.user_id,
+      name,
+      status: 'running',
+      compliant_count: 0,
+      partial_count: 0,
+      non_compliant_count: 0,
+      insufficient_count: 0,
+      overall_score: 0,
+    });
 
-//   try {
-//     const body = await request.json().catch(() => ({}));
-//     const name = body?.name || `ISO 27001 Assessment ${new Date().toISOString().slice(0, 10)}`;
-//     const requirementIds = Array.isArray(body?.requirement_ids) ? body.requirement_ids : null;
-//     const requirementFilter = requirementIds?.length ? { _id: { $in: requirementIds } } : {};
-//     const requirements = await IsoRequirement.find(requirementFilter).sort({ code: 1 }).lean();
+    const jobId = randomUUID();
 
-//     const assessment = await Assessment.create({ org_id: user.org_id, created_by: user.user_id, name, status: 'running' });
-//     const statuses = ['compliant', 'partial', 'non_compliant', 'insufficient_evidence'];
-//     const counts = { compliant: 0, partial: 0, non_compliant: 0, insufficient_evidence: 0 };
+    await Job.create({
+      jobId,
+      org_id: user.org_id,
+      assessment_id: assessment._id,
+      status: 'running',
+      progress: 0,
+      total: 0,
+    });
 
-//     const evaluations = requirements.map((requirement, index) => {
-//       const compliance = statuses[index % statuses.length];
-//       counts[compliance]++;
-//       return {
-//         assessment_id: assessment._id,
-//         requirement_id: requirement._id,
-//         compliance,
-//         confidence_score: compliance === 'insufficient_evidence' ? 0.35 : 0.75,
-//         rationale: `MVP mock result for ${requirement.code}.`,
-//         suggested_action: compliance === 'compliant' ? 'Maintain' : 'Upload stronger evidence',
-//       };
-//     });
+    await inngest.send({
+      name: 'assessment/run',
+      data: { jobId, assessmentId: assessment._id, orgId: user.org_id },
+    });
 
-//     if (evaluations.length) await Evaluation.insertMany(evaluations);
-
-//     const total = requirements.length || 1;
-//     assessment.status = 'completed';
-//     assessment.compliant_count = counts.compliant;
-//     assessment.partial_count = counts.partial;
-//     assessment.non_compliant_count = counts.non_compliant;
-//     assessment.insufficient_count = counts.insufficient_evidence;
-//     assessment.overall_score = Math.round(((counts.compliant + counts.partial * 0.5) / total) * 100);
-//     assessment.completed_at = new Date();
-//     await assessment.save();
-
-//     return Response.json({ message: 'Assessment created successfully', assessment }, { status: 201 });
-//   } catch (err) {
-//     return Response.json({ error: { message: err.message } }, { status: 500 });
-//   }
-// }
+    return Response.json(
+      { assessment, jobId, assessmentId: assessment._id },
+      { status: 201 }
+    );
+  } catch (err) {
+    return Response.json({ error: { message: err.message } }, { status: 500 });
+  }
+}

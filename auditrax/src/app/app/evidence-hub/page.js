@@ -37,32 +37,28 @@ import {
   syncEvidenceSource,
 } from "@/lib/services";
 
-const evidenceSummaryMetrics = [
-  { label: "Total files", value: 152, icon: Files, variant: "blue" },
-  { label: "Indexed", value: 128, icon: CheckCircle2, variant: "green" },
-  { label: "Linked", value: 112, icon: Link2, variant: "blue" },
-  { label: "Unlinked", value: 16, icon: Unlink2, variant: "amber" },
-  { label: "Processing", value: 8, icon: LoaderCircle, variant: "neutral" },
-  { label: "Failed", value: 2, icon: AlertCircle, variant: "red" },
-];
+function computeEvidenceSummaryMetrics(items) {
+  const total = items.length;
+  const indexed = items.filter((d) => d.status === "ready").length;
+  const processing = items.filter((d) => d.status === "processing" || d.status === "pending").length;
+  const failed = items.filter((d) => d.status === "failed").length;
+
+
+  return [
+    { label: "Total files", value: total, icon: Files, variant: "blue" },
+    { label: "Indexed", value: indexed, icon: CheckCircle2, variant: "green" },
+    { label: "Processing", value: processing, icon: LoaderCircle, variant: "neutral" },
+    { label: "Failed", value: failed, icon: AlertCircle, variant: "red" },
+  ];
+}
 
 const filterOptions = {
   type: ["all", "pdf", "docx", "xlsx", "csv", "png", "jpg"],
   status: ["all", "indexed", "processing", "failed"],
-  linked: ["all", "linked", "unlinked"],
   source: ["all", "manual upload", "google drive"],
-  uploadedBy: ["all", "kasra", "admin"],
+  uploadedBy: ["all"],
   date: ["all", "today", "yesterday", "older"],
 };
-
-const controlOptions = [
-  { value: "", label: "No linked control" },
-  { value: "information-security-policies", label: "A.5.1 Information Security Policies" },
-  { value: "logging", label: "A.8.15 Logging" },
-  { value: "awareness-training", label: "A.6.3 Awareness, Education, and Training" },
-  { value: "cryptography", label: "A.8.24 Use of Cryptography" },
-  { value: "cloud-services", label: "A.5.23 Cloud Services" },
-];
 
 const detailCardClass =
   "rounded-[22px] border-[rgba(148,163,184,0.34)] bg-[rgba(255,255,255,0.82)] shadow-[0_14px_32px_rgba(15,23,42,0.08)] backdrop-blur-[20px]";
@@ -102,6 +98,8 @@ function getFileTypeInfo(item) {
 function statusVariant(status) {
   if (status === "indexed") return "indexed";
   if (status === "processing") return "processing";
+  if (status === "pending") return "processing";
+  if (status === "ready") return "indexed";
   if (status === "failed") return "failed";
   return "insufficient";
 }
@@ -131,11 +129,11 @@ export default function EvidenceHubPage() {
   const [isUploadFocused, setIsUploadFocused] = useState(false);
   const [isUploadingQueue, setIsUploadingQueue] = useState(false);
   const [uploadQueue, setUploadQueue] = useState([]);
+  const [files, setFiles] = useState({});
   const [filters, setFilters] = useState({
     search: "",
     type: "all",
     status: "all",
-    linked: "all",
     source: "all",
     uploadedBy: "all",
     date: "all",
@@ -145,14 +143,45 @@ export default function EvidenceHubPage() {
   const uploadCardRef = useRef(null);
   const uploadDropzoneRef = useRef(null);
 
-  useEffect(() => {
-    Promise.all([listEvidenceSources(), listEvidenceItems()]).then(
-      ([sourceResult, evidenceResult]) => {
-        setSources(sourceResult);
-        setEvidence(evidenceResult);
-        setLoading(false);
+  async function fetchDocuments() {
+    try {
+      const response = await fetch('/api/documents');
+      if (!response.ok) {
+        throw new Error(`Failed to fetch documents: ${response.statusText}`);
       }
-    );
+      const data = await response.json();
+      const items = data.items || [];
+      
+      // Transform MongoDB documents to match frontend expectations
+      const transformed = items.map((doc) => ({
+        id: doc._id || doc.id,
+        name: doc.file_name,
+        type: "Document",
+        source: doc.source_id ? "Manual Upload" : "Google Drive",
+        status: doc.status || "pending",
+        uploadedBy: "User",
+        updated: doc.created_at ? new Date(doc.created_at).toLocaleString() : "Just now",
+        linkedControlIds: doc.linkedControlIds || [],
+        matchedSection: "Document indexed",
+        confidence: doc.status === "ready" ? 85 : 0,
+        extractedText: doc.status === "ready" ? "Document processed" : "Indexing in progress",
+      }));
+      
+      setEvidence(transformed);
+    } catch (err) {
+      console.error('Failed to fetch documents:', err);
+    }
+  }
+
+  useEffect(() => {
+    Promise.all([listEvidenceSources(), fetchDocuments()]).then(() => {
+      setLoading(false);
+    });
+  }, []);
+
+  useEffect(() => {
+    const interval = setInterval(fetchDocuments, 5000);
+    return () => clearInterval(interval);
   }, []);
 
   const googleDrive =
@@ -163,6 +192,10 @@ export default function EvidenceHubPage() {
       lastSynced: "2 hours ago",
       filesIndexed: 128,
     };
+
+  useEffect(() => {
+    listEvidenceSources().then(setSources);
+  }, []);
 
   const filteredEvidence = useMemo(
     () =>
@@ -235,21 +268,27 @@ export default function EvidenceHubPage() {
   }
 
   function queueFiles(fileList) {
-    const files = Array.from(fileList ?? []);
-    if (!files.length) return;
+    const fileArray = Array.from(fileList ?? []);
+    if (!fileArray.length) return;
 
-    const queued = files.map((file, index) => ({
-      id: `queue-${Date.now()}-${index}`,
-      name: file.name,
-      type: getFileTypeInfo({ name: file.name, type: "Document" }).label,
-      size: file.size,
-      controlId: "",
-      progress: 0,
-    }));
+    const newFiles = {};
+    const queued = fileArray.map((file, index) => {
+      const queueId = `queue-${Date.now()}-${index}`;
+      newFiles[queueId] = file;
+      return {
+        id: queueId,
+        name: file.name,
+        type: getFileTypeInfo({ name: file.name, type: "Document" }).label,
+        size: file.size,
+        controlId: "",
+        progress: 0,
+      };
+    });
 
+    setFiles((current) => ({ ...current, ...newFiles }));
     setUploadQueue((current) => [...current, ...queued]);
     setMessage(
-      `${files.length} file${files.length > 1 ? "s" : ""} added to upload queue.`
+      `${fileArray.length} file${fileArray.length > 1 ? "s" : ""} added to upload queue.`
     );
   }
 
@@ -278,26 +317,63 @@ export default function EvidenceHubPage() {
     setIsUploadingQueue(true);
     setMessage("Uploading evidence files...");
 
-    const createdItems = [];
+    const uploadedDocs = [];
 
     for (const queued of uploadQueue) {
-      await animateQueueProgress(queued.id);
+      try {
+        const file = files[queued.id];
+        if (!file) {
+          console.error(`File not found for queue item ${queued.id}`);
+          continue;
+        }
 
-      const created = await addEvidenceItem({
-        name: queued.name,
-        linkedControlIds: queued.controlId ? [queued.controlId] : [],
-        description: `Uploaded from Evidence Hub queue (${formatBytes(queued.size)}).`,
-      });
+        const fileExtension = queued.name.split('.').pop().toLowerCase();
+        const fileTypeMap = {
+          pdf: 'pdf',
+          docx: 'docx',
+          doc: 'docx',
+          txt: 'txt',
+        };
+        const fileType = fileTypeMap[fileExtension] || 'txt';
 
-      createdItems.push(created);
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('file_name', queued.name);
+        formData.append('file_type', fileType);
+
+        const response = await fetch('/api/documents', {
+          method: 'POST',
+          body: formData,
+        });
+
+        if (!response.ok) {
+          throw new Error(`Upload failed: ${response.statusText}`);
+        }
+
+        const data = await response.json();
+        uploadedDocs.push(data.document);
+
+        setUploadQueue((current) =>
+          current.map((item) =>
+            item.id === queued.id ? { ...item, progress: 100 } : item
+          )
+        );
+      } catch (err) {
+        console.error(`Error uploading ${queued.name}:`, err);
+        setMessage(`Error uploading ${queued.name}: ${err.message}`);
+      }
     }
 
-    setEvidence((current) => [...createdItems, ...current]);
+    await fetchDocuments();
     setUploadQueue([]);
+    setFiles({});
     setIsUploadingQueue(false);
-    setMessage(
-      `${createdItems.length} file${createdItems.length > 1 ? "s" : ""} uploaded and queued for indexing.`
-    );
+
+    if (uploadedDocs.length > 0) {
+      setMessage(
+        `${uploadedDocs.length} file${uploadedDocs.length > 1 ? "s" : ""} uploaded successfully and queued for processing.`
+      );
+    }
   }
 
   function updateQueuedControl(queueId, controlId) {
@@ -334,15 +410,10 @@ export default function EvidenceHubPage() {
       />
 
       <PageStatsCard
-        metrics={evidenceSummaryMetrics}
-        contextItems={[
-          { label: "Evidence health", value: "Good" },
-          { label: "Last synced", value: "2 hours ago" },
-          { label: "Linked coverage", value: "74%" },
-        ]}
+        metrics={computeEvidenceSummaryMetrics(evidence)}
       />
 
-      <PageActionBar
+      {/* <PageActionBar
         leftActions={
           <>
             <Button onClick={focusUploadArea}>Upload Evidence</Button>
@@ -355,7 +426,7 @@ export default function EvidenceHubPage() {
             </Button>
           </>
         }
-      />
+      /> */}
 
       {message ? (
         <p className="mb-4 rounded-[var(--radius-sm)] border border-[rgba(37,99,235,0.22)] bg-white/64 px-4 py-3 text-sm text-[var(--color-accent)] shadow-sm backdrop-blur-xl">
@@ -478,30 +549,7 @@ export default function EvidenceHubPage() {
                       </button>
                     </div>
 
-                    <div className="mt-3 grid gap-2 md:grid-cols-[1fr_auto] md:items-center">
-                      <select
-                        value={file.controlId}
-                        onChange={(event) => updateQueuedControl(file.id, event.target.value)}
-                        className="h-9 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white/80 px-2 text-xs shadow-sm"
-                      >
-                        {controlOptions.map((option) => (
-                          <option key={option.value} value={option.value}>
-                            {option.label}
-                          </option>
-                        ))}
-                      </select>
-
-                      <span className="text-xs font-semibold text-[var(--color-muted)]">
-                        {file.progress}%
-                      </span>
-                    </div>
-
-                    <div className="mt-2 h-2 overflow-hidden rounded-full bg-[rgba(226,232,240,0.9)]">
-                      <div
-                        className="h-full rounded-full bg-[var(--color-accent)] transition-all duration-150"
-                        style={{ width: `${file.progress}%` }}
-                      />
-                    </div>
+                    
                   </article>
                 ))}
 
@@ -524,14 +572,10 @@ export default function EvidenceHubPage() {
         </Card>
         </div>
 
-        <Card className={detailCardClass}>
-          <CardHeader>
-            <CardTitle>Connected Sources</CardTitle>
-            <CardDescription>
-              Sync and import files from your connected sources.
-            </CardDescription>
-          </CardHeader>
+<Card className={detailCardClass + " filter blur-[2px] opacity-70 pointer-events-none"}>
+          
           <CardContent>
+
             <article className="rounded-[16px] border border-[rgba(148,163,184,0.24)] bg-white/68 p-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex min-w-0 items-start gap-3">
@@ -634,13 +678,6 @@ export default function EvidenceHubPage() {
             />
 
             <Select
-              value={filters.linked}
-              onChange={(event) => setFilter("linked", event.target.value)}
-              options={filterOptions.linked}
-              labelMap={{ all: "Linked / unlinked" }}
-            />
-
-            <Select
               value={filters.uploadedBy}
               onChange={(event) => setFilter("uploadedBy", event.target.value)}
               options={filterOptions.uploadedBy}
@@ -685,7 +722,6 @@ export default function EvidenceHubPage() {
             columns={[
               "File Name",
               "Type",
-              "Linked Controls",
               "Source",
               "Status",
               "Uploaded By",
@@ -696,7 +732,6 @@ export default function EvidenceHubPage() {
             renderRow={(item) => {
               const typeInfo = getFileTypeInfo(item);
               const TypeIcon = typeInfo.icon;
-              const linkedCount = item.linkedControlIds.length;
 
               return (
                 <tr key={item.id} className="border-b border-[var(--color-border)] last:border-b-0">
@@ -707,7 +742,7 @@ export default function EvidenceHubPage() {
                     </div>
                   </td>
                   <td className="px-4 py-3 text-sm text-[var(--color-muted)]">{typeInfo.label}</td>
-                  <td className="px-4 py-3 text-sm">{linkedCount}</td>
+                  
                   <td className="px-4 py-3 text-sm text-[var(--color-muted)]">{item.source}</td>
                   <td className="px-4 py-3">
                     <Badge variant={statusVariant(item.status)} />
@@ -722,7 +757,6 @@ export default function EvidenceHubPage() {
                         </Button>
                       ) : item.linkedControlIds.length === 0 ? (
                         <Link href="/app/assessments?selectControl=true">
-                          <Button size="sm">Link</Button>
                         </Link>
                       ) : (
                         <Link href={`/app/evidence-hub/${item.id}`}>
@@ -739,9 +773,6 @@ export default function EvidenceHubPage() {
                         <div className="absolute right-0 z-10 mt-2 grid w-44 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white/96 p-1 text-sm shadow-[0_14px_26px_rgba(15,23,42,0.12)]">
                           <Link href={`/app/evidence-hub/${item.id}`} className="rounded px-2 py-1.5 hover:bg-slate-100">
                             Open Evidence Detail
-                          </Link>
-                          <Link href="/app/assessments?selectControl=true" className="rounded px-2 py-1.5 hover:bg-slate-100">
-                            Link to Control
                           </Link>
                           <button
                             type="button"

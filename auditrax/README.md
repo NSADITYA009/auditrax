@@ -1,8 +1,36 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
-## Getting Started
+## 🚀 Backend API Integration Status
 
-First, run the development server:
+**Current Phase**: Organisation Management & Document Upload (25% Complete - 4/16 tasks done)
+
+### ⚡ Quick Start (5 minutes)
+```bash
+npm run setup:api              # Create API routes
+npm run dev                    # Start dev server
+# Visit http://localhost:3000/onboarding
+```
+
+### 📚 Documentation
+- **[START HERE: DOCUMENTATION_INDEX.md](./DOCUMENTATION_INDEX.md)** - Complete index & guide
+- [EXECUTIVE_SUMMARY.md](./EXECUTIVE_SUMMARY.md) - High-level overview
+- [QUICK_START.md](./QUICK_START.md) - 5-minute setup
+- [INTEGRATION_GUIDE.md](./INTEGRATION_GUIDE.md) - API reference
+- [ONBOARDING_CODE_REPLACEMENT.md](./ONBOARDING_CODE_REPLACEMENT.md) - Exact code to copy
+- [IMPLEMENTATION_CHECKLIST.md](./IMPLEMENTATION_CHECKLIST.md) - All tasks detailed
+- [PROJECT_STATUS.md](./PROJECT_STATUS.md) - Progress metrics
+
+### ✅ What's Completed
+- Organisation APIs (create, join with invite code)
+- Services layer updated to call real APIs
+- MongoDB models enhanced
+- Complete setup automation
+
+### 🎯 Next Steps
+1. Run `npm run setup:api`
+2. Update `src/app/onboarding/page.js` (use code from ONBOARDING_CODE_REPLACEMENT.md)
+3. Test organisation creation and joining
+4. Proceed to Phase 2: Evidence Hub
 
 ```bash
 npm run dev
