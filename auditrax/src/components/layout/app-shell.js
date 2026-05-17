@@ -21,12 +21,13 @@ const navItems = [
   { href: "/app/dashboard", label: "Overview", icon: DashboardIcon },
   { href: "/app/assessments", label: "Assessments", icon: ClipboardIcon },
   { href: "/app/evidence-hub", label: "Evidence Hub", icon: FolderIcon },
-  { href: "/app/standards", label: "Standards", icon: ShieldIcon },
-  { href: "/app/reports", label: "Reports", icon: ChartIcon },
   { href: "/app/organisation", label: "Organisation", icon: UsersIcon },
-  { href: "/app/contact", label: "Support", icon: MailIcon },
+  { href: "/app/standards", label: "Standards", icon: ShieldIcon, locked: true },
+  { href: "/app/reports", label: "Reports", icon: ChartIcon, locked: true },
+  { href: "/app/contact", label: "Support", icon: MailIcon, locked: true  },
   { href: "/app/settings", label: "Settings", icon: SettingsIcon },
 ];
+
 
 const topNavItems = [
   { href: "/app/dashboard", label: "Dashboard" },
@@ -382,6 +383,45 @@ function SidebarToggleButton({ collapsed, onToggle }) {
 
 function SidebarLink({ item, active, hovered, onHover, collapsed }) {
   const Icon = item.icon;
+  const isLocked = item.locked;
+
+  if (isLocked) {
+    return (
+      <div
+        role="button"
+        tabIndex={-1}
+        aria-label={`${item.label} (Locked)`}
+        title={collapsed ? item.label : undefined}
+        onMouseEnter={() => onHover(null)}
+        onMouseLeave={() => onHover(null)}
+        className={cn(
+          "group relative flex rounded-xl border text-sm font-medium transition-colors",
+          collapsed ? "mx-auto h-11 w-11 items-center justify-center px-0 py-0" : "items-center gap-3 px-4 py-3",
+          "border-white/10 text-[rgba(148,163,184,0.7)] cursor-not-allowed bg-white/0"
+        )}
+      >
+        <span className="absolute inset-0 rounded-xl bg-[rgba(148,163,184,0.10)]" />
+
+        <div className="relative z-10 flex items-center gap-2">
+          <Icon className="h-4 w-4 shrink-0 text-[rgba(148,163,184,0.75)]" />
+          {!collapsed ? (
+            <span className="whitespace-nowrap">{item.label}</span>
+          ) : null}
+        </div>
+
+        {!collapsed ? (
+          <span className="relative z-10 ml-auto inline-flex items-center gap-1 rounded-full border border-[rgba(148,163,184,0.22)] bg-[rgba(148,163,184,0.10)] px-2 py-0.5 text-[10px] font-semibold text-[rgba(148,163,184,0.9)]">
+            <span aria-hidden="true">🔒</span> Locked
+          </span>
+        ) : (
+          <span className="pointer-events-none absolute left-[calc(100%+12px)] top-1/2 z-30 -translate-y-1/2 whitespace-nowrap rounded-md border border-[rgba(148,163,184,0.24)] bg-[rgba(6,17,31,0.94)] px-2 py-1 text-xs font-medium text-white opacity-0 shadow-[0_12px_30px_rgba(2,6,23,0.35)] transition-opacity duration-150 group-hover:opacity-100">
+            🔒 {item.label} (Locked)
+          </span>
+        )}
+      </div>
+    );
+  }
+
   return (
     <Link
       href={item.href}
@@ -421,6 +461,7 @@ function SidebarLink({ item, active, hovered, onHover, collapsed }) {
     </Link>
   );
 }
+
 
 function MobileSidebarDrawer({ open, onClose, pathname, organisation, logout }) {
   return (
@@ -465,6 +506,29 @@ function MobileSidebarDrawer({ open, onClose, pathname, organisation, logout }) 
               {navItems.map((item) => {
                 const Icon = item.icon;
                 const active = isActive(pathname, item.href);
+                if (item.locked) {
+                  return (
+                    <div
+                      key={item.href}
+                      role="button"
+                      tabIndex={-1}
+                      aria-label={`${item.label} (Locked)`}
+                      className={cn(
+                        "group relative flex items-center gap-3 rounded-xl border px-4 py-3 text-sm font-medium transition-colors",
+                        active ? "border-white/15 bg-[rgba(37,99,235,0.85)] text-white shadow-sm" : "border-white/10 bg-white/[0.02] text-[rgba(148,163,184,0.85)]",
+                        "cursor-not-allowed"
+                      )}
+                      title={item.label}
+                    >
+                      <Icon className={cn("h-4 w-4 shrink-0", "text-[rgba(148,163,184,0.85)]")} />
+                      <span className="min-w-0 truncate">{item.label}</span>
+                      <span className="ml-auto inline-flex items-center gap-1 rounded-full border border-[rgba(148,163,184,0.22)] bg-[rgba(148,163,184,0.10)] px-2 py-0.5 text-[10px] font-semibold text-[rgba(148,163,184,0.95)]">
+                        🔒 Locked
+                      </span>
+                    </div>
+                  );
+                }
+
                 return (
                   <Link
                     key={item.href}
