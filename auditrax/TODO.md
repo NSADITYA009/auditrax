@@ -1,0 +1,4 @@
+- [x] Lock sidebar items “Standards” and “Reports” (desktop + mobile)
+- [x] Make them unclickable (no navigation) and visually indicate locked state
+- [x] Ensure hover/active styles don’t imply they’re clickable
+- [x] Smoke-test: run Next dev server and verify sidebar behavior
