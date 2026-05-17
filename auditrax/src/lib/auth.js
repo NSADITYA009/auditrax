@@ -1,12 +1,25 @@
-import bcrypt from "bcryptjs";
+import GoogleProvider from "next-auth/providers/google";
+import { MongoDBAdapter } from "@auth/mongodb-adapter";
+import clientPromise from "./mongodb";
 
-// Hash password
-export async function hashPassword(password) {
-  const salt = await bcrypt.genSalt(10);
-  return bcrypt.hash(password, salt);
-}
+export const authOptions = {
+  adapter: MongoDBAdapter(clientPromise),
 
-// Verify password
-export async function verifyPassword(password, hash) {
-  return bcrypt.compare(password, hash);
-}
+  providers: [
+    GoogleProvider({
+      clientId: process.env.GOOGLE_CLIENT_ID,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+    }),
+  ],
+
+  pages: {
+    signIn: "/auth/signin",
+    error: "/auth/error",
+  },
+
+  session: {
+    strategy: "jwt",
+  },
+
+  secret: process.env.NEXTAUTH_SECRET,
+};

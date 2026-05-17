@@ -12,6 +12,12 @@
     "noEmit": true,
     "incremental": true,
     "module": "esnext",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    },
     "esModuleInterop": true,
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
@@ -22,21 +28,19 @@
         "name": "next"
       }
     ],
-    "paths": {
-      "@/*": [
-        "./src/*"
-      ]
-    }
+    "strictNullChecks": true
   },
   "include": [
     "next-env.d.ts",
-    "**/*.ts",
     ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
     "**/*.js",
     "**/*.jsx",
-    ".next/dev/types/**/*.ts",
-    "**/*.tsx", 
-  "middleware.js"  ],
+    "**/*.mts",
+    "**/*.ts",
+    "**/*.tsx",
+    "proxy.js"
+  ],
   "exclude": [
     "node_modules"
   ]

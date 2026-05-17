@@ -1,8 +1,9 @@
 "use client";
 
+import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 
-export default function ErrorPage() {
+function ErrorContent() {
   const params = useSearchParams();
   const error = params.get("error");
 
@@ -11,5 +12,13 @@ export default function ErrorPage() {
       <h1>Authentication Error</h1>
       <p>{error}</p>
     </div>
+  );
+}
+
+export default function ErrorPage() {
+  return (
+    <Suspense fallback={<div>Authentication Error</div>}>
+      <ErrorContent />
+    </Suspense>
   );
 }
