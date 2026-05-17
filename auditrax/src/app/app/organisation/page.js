@@ -302,7 +302,7 @@ export default function OrganisationPage() {
                 />
               </div>
 
-              <div>
+              {/* <div>
                 <label className="mb-1.5 block text-xs font-semibold text-[var(--color-label)]">Industry</label>
                 <Input
                   value={draft.industry}
@@ -318,7 +318,7 @@ export default function OrganisationPage() {
                   onChange={(event) => setDraft((current) => ({ ...current, region: event.target.value }))}
                   placeholder="Australia"
                 />
-              </div>
+              </div> */}
 
               {/* <div>
                 <label className="mb-1.5 block text-xs font-semibold text-[var(--color-label)]">Company size</label>

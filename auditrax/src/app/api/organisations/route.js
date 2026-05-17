@@ -17,17 +17,11 @@ export async function POST(request) {
     const { name, industry, size, region } = body;
 
     if (!name) return Response.json({ error: { message: 'name is required' } }, { status: 400 });
-    if (!industry) return Response.json({ error: { message: 'industry is required' } }, { status: 400 });
-    if (!size) return Response.json({ error: { message: 'size is required' } }, { status: 400 });
-    if (!region) return Response.json({ error: { message: 'region is required' } }, { status: 400 });
 
     const inviteCode = generateInviteCode();
 
     const organization = await Organization.create({
       name,
-      industry,
-      size,
-      region,
       invite_code: inviteCode,
       created_by: user.id,
     });
