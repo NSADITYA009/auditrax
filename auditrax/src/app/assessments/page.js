@@ -1,5 +1,7 @@
+import { redirect } from "next/navigation";
 
-
-export default function Assessments() {
-  return <div>Assessments</div>
+export default function AssessmentsRedirectPage() {
+  redirect("/app/assessments");
 }
+
+

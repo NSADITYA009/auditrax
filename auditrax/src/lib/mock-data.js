@@ -1,0 +1,185 @@
+export const currentUser = {
+  id: "user_01",
+  name: "Kasra Admin",
+  email: "kasra@auditsandbox.com",
+  role: "admin",
+};
+
+export const organisation = {
+  id: "org_01",
+  name: "Audit Sandbox",
+  industry: "B2B SaaS",
+  region: "Australia",
+  companySize: "51-200",
+  createdAt: "2026-01-18",
+  framework: "ISO/IEC 27001:2022",
+  currentCycle: "Q2 2026 ISO review",
+  lastAudit: "10 May 2026, 02:30 PM",
+  auditStatus: "In progress",
+  evidenceSources: "Google Drive + Manual Uploads",
+  readinessLevel: "Moderate",
+  currentPlan: "Pro",
+  renewalDate: "18 June 2026",
+  storageUsed: 68,
+  usersUsed: 7,
+  usersLimit: 12,
+};
+
+export const organisationMembers = [
+  { id: "user_01", name: "Kasra Admin", email: "kasra@auditsandbox.com", role: "Owner", status: "Active" },
+  { id: "user_02", name: "Mina Auditor", email: "mina@auditsandbox.com", role: "Auditor", status: "Active" },
+  { id: "user_03", name: "Leo Viewer", email: "leo@auditsandbox.com", role: "Viewer", status: "Invited" },
+];
+
+export const standards = [
+  { id: "iso-27001", name: "ISO/IEC 27001:2022", type: "built-in", description: "Information security management controls for policy, people, physical, and technological safeguards.", categories: 4, controlCount: 93, status: "Active" },
+  { id: "soc-2", name: "SOC 2", type: "built-in", description: "Trust services criteria for security, availability, processing integrity, confidentiality, and privacy.", categories: 5, controlCount: 64, status: "Not configured" },
+  { id: "gdpr", name: "GDPR", type: "built-in", description: "Data privacy and processing requirements for organisations handling EU personal data.", categories: 7, controlCount: 47, status: "Not configured" },
+  { id: "custom-standards", name: "Custom Standards", type: "custom-library", description: "Customer questionnaires, internal baselines, and contract-specific requirements.", categories: 0, controlCount: 0, status: "Ready to configure" },
+];
+
+export const assessments = [
+  {
+    id: "asmt_001",
+    controlId: "information-security-policies",
+    code: "A.5.1",
+    title: "Information Security Policies",
+    fullTitle: "A.5.1 Information Security Policies",
+    category: "Organisational",
+    status: "compliant",
+    evidenceCount: 3,
+    confidence: 96,
+    confidenceLabel: "96%",
+    lastEvaluated: "2026-05-10",
+    risk: "Low",
+    owner: "Security Lead",
+    aiSummary: "Security policy documentation is approved, current, and mapped to control expectations. Evidence confirms leadership approval and annual review cadence.",
+    findings: [{ title: "Policy lifecycle confirmed", severity: "Low", detail: "Policy approval and review history are visible in the evidence set.", evidence: "Access Control Policy.pdf" }],
+    missingEvidence: ["Next annual attestation record when available"],
+    suggestions: ["Schedule an annual policy attestation check.", "Keep review minutes linked to this control."],
+    auditTrail: ["2026-05-10: Marked compliant", "2026-05-03: Policy evidence uploaded"],
+    evidenceIds: ["access-control-policy", "security-policy-v4", "policy-review-minutes"],
+  },
+  {
+    id: "asmt_002",
+    controlId: "logging",
+    code: "A.8.15",
+    title: "Logging",
+    fullTitle: "A.8.15 Logging",
+    category: "Technological",
+    status: "compliant",
+    evidenceCount: 2,
+    confidence: 91,
+    confidenceLabel: "91%",
+    lastEvaluated: "2026-05-09",
+    risk: "Low",
+    owner: "Platform Team",
+    aiSummary: "Logging policy and SIEM retention evidence show that critical events are collected, retained, and reviewed.",
+    findings: [{ title: "Retention evidence present", severity: "Low", detail: "SIEM retention is documented and aligned with policy.", evidence: "Logging policy" }],
+    missingEvidence: ["Current production SIEM screenshot for the next cycle"],
+    suggestions: ["Attach a current SIEM dashboard snapshot.", "Review alert ownership quarterly."],
+    auditTrail: ["2026-05-09: Marked compliant", "2026-05-06: Logging architecture indexed"],
+    evidenceIds: ["logging-policy", "siem-retention"],
+  },
+  {
+    id: "asmt_003",
+    controlId: "awareness-training",
+    code: "A.6.3",
+    title: "Awareness, Education, and Training",
+    fullTitle: "A.6.3 Awareness, Education, and Training",
+    category: "People",
+    status: "partial",
+    evidenceCount: 1,
+    confidence: 78,
+    confidenceLabel: "78%",
+    lastEvaluated: "2026-05-08",
+    risk: "Medium",
+    owner: "People Ops",
+    aiSummary: "Training records exist for employees, but contractor completion evidence is not yet available.",
+    findings: [{ title: "Contractor training gap", severity: "Medium", detail: "No record confirms contractor security awareness completion for the current cycle.", evidence: "Annual Security Awareness Completion.xlsx" }],
+    missingEvidence: ["Contractor onboarding completion records", "Quarterly refresher attendance export"],
+    suggestions: ["Collect contractor onboarding records.", "Add quarterly refresher evidence to the knowledge base."],
+    auditTrail: ["2026-05-08: Partial status assigned", "2026-05-04: Training spreadsheet indexed"],
+    evidenceIds: ["training-completion"],
+  },
+  {
+    id: "asmt_004",
+    controlId: "cryptography",
+    code: "A.8.24",
+    title: "Use of Cryptography",
+    fullTitle: "A.8.24 Use of Cryptography",
+    category: "Technological",
+    status: "partial",
+    evidenceCount: 1,
+    confidence: 73,
+    confidenceLabel: "73%",
+    lastEvaluated: "2026-05-07",
+    risk: "Medium",
+    owner: "Engineering",
+    aiSummary: "Encryption standards are documented, but key rotation evidence from legacy systems is incomplete.",
+    findings: [{ title: "Legacy key rotation evidence missing", severity: "Medium", detail: "Rotation records were found for cloud services, but not for legacy databases.", evidence: "Encryption Key Rotation Checklist.csv" }],
+    missingEvidence: ["Legacy database key rotation logs", "Exception approval for unsupported services"],
+    suggestions: ["Add key rotation logs from legacy services.", "Document exception approvals for unsupported services."],
+    auditTrail: ["2026-05-07: Partial status assigned", "2026-05-02: Key rotation checklist uploaded"],
+    evidenceIds: ["key-rotation"],
+  },
+  {
+    id: "asmt_005",
+    controlId: "cloud-services",
+    code: "A.5.23",
+    title: "Information Security for Cloud Services",
+    fullTitle: "A.5.23 Information Security for Cloud Services",
+    category: "Organisational",
+    status: "missing_evidence",
+    evidenceCount: 0,
+    confidence: 42,
+    confidenceLabel: "Low",
+    lastEvaluated: "Not evaluated",
+    risk: "High",
+    owner: "Security Lead",
+    aiSummary: "Auditrax cannot confirm cloud service security requirements because no supplier register or cloud assessment evidence is linked.",
+    findings: [{ title: "Missing cloud supplier evidence", severity: "High", detail: "No linked evidence confirms cloud supplier risk review or security requirements.", evidence: "None linked" }],
+    missingEvidence: ["Cloud supplier register", "Cloud service risk assessment", "Supplier security requirements"],
+    suggestions: ["Upload supplier register evidence.", "Link cloud service review records.", "Re-evaluate after evidence is indexed."],
+    auditTrail: ["2026-05-10: Evidence gap detected"],
+    evidenceIds: [],
+  },
+];
+
+export const evidenceItems = [
+  { id: "access-control-policy", name: "Access Control Policy.pdf", type: "Policy", source: "Manual Upload", status: "indexed", uploadedBy: "Kasra", updated: "Today", linkedControlIds: ["information-security-policies"], matchedSection: "Authentication Requirements", confidence: 82, extractedText: "Access to critical systems must be restricted to authorised users. Privileged accounts require documented approval and periodic review." },
+  { id: "security-policy-v4", name: "Information Security Policy v4.pdf", type: "Policy", source: "Google Drive", status: "indexed", uploadedBy: "Admin", updated: "Today", linkedControlIds: ["information-security-policies"], matchedSection: "Policy Governance", confidence: 96, extractedText: "The information security policy is approved by leadership and reviewed at least annually." },
+  { id: "policy-review-minutes", name: "Policy Review Minutes.docx", type: "Document", source: "Manual Upload", status: "indexed", uploadedBy: "Kasra", updated: "Yesterday", linkedControlIds: ["information-security-policies"], matchedSection: "Approval Record", confidence: 88, extractedText: "The review committee approved the updated information security policy for the Q2 cycle." },
+  { id: "logging-policy", name: "Logging policy", type: "Policy", source: "Google Drive", status: "indexed", uploadedBy: "Admin", updated: "Yesterday", linkedControlIds: ["logging"], matchedSection: "Event Logging", confidence: 91, extractedText: "Application, infrastructure, and administrative events are retained in the central SIEM." },
+  { id: "siem-retention", name: "SIEM Retention Evidence.png", type: "Image", source: "Google Drive", status: "indexed", uploadedBy: "Admin", updated: "Today", linkedControlIds: ["logging"], matchedSection: "Retention Screenshot", confidence: 87, extractedText: "Screenshot confirms 365-day retention policy for critical events." },
+  { id: "training-completion", name: "Annual Security Awareness Completion.xlsx", type: "Spreadsheet", source: "Manual Upload", status: "indexed", uploadedBy: "Kasra", updated: "2026-05-08", linkedControlIds: ["awareness-training"], matchedSection: "Employee Completion", confidence: 78, extractedText: "Employee training completion is above 95 percent. Contractor records are not included." },
+  { id: "key-rotation", name: "Encryption Key Rotation Checklist.csv", type: "Spreadsheet", source: "Manual Upload", status: "failed", uploadedBy: "Kasra", updated: "2026-05-07", linkedControlIds: ["cryptography"], matchedSection: "Key Rotation", confidence: 73, extractedText: "Cloud key rotation records are present. Legacy service records are incomplete." },
+  { id: "mfa-screenshot", name: "MFA Screenshot.png", type: "Image", source: "Google Drive", status: "indexed", uploadedBy: "Admin", updated: "Today", linkedControlIds: ["information-security-policies"], matchedSection: "MFA Enforcement", confidence: 82, extractedText: "MFA is enabled for standard users, but administrator evidence needs separate confirmation." },
+  { id: "supplier-register", name: "Supplier Register.xlsx", type: "Spreadsheet", source: "Manual Upload", status: "processing", uploadedBy: "Kasra", updated: "Yesterday", linkedControlIds: [], matchedSection: "Not linked", confidence: 0, extractedText: "Indexing in progress." },
+];
+
+export const evidenceSources = [
+  { id: "google-drive", name: "Google Drive", status: "Connected", lastSynced: "2 hours ago", filesIndexed: 128, description: "Sync shared compliance folders and policy libraries." },
+  { id: "manual-uploads", name: "Manual Uploads", status: "Active", filesIndexed: 24, description: "Upload policies, screenshots, and audit artifacts directly." },
+  { id: "database-codebase", name: "Database / Codebase", status: "Not connected", filesIndexed: 0, description: "Optional connection for technical evidence and change records." },
+];
+
+export const activityItems = [
+  { title: "Audit started", detail: "ISO/IEC 27001:2022 assessment cycle opened", time: "Today, 02:30 PM" },
+  { title: "Evidence uploaded", detail: "Access Control Policy.pdf added to Evidence Hub", time: "Today, 01:15 PM" },
+  { title: "Control evaluated", detail: "A.5.1 Information Security Policies marked compliant", time: "Today, 12:45 PM" },
+  { title: "Evidence linked", detail: "Logging policy linked to A.8.15 Logging", time: "Yesterday, 04:20 PM" },
+];
+
+export const plans = [
+  { name: "Standard", price: "$299/mo", useCase: "Single-framework readiness", limits: ["1 organisation", "ISO 27001 workspace", "100 evidence files", "Basic report export"] },
+  { name: "Pro", price: "$799/mo", useCase: "Growing teams reusing evidence", limits: ["3 organisations", "Multi-framework mapping", "1,000 evidence files", "Priority support"] },
+  { name: "Enterprise", price: "Custom", useCase: "Custom frameworks and audit support", limits: ["Unlimited workspaces", "Custom standards", "Guided implementation", "Dedicated support"] },
+];
+
+export const tickets = [
+  { id: "ATX-10482", subject: "Google Drive folder sync", category: "Google Drive connection issue", status: "Open", priority: "Medium", updated: "Today" },
+  { id: "ATX-10391", subject: "Report export formatting", category: "Technical issue", status: "Resolved", priority: "Low", updated: "Yesterday" },
+];
+
+

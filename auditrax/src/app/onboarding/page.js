@@ -1,0 +1,127 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowLeft } from "lucide-react";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { ProgressBar } from "@/components/ui/progress";
+import {
+  completeOnboardingSession,
+  getSessionUser,
+  getSessionValue,
+  isAuthenticated,
+  SESSION_KEYS,
+  setSessionUser,
+  setSessionValue,
+} from "@/lib/session-state";
+
+const steps = ["Create or Join Organisation", "Select Standard", "Connect Evidence", "Start AI Audit"];
+const standardOptions = ["ISO/IEC 27001:2022", "SOC 2", "GDPR", "Custom Standard"];
+
+export default function OnboardingPage() {
+  const router = useRouter();
+  const authed = isAuthenticated();
+  const sessionUser = getSessionUser();
+  const userRole = String(sessionUser?.role ?? "").trim().toLowerCase() || "owner";
+  const onboardingComplete = Boolean(sessionUser?.onboardingComplete);
+  const isOwnerLike = userRole === "owner" || userRole === "admin";
+  const canAccessOnboarding = authed && isOwnerLike && !onboardingComplete;
+
+  const [step, setStep] = useState(() => Number(getSessionValue(SESSION_KEYS.onboardingStep, "1")) || 1);
+  const [mode, setMode] = useState("create");
+  const [org, setOrg] = useState({ name: "Audit Sandbox", industry: "B2B SaaS", size: "51-200", region: "Australia" });
+  const [inviteCode, setInviteCode] = useState("");
+  const [standard, setStandard] = useState("ISO/IEC 27001:2022");
+  const [customStandard, setCustomStandard] = useState("");
+  const [evidenceSource, setEvidenceSource] = useState("Google Drive + Manual Uploads");
+  const [error, setError] = useState("");
+  const [isStartingAudit, setIsStartingAudit] = useState(false);
+  const [selectedPlan] = useState(() => getSessionValue(SESSION_KEYS.selectedPlan));
+
+  useEffect(() => {
+    if (!authed) {
+      router.replace("/login?redirect=/onboarding");
+      return;
+    }
+
+    if (!isOwnerLike || onboardingComplete) {
+      router.replace("/app/dashboard");
+    }
+  }, [authed, isOwnerLike, onboardingComplete, router]);
+
+  useEffect(() => { setSessionValue(SESSION_KEYS.onboardingStep, String(step)); }, [step]);
+  const progress = useMemo(() => Math.round((step / steps.length) * 100), [step]);
+
+  function handleBack() { setError(""); if (step === 1) router.push("/"); else setStep((current) => current - 1); }
+  function handleNext() {
+    setError("");
+    if (step === 1 && mode === "create" && (!org.name || !org.industry || !org.size || !org.region)) { setError("Please complete the organisation fields."); return; }
+    if (step === 1 && mode === "join" && !inviteCode) { setError("Please provide an invite code."); return; }
+    if (step === 2 && standard === "Custom Standard" && !customStandard.trim()) { setError("Please name your custom standard."); return; }
+    if (step === 4) {
+      setIsStartingAudit(true);
+      setSessionValue("auditrax.organisationProfile", JSON.stringify({
+        mode,
+        organisation: org,
+        inviteCode: mode === "join" ? inviteCode : "",
+      }));
+      setSessionValue("auditrax.selectedStandardName", standard === "Custom Standard" ? customStandard.trim() : standard);
+      setSessionValue("auditrax.connectedEvidenceSource", evidenceSource);
+      window.setTimeout(() => {
+        setSessionUser({
+          ...(sessionUser || {}),
+          role: userRole || "owner",
+          onboardingComplete: true,
+        });
+        completeOnboardingSession();
+        router.push("/app/dashboard");
+      }, 850);
+      return;
+    }
+    setStep((current) => current + 1);
+  }
+
+  if (!canAccessOnboarding) return null;
+
+  return (
+    <div className="app-shell-landing-bg min-h-screen">
+      <div className="app-page-content min-h-screen px-4 py-10">
+        <div className="app-container max-w-5xl">
+        <Card>
+          <CardHeader>
+            <div className="mb-4 flex items-center justify-between gap-4"><button className="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-muted)] hover:text-[var(--color-foreground)]" type="button" onClick={handleBack}><ArrowLeft className="size-4" aria-hidden="true" />Back</button><Badge variant="neutral">Step {step} of 4</Badge></div>
+            <CardTitle>Onboarding</CardTitle>
+            <CardDescription>Set up your organisation, selected standard, evidence source, and first AI audit.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {selectedPlan ? <p className="mb-4 rounded-[var(--radius-sm)] border border-[rgba(37,99,235,0.22)] bg-white/64 px-3 py-2 text-sm text-[var(--color-accent)] shadow-sm backdrop-blur-xl">Selected plan: {selectedPlan}</p> : null}
+            <ProgressBar value={progress} />
+            <div className="mt-5 grid gap-2 md:grid-cols-4">{steps.map((label, index) => <div key={label} className={`rounded-[var(--radius-sm)] border px-3 py-2 text-sm ${step === index + 1 ? "border-[rgba(37,99,235,0.28)] bg-white/70 backdrop-blur-xl text-[var(--color-accent)] shadow-sm" : "border-[var(--color-border)] text-[var(--color-muted)]"}`}>{label}</div>)}</div>
+
+            {step === 1 ? <section className="mt-7 space-y-4"><h2 className="text-lg font-semibold">Create or Join Organisation</h2><div className="flex gap-2"><Button variant={mode === "create" ? "primary" : "secondary"} onClick={() => setMode("create")}>Create Organisation</Button><Button variant={mode === "join" ? "primary" : "secondary"} onClick={() => setMode("join")}>Join Organisation</Button></div>{mode === "create" ? <div className="grid gap-3 md:grid-cols-2"><Input value={org.name} onChange={(event) => setOrg((current) => ({ ...current, name: event.target.value }))} placeholder="Organisation name" /><Input value={org.industry} onChange={(event) => setOrg((current) => ({ ...current, industry: event.target.value }))} placeholder="Industry" /><Input value={org.size} onChange={(event) => setOrg((current) => ({ ...current, size: event.target.value }))} placeholder="Company size" /><Input value={org.region} onChange={(event) => setOrg((current) => ({ ...current, region: event.target.value }))} placeholder="Region" /></div> : <Input value={inviteCode} onChange={(event) => setInviteCode(event.target.value)} placeholder="Invite code" />}</section> : null}
+
+            {step === 2 ? <section className="mt-7 space-y-4"><h2 className="text-lg font-semibold">Select Standard</h2><div className="grid gap-3 md:grid-cols-2">{standardOptions.map((option) => <button key={option} type="button" onClick={() => setStandard(option)} className={`rounded-[var(--radius-md)] border p-4 text-left transition ${standard === option ? "border-[rgba(37,99,235,0.28)] bg-white/70 backdrop-blur-xl shadow-sm" : "border-[var(--color-border)] bg-white/62 backdrop-blur-xl hover:bg-white/78"}`}><span className="text-sm font-semibold">{option}</span><span className="mt-1 block text-xs text-[var(--color-muted)]">{option === "Custom Standard" ? "Add your own requirements." : "Use Auditrax built-in mappings."}</span></button>)}</div>{standard === "Custom Standard" ? <Input value={customStandard} onChange={(event) => setCustomStandard(event.target.value)} placeholder="Custom standard name" /> : null}</section> : null}
+
+            {step === 3 ? <section className="mt-7 space-y-4"><h2 className="text-lg font-semibold">Connect Evidence</h2><div className="grid gap-3 md:grid-cols-3">{["Manual Uploads", "Google Drive", "Google Drive + Manual Uploads", "Skip for now"].map((option) => <button key={option} type="button" onClick={() => setEvidenceSource(option)} className={`rounded-[var(--radius-md)] border p-4 text-left transition ${evidenceSource === option ? "border-[rgba(37,99,235,0.28)] bg-white/70 backdrop-blur-xl shadow-sm" : "border-[var(--color-border)] bg-white/62 backdrop-blur-xl hover:bg-white/78"}`}><span className="text-sm font-semibold">{option}</span><span className="mt-1 block text-xs text-[var(--color-muted)]">{option === "Skip for now" ? "Start with empty states." : "Prepare evidence for indexing."}</span></button>)}</div></section> : null}
+
+            {step === 4 ? <section className="mt-7 space-y-4"><h2 className="text-lg font-semibold">Review and Start AI Audit</h2><div className="grid gap-3 md:grid-cols-2"><Summary label="Organisation" value={mode === "create" ? org.name : "Joined via invite"} /><Summary label="Selected standard" value={standard === "Custom Standard" ? customStandard : standard} /><Summary label="Evidence source" value={evidenceSource} /><Summary label="Estimated controls" value={standard.includes("27001") ? "93 controls" : "MVP control set"} /></div><Badge variant="active">Audit setup ready</Badge></section> : null}
+
+            {error ? <p className="mt-4 text-sm text-[var(--color-danger)]">{error}</p> : null}
+            <div className="mt-7 flex flex-wrap justify-between gap-2"><Button variant="secondary" onClick={handleBack}>Back</Button><Button onClick={handleNext} disabled={isStartingAudit}>{isStartingAudit ? "Starting AI Audit..." : step === 4 ? "Start AI Audit" : "Continue"}</Button></div>
+          </CardContent>
+        </Card>
+        </div>
+      </div>
+    </div>
+  );
+}
+function Summary({ label, value }) { return <div className="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white/62 backdrop-blur-xl p-4"><p className="text-xs font-semibold uppercase tracking-wide text-[var(--color-muted)]">{label}</p><p className="mt-1 text-sm font-semibold">{value}</p></div>; }
+
+
+
+
+

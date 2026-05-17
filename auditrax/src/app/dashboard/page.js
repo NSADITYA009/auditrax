@@ -1,5 +1,7 @@
+import { redirect } from "next/navigation";
 
-
-export default function Dashboard() {
-  return <div>Dashboard</div>
+export default function DashboardRedirectPage() {
+  redirect("/app/dashboard");
 }
+
+
