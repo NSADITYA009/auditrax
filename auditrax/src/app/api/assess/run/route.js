@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { Pinecone } from "@pinecone-database/pinecone";
 import { getDb } from "@/lib/mongodb";
-import controls from "../../../data/iso27001-controls.json";
+import controls from "@/data/iso27001-controls.json";
 
 const pinecone = new Pinecone({ apiKey: process.env.PINECONE_API_KEY });
 
