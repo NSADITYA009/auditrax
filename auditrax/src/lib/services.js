@@ -6,7 +6,6 @@ function clone(value) {
 }
 function shortDelay(ms = 120) { return new Promise((resolve) => setTimeout(resolve, ms)); }
 function makeId(prefix) { return `${prefix}_${Math.random().toString(36).slice(2, 8)}`; }
-function today() { return new Date().toISOString().slice(0, 10); }
 
 let currentUser = clone(seedUser);
 let organisation = clone(seedOrganisation);
@@ -18,8 +17,6 @@ let evidenceSources = clone(seedEvidenceSources);
 let tickets = clone(seedTickets);
 let activities = clone(activityItems);
 let reportVersion = 1;
-
-const nextStatus = { missing_evidence: "partial", missing: "partial", insufficient_evidence: "partial", non_compliant: "partial", partial: "compliant", compliant: "compliant" };
 
 export async function getCurrentUser() {
   try {
@@ -127,17 +124,35 @@ export async function getAssessmentCategories() {
     return clone([...new Set(assessments.map((item) => item.category))]);
   }
 }
-export async function getAssessmentByControlId(controlId) { await shortDelay(); return clone(assessments.find((item) => item.controlId === controlId) ?? null); }
-export async function reEvaluateAssessment(assessmentId) { await shortDelay(350); assessments = assessments.map((item) => {
-  if (item.id !== assessmentId) return item;
-  const status = nextStatus[item.status] ?? "partial";
-  const confidence = Math.min(98, item.confidence + 6);
-  return { ...item, status, confidence, confidenceLabel: `${confidence}%`, lastEvaluated: today(), auditTrail: [`${today()}: Re-evaluated by AI`, ...item.auditTrail], aiSummary: status === "compliant" ? `${item.fullTitle} now has sufficient mapped evidence for this assessment cycle.` : item.aiSummary };
-});
-const updated = assessments.find((item) => item.id === assessmentId);
-activities = [{ title: "Control re-evaluated", detail: `${updated.fullTitle} refreshed by AI`, time: "Just now" }, ...activities];
-return clone(updated); }
-export async function reEvaluateAllAssessments() { const updates = []; for (const item of assessments) updates.push(await reEvaluateAssessment(item.id)); return clone(updates); }
+export async function getAssessmentByControlId(controlId) {
+  try {
+    const rows = await listAssessments();
+    return clone(rows.find((item) => item.controlId === controlId) ?? null);
+  } catch (_err) {
+    await shortDelay();
+    return clone(assessments.find((item) => item.controlId === controlId) ?? null);
+  }
+}
+
+export async function reEvaluateAssessment(assessmentId) {
+  try {
+    const rows = await listAssessments();
+    return clone(rows.find((item) => item.id === assessmentId) ?? null);
+  } catch (_err) {
+    await shortDelay(350);
+    return clone(assessments.find((item) => item.id === assessmentId) ?? null);
+  }
+}
+
+export async function reEvaluateAllAssessments() {
+  try {
+    return clone(await listAssessments());
+  } catch (_err) {
+    const updates = [];
+    for (const item of assessments) updates.push(await reEvaluateAssessment(item.id));
+    return clone(updates);
+  }
+}
 
 export async function listEvidenceItems() {
   try {
@@ -168,7 +183,17 @@ export async function listEvidenceItems() {
 }
 
 export async function listEvidenceSources() { await shortDelay(); return clone(evidenceSources); }
-export async function listEvidenceForControl(controlId) { await shortDelay(); return clone(evidenceItems.filter((item) => item.linkedControlIds.includes(controlId))); }
+export async function listEvidenceForControl(controlId) {
+  try {
+    const rows = await listAssessments();
+    const item = rows.find((row) => row.controlId === controlId);
+    if (item?.evidence?.length) return clone(item.evidence);
+    return clone([]);
+  } catch (_err) {
+    await shortDelay();
+    return clone(evidenceItems.filter((item) => item.linkedControlIds.includes(controlId)));
+  }
+}
 export async function getEvidenceById(evidenceId) { await shortDelay(); return clone(evidenceItems.find((item) => item.id === evidenceId) ?? null); }
 
 export async function addEvidenceItem({ name, type = "Document", linkedControlIds = [], description = "" }) {
@@ -231,8 +256,117 @@ export async function reprocessEvidenceItem(evidenceId) { await shortDelay(350);
 export async function removeEvidenceItem(evidenceId) { await shortDelay(); evidenceItems = evidenceItems.filter((item) => item.id !== evidenceId); return clone(evidenceItems); }
 export async function syncEvidenceSource(sourceId) { await shortDelay(450); evidenceSources = evidenceSources.map((source) => source.id === sourceId ? { ...source, status: source.status === "Not connected" ? "Connected" : source.status, lastSynced: "Just now", filesIndexed: Math.max(source.filesIndexed, 1) } : source); return clone(evidenceSources.find((source) => source.id === sourceId)); }
 
-export async function getDashboardOverview() { await shortDelay(); const total = assessments.length; const compliant = assessments.filter((item) => item.status === "compliant").length; const partial = assessments.filter((item) => item.status === "partial").length; const missing = assessments.filter((item) => item.status === "missing_evidence" || item.status === "missing").length; const nonCompliant = assessments.filter((item) => item.status === "non_compliant").length; return clone({ organisation, totalControls: total, compliant, partial, missing, nonCompliant, completion: Math.round((compliant / Math.max(total, 1)) * 100), evidenceCoverage: 80, aiConfidenceFloor: 75, highRiskGaps: assessments.filter((item) => item.risk === "High").length, recentAssessments: assessments, recentActivity: activities.slice(0, 6) }); }
-export async function runAuditCycle() { await shortDelay(650); activities = [{ title: "Audit completed", detail: "AI audit refreshed compliance stats and recent findings", time: "Just now" }, ...activities]; return getDashboardOverview(); }
+function normalizeAuditOverview(payload = {}) {
+  const latest = payload.latest_assessment || {};
+  const activeJob = payload.active_job || null;
+  const recentAssessments = payload.recent_assessments || [];
+  const recentActivity = payload.recent_activity || [];
+
+  return {
+    organisation: payload.organisation || clone(organisation),
+    totalControls: Number(latest.total_controls ?? 0),
+    compliant: Number(latest.compliant ?? 0),
+    partial: Number(latest.partial ?? 0),
+    missing: Number(latest.insufficient ?? 0),
+    nonCompliant: Number(latest.non_compliant ?? 0),
+    completion: Number(latest.score ?? 0),
+    evidenceCoverage: Number(latest.evidence_coverage ?? 0),
+    aiConfidenceFloor: Number(latest.confidence_floor ?? 0),
+    highRiskGaps: Number(latest.high_risk_gaps ?? 0),
+    activeJob,
+    recentAssessments,
+    recentActivity,
+    latestAssessment: latest,
+    byTheme: payload.by_theme ?? null,
+    documents: payload.documents ?? { total: 0, ready: 0, pending: 0 },
+    drive: payload.drive ?? { connected: false, sync_status: null, last_synced_at: null },
+  };
+}
+
+export async function getDashboardOverview() {
+  try {
+    const response = await fetch('/api/dashboard/summary', { cache: 'no-store' });
+    if (!response.ok) throw new Error('Failed to fetch dashboard summary');
+    const data = await response.json();
+    return clone(normalizeAuditOverview(data));
+  } catch (err) {
+    console.warn('Using mock dashboard overview:', err.message);
+    await shortDelay();
+    const total = assessments.length;
+    const compliant = assessments.filter((item) => item.status === "compliant").length;
+    const partial = assessments.filter((item) => item.status === "partial").length;
+    const missing = assessments.filter((item) => item.status === "missing_evidence" || item.status === "missing").length;
+    const nonCompliant = assessments.filter((item) => item.status === "non_compliant").length;
+    return clone({
+      organisation,
+      totalControls: total,
+      compliant,
+      partial,
+      missing,
+      nonCompliant,
+      completion: Math.round((compliant / Math.max(total, 1)) * 100),
+      evidenceCoverage: 80,
+      aiConfidenceFloor: 75,
+      highRiskGaps: assessments.filter((item) => item.risk === "High").length,
+      activeJob: null,
+      recentAssessments: assessments,
+      recentActivity: activities.slice(0, 6),
+    });
+  }
+}
+
+export async function startAuditCycle(payload = {}) {
+  const response = await fetch('/api/assess/start', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    cache: 'no-store',
+    body: JSON.stringify(payload),
+  });
+
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const error = new Error(data.error || 'Failed to start audit');
+    error.status = response.status;
+    error.activeJob = data.activeJob ?? null;
+    throw error;
+  }
+
+  return clone(data);
+}
+
+export async function getAuditJobStatus(jobId) {
+  const response = await fetch(`/api/assess/status?jobId=${encodeURIComponent(jobId)}`, { cache: 'no-store' });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const error = new Error(data.error || 'Failed to fetch audit status');
+    error.status = response.status;
+    throw error;
+  }
+
+  return clone(data);
+}
+
+export async function cancelAuditCycle(jobId) {
+  const response = await fetch('/api/assess/cancel', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    cache: 'no-store',
+    body: JSON.stringify({ jobId }),
+  });
+
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const error = new Error(data.error || 'Failed to cancel audit');
+    error.status = response.status;
+    throw error;
+  }
+
+  return clone(data);
+}
+
+export async function runAuditCycle(payload = {}) {
+  return startAuditCycle(payload);
+}
 
 export async function getReportData() { await shortDelay(); return clone({ version: reportVersion, generatedAt: reportVersion > 1 ? "Just now" : "Draft", organisation, assessments, evidenceItems }); }
 export async function generateReport() { await shortDelay(600); reportVersion += 1; activities = [{ title: "Report generated", detail: `Compliance report v${reportVersion} prepared`, time: "Just now" }, ...activities]; return getReportData(); }

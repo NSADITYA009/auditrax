@@ -23,13 +23,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { PageActionBar } from "@/components/layout/PageActionBar";
 import { PageStatsCard } from "@/components/layout/PageStatsCard";
 import { PageTitleCard } from "@/components/layout/PageTitleCard";
-import { getDashboardOverview, runAuditCycle } from "@/lib/services";
+import { ProgressBar } from "@/components/ui/progress";
+import { cancelAuditCycle, getAuditJobStatus, getDashboardOverview, startAuditCycle } from "@/lib/services";
 
 const statusRows = [
   { label: "Compliant", key: "compliant", color: "#2fa866", variant: "compliant" },
   { label: "Partial", key: "partial", color: "#f59e2e", variant: "partial" },
-  { label: "Missing Evidence", key: "missing", color: "#e25563", variant: "missing_evidence" },
-  { label: "Non-compliant", key: "nonCompliant", color: "#cbd5e1", variant: "insufficient" },
+  { label: "Insufficient Evidence", key: "missing", color: "#e25563", variant: "missing_evidence" },
 ];
 
 const workflowSteps = [
@@ -43,25 +43,105 @@ export default function DashboardPage() {
   const [overview, setOverview] = useState(null);
   const [loading, setLoading] = useState(true);
   const [isRunningAudit, setIsRunningAudit] = useState(false);
+  const [auditJob, setAuditJob] = useState(null);
 
   useEffect(() => {
+    let isActive = true;
+
     getDashboardOverview().then((result) => {
+      if (!isActive) return;
       setOverview(result);
+      setAuditJob(result.activeJob ?? null);
+      setIsRunningAudit(result.activeJob?.status === "running");
       setLoading(false);
     });
+
+    return () => {
+      isActive = false;
+    };
   }, []);
 
+  useEffect(() => {
+    if (!auditJob?.jobId || auditJob.status !== "running") return undefined;
+
+    let timer = null;
+    let cancelled = false;
+
+    async function poll() {
+      try {
+        const status = await getAuditJobStatus(auditJob.jobId);
+        if (cancelled) return;
+        setAuditJob(status);
+        setIsRunningAudit(status.status === "running");
+        if (status.status === "completed" || status.status === "failed" || status.status === "canceled") {
+          const refreshed = await getDashboardOverview();
+          if (!cancelled) {
+            setOverview(refreshed);
+            setAuditJob(refreshed.activeJob ?? null);
+            setIsRunningAudit(false);
+          }
+          return;
+        }
+      } catch (error) {
+        if (!cancelled) setIsRunningAudit(false);
+        return;
+      }
+
+      timer = window.setTimeout(poll, 2500);
+    }
+
+    timer = window.setTimeout(poll, 750);
+
+    return () => {
+      cancelled = true;
+      if (timer) window.clearTimeout(timer);
+    };
+  }, [auditJob?.jobId, auditJob?.status]);
+
   async function runAudit() {
+    if (isRunningAudit) return;
+
     setIsRunningAudit(true);
-    const refreshed = await runAuditCycle();
-    setOverview(refreshed);
-    setIsRunningAudit(false);
+    try {
+      const result = await startAuditCycle();
+      setAuditJob({
+        jobId: result.jobId,
+        status: "running",
+        progress: 0,
+        total: 0,
+        completionPercent: 0,
+      });
+    } catch (error) {
+      if (error.status === 409 && error.activeJob) {
+        setAuditJob(error.activeJob);
+        setIsRunningAudit(true);
+        return;
+      }
+      setIsRunningAudit(false);
+    }
   }
 
   if (loading || !overview) return <DashboardSkeleton />;
 
+  const currentJob = auditJob ?? overview.activeJob ?? null;
+  const jobInProgress = currentJob?.status === "running";
+
+  async function cancelAudit() {
+    if (!currentJob?.jobId || !jobInProgress) return;
+
+    try {
+      await cancelAuditCycle(currentJob.jobId);
+      const refreshed = await getDashboardOverview();
+      setOverview(refreshed);
+      setAuditJob(refreshed.activeJob ?? null);
+      setIsRunningAudit(false);
+    } catch (error) {
+      setIsRunningAudit(true);
+    }
+  }
+
   return (
-    <div className="dashboard-page overview-page overview-layout flex w-full flex-col gap-5">
+    <div className="dashboard-page overview-page overview-layout flex w-full flex-col gap-3">
       <PageTitleCard
         backHref="/app/dashboard"
         icon={<Building2 className="size-7" aria-hidden="true" />}
@@ -74,8 +154,13 @@ export default function DashboardPage() {
           <>
             <Button onClick={runAudit} disabled={isRunningAudit} className="h-11 rounded-xl px-5 shadow-[0_16px_38px_rgba(37,99,235,0.24)]">
               <CirclePlay className="size-4" aria-hidden="true" />
-              {isRunningAudit ? "Running Audit..." : "Run Audit"}
+              {isRunningAudit ? "Audit Running..." : "Start Audit"}
             </Button>
+            {jobInProgress ? (
+              <Button variant="secondary" onClick={cancelAudit} className="h-11 rounded-xl px-5">
+                Cancel Audit
+              </Button>
+            ) : null}
             <Link href="/app/assessments">
               <Button variant="secondary" className="h-11 rounded-xl px-5">
                 <ClipboardCheck className="size-4" aria-hidden="true" />
@@ -85,6 +170,9 @@ export default function DashboardPage() {
           </>
         }
       />
+      {jobInProgress ? (
+        <AuditProgressBanner job={currentJob} />
+      ) : null}
       <ComplianceOverview overview={overview} />
 
       <section className="grid gap-5 xl:grid-cols-[1.05fr_1fr]">
@@ -109,6 +197,51 @@ function DashboardSkeleton() {
         <div key={item} className="h-36 animate-pulse rounded-[22px] border border-white/55 bg-[rgba(255,255,255,0.62)] shadow-[var(--shadow-subtle)] backdrop-blur-[18px]" />
       ))}
     </div>
+  );
+}
+
+function AuditProgressBanner({ job }) {
+  const progress = Math.max(0, Math.min(100, Number(job?.completionPercent ?? (job?.total ? (job.progress / job.total) * 100 : 0)) || 0));
+  
+  // Rotating messages
+  const messages = [
+    "Analyzing security policies...",
+    "Scanning for compliance evidence...",
+    "Evaluating control implementation...",
+    "Processing organizational procedures...",
+    "Checking evidence documentation...",
+    "Verifying control status...",
+    "Comparing standards requirements...",
+    "Assessing risk factors...",
+    "Reviewing control maturity...",
+  ];
+  
+  // Cycle through messages based on time
+  const messageIndex = Math.floor((Date.now() / 2000)) % messages.length;
+  const currentMessage = messages[messageIndex];
+  
+  return (
+    <Card className="border-[rgba(37,99,235,0.18)] bg-[rgba(255,255,255,0.72)]">
+      <CardContent className="space-y-3 px-5 py-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex-1">
+            <p className="text-sm font-semibold text-[#07111f]">Audit in progress</p>
+            <p className="text-xs text-[var(--color-muted)] mt-1">
+              {Number(job?.progress ?? 0)} of {Number(job?.total ?? 0)} controls assessed
+            </p>
+            {job?.currentControl && (
+              <p className="text-xs text-[var(--color-accent)] font-medium mt-1.5">
+                📋 {job.currentControl}
+              </p>
+            )}
+            <p className="text-xs text-[var(--color-muted)] mt-1 italic">{currentMessage}</p>
+          </div>
+          <Badge variant="active">{job?.status === "running" ? "Running" : job?.status === "canceled" ? "Canceled" : "Active"}</Badge>
+        </div>
+        <ProgressBar value={progress} />
+        <p className="text-xs text-[var(--color-muted)]">{Math.round(progress)}% complete</p>
+      </CardContent>
+    </Card>
   );
 }
 
