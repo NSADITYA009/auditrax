@@ -19,17 +19,37 @@ export async function POST(req) {
 
     await ensureDb();
 
+    const runningJob = await Job.findOne({ org_id: orgId, status: "running" }).lean();
+    if (runningJob) {
+      return NextResponse.json(
+        {
+          error: "An audit is already running",
+          activeJob: {
+            jobId: runningJob.jobId,
+            status: runningJob.status,
+            progress: runningJob.progress,
+            total: runningJob.total,
+          },
+        },
+        { status: 409 }
+      );
+    }
+
     // Create assessment + job so /api/assess/status can consistently read progress.
     const assessment = await Assessment.create({
       org_id: orgId,
       created_by: user.user_id,
       name: body?.standard_name || `AI Audit ${new Date().toISOString().slice(0, 10)}`,
       status: "running",
+      total_controls: 0,
       compliant_count: 0,
       partial_count: 0,
       non_compliant_count: 0,
       insufficient_count: 0,
       overall_score: 0,
+      evidence_coverage: 0,
+      confidence_floor: 0,
+      high_risk_gaps: 0,
     });
 
     const jobId = randomUUID();

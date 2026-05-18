@@ -322,11 +322,7 @@ export function AppShell({ children }) {
               </nav>
 
               <div className="app-navbar-right">
-                <label className="search-bar hidden lg:flex">
-                  <SearchIcon />
-                  <input placeholder="Search controls, evidence, policies..." className="min-w-0 flex-1 bg-transparent text-sm text-[#F8FAFC] outline-none placeholder:text-[#94A3B8]" />
-                  <span className="search-kbd">Cmd K</span>
-                </label>
+                
                 <button
                   type="button"
                   className="nav-icon-button"

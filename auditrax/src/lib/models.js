@@ -92,11 +92,36 @@ const assessmentSchema = new Schema(
     created_by: { type: Schema.Types.ObjectId, ref: 'User', required: true },
     name: { type: String, required: true },
     status: { type: String, enum: ['running', 'completed', 'failed'], default: 'running' },
+    total_controls: { type: Number, default: 0 },
     compliant_count: { type: Number, default: 0 },
     partial_count: { type: Number, default: 0 },
     non_compliant_count: { type: Number, default: 0 },
     insufficient_count: { type: Number, default: 0 },
     overall_score: { type: Number, default: 0 },
+    evidence_coverage: { type: Number, default: 0 },
+    confidence_floor: { type: Number, default: 0 },
+    high_risk_gaps: { type: Number, default: 0 },
+    completed_at: { type: Date },
+  },
+  { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
+);
+
+const assessmentSummarySchema = new Schema(
+  {
+    assessment_id: { type: Schema.Types.ObjectId, ref: 'Assessment', required: true },
+    org_id: { type: Schema.Types.ObjectId, ref: 'Organization', required: true },
+    jobId: { type: String },
+    status: { type: String, enum: ['running', 'completed', 'failed', 'canceled'], default: 'running' },
+    total_controls: { type: Number, default: 0 },
+    compliant_count: { type: Number, default: 0 },
+    partial_count: { type: Number, default: 0 },
+    non_compliant_count: { type: Number, default: 0 },
+    insufficient_count: { type: Number, default: 0 },
+    overall_score: { type: Number, default: 0 },
+    evidence_coverage: { type: Number, default: 0 },
+    confidence_floor: { type: Number, default: 0 },
+    high_risk_gaps: { type: Number, default: 0 },
+    by_theme: { type: Schema.Types.Mixed, default: {} },
     completed_at: { type: Date },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
@@ -107,7 +132,7 @@ const evaluationSchema = new Schema(
     assessment_id: { type: Schema.Types.ObjectId, ref: 'Assessment', required: true },
     org_id: { type: Schema.Types.ObjectId, ref: 'Organization', required: true },
     requirement_id: { type: Schema.Types.ObjectId, ref: 'IsoRequirement' },
-    control_id: { type: String },
+    control_id: { type: String, required: true },
     control_title: { type: String },
     compliance: { type: String, enum: ['compliant', 'partial', 'non_compliant', 'insufficient_evidence'], required: true },
     confidence_score: { type: Number, min: 0, max: 1 },
@@ -143,9 +168,10 @@ const jobSchema = new Schema(
     jobId: { type: String, required: true },
     org_id: { type: Schema.Types.ObjectId, ref: 'Organization', required: true },
     assessment_id: { type: Schema.Types.ObjectId, ref: 'Assessment', required: true },
-    status: { type: String, enum: ['running', 'completed', 'failed'], default: 'running' },
+    status: { type: String, enum: ['running', 'completed', 'failed', 'canceled'], default: 'running' },
     progress: { type: Number, default: 0 },
     total: { type: Number, default: 0 },
+    currentControl: { type: String },
     error: { type: String },
     completedAt: { type: Date },
   },
@@ -156,7 +182,9 @@ accountSchema.index({ provider: 1, provider_account_id: 1 }, { unique: true });
 documentSchema.index({ org_id: 1, status: 1 });
 documentChunkSchema.index({ document_id: 1, chunk_index: 1 }, { unique: true });
 assessmentSchema.index({ org_id: 1, created_at: -1 });
-evaluationSchema.index({ assessment_id: 1, requirement_id: 1 }, { unique: true });
+assessmentSummarySchema.index({ assessment_id: 1 }, { unique: true });
+assessmentSummarySchema.index({ org_id: 1, created_at: -1 });
+evaluationSchema.index({ assessment_id: 1, control_id: 1 }, { unique: true });
 evaluationSchema.index({ assessment_id: 1 });
 evaluationSchema.index({ org_id: 1 });
 evidenceSchema.index({ evaluation_id: 1 });
@@ -170,6 +198,7 @@ export const Document = models.Document || model('Document', documentSchema, 'do
 export const DocumentChunk = models.DocumentChunk || model('DocumentChunk', documentChunkSchema, 'document_chunks');
 export const IsoRequirement = models.IsoRequirement || model('IsoRequirement', isoRequirementSchema, 'iso_requirements');
 export const Assessment = models.Assessment || model('Assessment', assessmentSchema, 'assessments');
+export const AssessmentSummary = models.AssessmentSummary || model('AssessmentSummary', assessmentSummarySchema, 'assessment_summaries');
 export const Evaluation = models.Evaluation || model('Evaluation', evaluationSchema, 'evaluations');
 export const Evidence = models.Evidence || model('Evidence', evidenceSchema, 'evidence');
 export const Report = models.Report || model('Report', reportSchema, 'reports');
