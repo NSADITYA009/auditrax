@@ -68,10 +68,22 @@ export async function updateOrganisation(input) {
       body: JSON.stringify(input),
       cache: "no-store",
     });
-    if (!response.ok) throw new Error("Failed to update organisation");
+    if (!response.ok) {
+      const data = await response.json().catch(() => ({}));
+      const error = new Error(
+        data?.error?.message || "Failed to update organisation",
+      );
+      error.status = response.status;
+      throw error;
+    }
+
     const data = await response.json();
     return data.organisation ?? clone({ ...organisation, ...input });
   } catch (err) {
+    // Let status-based errors (e.g. 403) bubble up so the UI can handle them.
+    if (err?.status != null) throw err;
+
+    // Non-status errors fallback to mock/local update.
     await shortDelay();
     organisation = { ...organisation, ...input };
     return clone(organisation);
@@ -109,19 +121,25 @@ export async function inviteOrganisationMember({ email, role = "Viewer" }) {
 
 export async function updateOrganisationMemberRole(memberId, role) {
   try {
-    const response = await fetch('/api/organisations', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'update-member-role', member_id: memberId, role: role.toLowerCase() }),
-      cache: 'no-store',
+    const response = await fetch("/api/organisations", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "update-member-role",
+        member_id: memberId,
+        role: role.toLowerCase(),
+      }),
+      cache: "no-store",
     });
-    if (!response.ok) throw new Error('Failed to update member role');
+    if (!response.ok) throw new Error("Failed to update member role");
     // Re-fetch the members list
-    const membersResponse = await fetch('/api/organisations?action=members', { cache: 'no-store' });
+    const membersResponse = await fetch("/api/organisations?action=members", {
+      cache: "no-store",
+    });
     const data = await membersResponse.json();
     return data.members || [];
   } catch (err) {
-    console.warn('Using mock member role update:', err.message);
+    console.warn("Using mock member role update:", err.message);
     await shortDelay();
     organisationMembers = organisationMembers.map((member) =>
       member.id === memberId ? { ...member, role } : member,
@@ -132,19 +150,21 @@ export async function updateOrganisationMemberRole(memberId, role) {
 
 export async function removeOrganisationMember(memberId) {
   try {
-    const response = await fetch('/api/organisations', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'remove-member', member_id: memberId }),
-      cache: 'no-store',
+    const response = await fetch("/api/organisations", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "remove-member", member_id: memberId }),
+      cache: "no-store",
     });
-    if (!response.ok) throw new Error('Failed to remove member');
+    if (!response.ok) throw new Error("Failed to remove member");
     // Re-fetch the members list
-    const membersResponse = await fetch('/api/organisations?action=members', { cache: 'no-store' });
+    const membersResponse = await fetch("/api/organisations?action=members", {
+      cache: "no-store",
+    });
     const data = await membersResponse.json();
     return data.members || [];
   } catch (err) {
-    console.warn('Using mock member removal:', err.message);
+    console.warn("Using mock member removal:", err.message);
     await shortDelay();
     organisationMembers = organisationMembers.filter(
       (member) => member.id !== memberId,
@@ -155,32 +175,40 @@ export async function removeOrganisationMember(memberId) {
 
 export async function getInviteCode() {
   try {
-    const response = await fetch('/api/organisations?action=invite-code', { cache: 'no-store' });
-    if (!response.ok) throw new Error('Failed to fetch invite code');
+    const response = await fetch("/api/organisations?action=invite-code", {
+      cache: "no-store",
+    });
+    if (!response.ok) throw new Error("Failed to fetch invite code");
     const data = await response.json();
     return data;
   } catch (err) {
-    console.warn('Failed to fetch invite code:', err.message);
+    console.warn("Failed to fetch invite code:", err.message);
     await shortDelay();
-    return { invite_code: 'MOCKCODE1', invite_code_created_at: new Date().toISOString() };
+    return {
+      invite_code: "MOCKCODE1",
+      invite_code_created_at: new Date().toISOString(),
+    };
   }
 }
 
 export async function regenerateInviteCode() {
   try {
-    const response = await fetch('/api/organisations', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'regenerate-invite-code' }),
-      cache: 'no-store',
+    const response = await fetch("/api/organisations", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "regenerate-invite-code" }),
+      cache: "no-store",
     });
-    if (!response.ok) throw new Error('Failed to regenerate invite code');
+    if (!response.ok) throw new Error("Failed to regenerate invite code");
     const data = await response.json();
     return data;
   } catch (err) {
-    console.warn('Failed to regenerate invite code:', err.message);
+    console.warn("Failed to regenerate invite code:", err.message);
     await shortDelay();
-    return { invite_code: 'MOCKCODE2', invite_code_created_at: new Date().toISOString() };
+    return {
+      invite_code: "MOCKCODE2",
+      invite_code_created_at: new Date().toISOString(),
+    };
   }
 }
 

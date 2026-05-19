@@ -275,22 +275,16 @@ export default function OrganisationPage() {
       setMessage(validationMessage);
       return;
     }
+    
 
     try {
       const updated = await updateOrganisation(draft);
-
       setOrganisation(updated);
       setMessage("Organisation details updated.");
-
-      router.refresh();
     } catch (err) {
       if (err.status === 403) {
         setMessage("You do not have permission to update this organisation.");
         return;
-      }
-
-      if (err.status === 200) {
-        setMessage("Organisation details updated.");
       }
     }
   }
@@ -444,7 +438,7 @@ export default function OrganisationPage() {
                       name: event.target.value,
                     }))
                   }
-                  placeholder="Audit Sandbox"
+                  placeholder="Org Name"
                 />
               </div>
 

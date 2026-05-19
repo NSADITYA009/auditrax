@@ -18,7 +18,7 @@ export async function POST(request) {
       // Check if user is owner of the organisation
       const member = await OrganizationMember.findOne({
         org_id: user.org_id,
-        user_id: user.id,
+        user_id: user.user_id,
       }).lean();
 
       if (!member || member.role !== 'owner') {
@@ -73,7 +73,7 @@ export async function POST(request) {
       // Check if requester is owner
       const requester = await OrganizationMember.findOne({
         org_id: user.org_id,
-        user_id: user.id,
+        user_id: user.user_id,
       }).lean();
 
       if (!requester || requester.role !== 'owner') {
@@ -122,7 +122,7 @@ export async function POST(request) {
       // Check if requester is owner
       const requester = await OrganizationMember.findOne({
         org_id: user.org_id,
-        user_id: user.id,
+        user_id: user.user_id,
       }).lean();
 
       if (!requester || requester.role !== 'owner') {
