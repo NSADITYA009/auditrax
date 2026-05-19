@@ -100,6 +100,7 @@ const assessmentSchema = new Schema(
     overall_score: { type: Number, default: 0 },
     evidence_coverage: { type: Number, default: 0 },
     confidence_floor: { type: Number, default: 0 },
+    average_confidence: { type: Number, default: 0 },
     high_risk_gaps: { type: Number, default: 0 },
     completed_at: { type: Date },
   },
@@ -120,6 +121,7 @@ const assessmentSummarySchema = new Schema(
     overall_score: { type: Number, default: 0 },
     evidence_coverage: { type: Number, default: 0 },
     confidence_floor: { type: Number, default: 0 },
+    average_confidence: { type: Number, default: 0 },
     high_risk_gaps: { type: Number, default: 0 },
     by_theme: { type: Schema.Types.Mixed, default: {} },
     completed_at: { type: Date },
@@ -137,7 +139,38 @@ const evaluationSchema = new Schema(
     compliance: { type: String, enum: ['compliant', 'partial', 'non_compliant', 'insufficient_evidence'], required: true },
     confidence_score: { type: Number, min: 0, max: 1 },
     rationale: { type: String },
-    suggested_action: { type: String },
+    evaluation_result: { type: Schema.Types.Mixed, default: {} },
+    ai_summary: { type: String },
+    audit_risk: { type: String },
+    confidence_label: { type: String },
+    evidence_used: {
+      type: [
+        {
+          quote: { type: String },
+          relevance: { type: String },
+          source: { type: String },
+          documentId: { type: Schema.Types.ObjectId, ref: 'Document' },
+          chunkId: { type: Schema.Types.ObjectId, ref: 'DocumentChunk' },
+          confidence: { type: Number },
+        },
+      ],
+      default: [],
+    },
+    findings: {
+      type: [
+        {
+          title: { type: String },
+          severity: { type: String },
+          detail: { type: String },
+          evidence: { type: String },
+        },
+      ],
+      default: [],
+    },
+    suggested_actions: { type: [String], default: [] },
+    missing_evidence: { type: [String], default: [] },
+    audit_trail: { type: [String], default: [] },
+    evaluated_at: { type: Date },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );

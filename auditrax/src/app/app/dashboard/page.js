@@ -145,7 +145,7 @@ export default function DashboardPage() {
       <PageTitleCard
         backHref="/app/dashboard"
         icon={<Building2 className="size-7" aria-hidden="true" />}
-        title="Overview"
+        title="Dashboard"
         subtitle="Overview of your organisation's ISO 27001 compliance readiness, evidence coverage, and audit progress."
       />
 
@@ -202,8 +202,6 @@ function DashboardSkeleton() {
 
 function AuditProgressBanner({ job }) {
   const progress = Math.max(0, Math.min(100, Number(job?.completionPercent ?? (job?.total ? (job.progress / job.total) * 100 : 0)) || 0));
-  
-  // Rotating messages
   const messages = [
     "Analyzing security policies...",
     "Scanning for compliance evidence...",
@@ -215,9 +213,18 @@ function AuditProgressBanner({ job }) {
     "Assessing risk factors...",
     "Reviewing control maturity...",
   ];
-  
-  // Cycle through messages based on time
-  const messageIndex = Math.floor((Date.now() / 2000)) % messages.length;
+  const [messageIndex, setMessageIndex] = useState(0);
+
+  useEffect(() => {
+    setMessageIndex(0);
+
+    const timer = window.setInterval(() => {
+      setMessageIndex((current) => (current + 1) % messages.length);
+    }, 2000);
+
+    return () => window.clearInterval(timer);
+  }, [job?.jobId]);
+
   const currentMessage = messages[messageIndex];
   
   return (

@@ -1,8 +1,9 @@
-import { Assessment, Evidence, Evaluation, Job } from '@/lib/models';
+import { Assessment, Evaluation, Job } from '@/lib/models';
 import { requireApiUser } from '@/lib/requireApiUser';
 import { inngest } from '@/inngest/client';
 import ensureDb from '@/lib/db';
 import { randomUUID } from 'crypto';
+import { normalizeEvaluationPayload, toComplianceStatus, toPercentage } from '@/lib/evaluation-utils.js';
 
 export async function GET(request) {
   try {
@@ -25,12 +26,21 @@ export async function GET(request) {
 
     const items = await Promise.all(
       evaluations.map(async (evaluation) => {
-        const evidenceDocs = await Evidence.find({ evaluation_id: evaluation._id })
-          .select('_id snippet relevance_score createdAt')
-          .lean();
-        const confidence = Math.round((Number(evaluation.confidence_score) || 0) * 100);
-        const status = evaluation.compliance || 'insufficient_evidence';
+          const details = normalizeEvaluationPayload(evaluation.evaluation_result || {});
+          const evidenceUsed = evaluation.evidence_used?.length ? evaluation.evidence_used : details.evidenceUsed;
+          const confidence = toPercentage(evaluation.confidence_score ?? details.confidence);
+          const status = evaluation.compliance || toComplianceStatus(details.status);
         const category = evaluation.requirement_id?.theme || 'other';
+          const evidence = evidenceUsed.map((entry, index) => ({
+            id: entry.documentId?.toString?.() || entry.chunkId?.toString?.() || `${evaluation._id}-${index}`,
+            name: `Evidence ${index + 1}`,
+            source: entry.source || 'Assessment run',
+            status: 'linked',
+            updated: evaluation.evaluated_at ? new Date(evaluation.evaluated_at).toLocaleString() : 'Recently',
+            matchedSection: entry.relevance || 'Linked evidence',
+            confidence: toPercentage(entry.confidence ?? evaluation.confidence_score),
+            extractedText: entry.quote || '',
+          }));
 
         return {
           id: evaluation._id,
@@ -41,27 +51,24 @@ export async function GET(request) {
           status,
           confidence,
           confidenceLabel: `${confidence}%`,
-          evidenceCount: evidenceDocs.length,
-          evidenceIds: evidenceDocs.map((doc) => doc._id.toString()),
-          evidence: evidenceDocs.map((doc, index) => ({
-            id: doc._id.toString(),
-            name: `Evidence ${index + 1}`,
-            source: 'Assessment run',
-            status: 'linked',
-            updated: doc.createdAt ? new Date(doc.createdAt).toLocaleString() : 'Recently',
-            matchedSection: doc.snippet || 'Linked evidence',
-            confidence: Math.round((Number(doc.relevance_score) || 0) * 100),
-            extractedText: doc.snippet || '',
-          })),
+            evidenceCount: evidence.length,
+            evidenceIds: evidence.map((item) => item.id),
+            evidence,
           lastEvaluated: evaluation.created_at ? new Date(evaluation.created_at).toLocaleDateString() : 'Recently',
-          risk: status === 'compliant' ? 'Low' : status === 'partial' ? 'Medium' : 'High',
-          action: evaluation.suggested_action || 'Review assessment',
+            risk: details.auditRisk === 'low' ? 'Low' : details.auditRisk === 'medium' ? 'Medium' : 'High',
+            action: evaluation.suggested_action || details.suggestedActions?.[0] || 'Review assessment',
           owner: 'Unassigned',
-          aiSummary: evaluation.rationale || '',
-          findings: [],
-          suggestions: evaluation.suggested_action ? [evaluation.suggested_action] : [],
-          missingEvidence: status === 'insufficient_evidence' ? ['No relevant evidence found'] : [],
-          auditTrail: evaluation.created_at ? [`${new Date(evaluation.created_at).toISOString().slice(0, 10)}: Evaluated by AI`] : [],
+            aiSummary: evaluation.ai_summary || details.aiSummary || evaluation.rationale || '',
+            evaluationResult: {
+              ...(evaluation.evaluation_result || {}),
+              ...details,
+            },
+            evidenceUsed: evaluation.evidence_used?.length ? evaluation.evidence_used : details.evidenceUsed,
+            findings: evaluation.findings?.length ? evaluation.findings : details.findings,
+            suggestions: evaluation.suggested_actions?.length ? evaluation.suggested_actions : details.suggestedActions,
+            suggestedActions: details.suggestedActions,
+            missingEvidence: evaluation.missing_evidence?.length ? evaluation.missing_evidence : details.missingEvidence,
+            auditTrail: evaluation.audit_trail?.length ? evaluation.audit_trail : details.auditTrail,
         };
       })
     );

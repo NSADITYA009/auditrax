@@ -18,8 +18,7 @@ import {
   getDashboardOverview,
   getAssessmentCategories,
   listAssessments,
-  reEvaluateAllAssessments,
-  reEvaluateAssessment,
+  startAuditCycle,
 } from "@/lib/services";
 
 export default function AssessmentsPage() {
@@ -32,7 +31,9 @@ export default function AssessmentsPage() {
     status: "all",
     confidence: "all",
     risk: "all",
+    itemsPerPage: "10",
   });
+  const [currentPage, setCurrentPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [isReevaluatingAll, setIsReevaluatingAll] = useState(false);
   const [message, setMessage] = useState("");
@@ -98,16 +99,37 @@ export default function AssessmentsPage() {
       try {
         const status = await getAuditJobStatus(auditJob.jobId);
         if (cancelled) return;
-        setAuditJob(status);
+        
+        // Ensure job object has all required fields for progress tracking
+        const formattedStatus = {
+          ...status,
+          progress: Number(status.progress ?? 0),
+          total: Number(status.total ?? 0),
+          completionPercent: status.total ? Math.round((status.progress / status.total) * 100) : 0,
+        };
+        
+        setAuditJob(formattedStatus);
         if (status.status === "completed" || status.status === "failed" || status.status === "canceled") {
           const [dashboardOverview, assessmentResult] = await Promise.all([
             getDashboardOverview(),
             listAssessments(),
           ]);
           if (cancelled) return;
+          
+          // Enhance assessment data with control ID in title and better category mapping
+          const enhancedAssessments = assessmentResult.map((item) => {
+            const clause = item.controlId?.split('.')[0] || '';
+            const mappedCategory = clauseToCategory[clause] || item.category || 'Other';
+            return {
+              ...item,
+              fullTitle: `${item.controlId} - ${item.title}`,
+              category: mappedCategory,
+            };
+          });
+          
           setOverview(dashboardOverview);
           setAuditJob(dashboardOverview.activeJob ?? null);
-          setAssessments(assessmentResult);
+          setAssessments(enhancedAssessments);
           setIsReevaluatingAll(false);
           return;
         }
@@ -142,6 +164,12 @@ export default function AssessmentsPage() {
       { label: "High-risk", value: overview?.latestAssessment?.high_risk_gaps ?? highRisk, variant: "red", icon: ShieldX },
     ];
   }, [assessments, overview]);
+
+  const averageConfidence = useMemo(() => {
+    if (assessments.length === 0) return 0;
+    const totalConfidence = assessments.reduce((sum, item) => sum + (item.confidence || 0), 0);
+    return Math.round(totalConfidence / assessments.length);
+  }, [assessments]);
 
   const activeJob = auditJob ?? overview?.activeJob ?? null;
   const jobInProgress = activeJob?.status === "running";
@@ -197,6 +225,24 @@ export default function AssessmentsPage() {
     [assessments, filters]
   );
 
+  // Reset to page 1 when filters change
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [filtered]);
+
+  const paginatedData = useMemo(() => {
+    const itemsPerPage = parseInt(filters.itemsPerPage) || 10;
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const endIndex = startIndex + itemsPerPage;
+    return {
+      items: filtered.slice(startIndex, endIndex),
+      totalItems: filtered.length,
+      totalPages: Math.ceil(filtered.length / itemsPerPage),
+      currentPage,
+      itemsPerPage,
+    };
+  }, [filtered, currentPage, filters.itemsPerPage]);
+
   async function handleReevaluate(assessmentId) {
     const updated = await reEvaluateAssessment(assessmentId);
     setAssessments((current) =>
@@ -206,11 +252,27 @@ export default function AssessmentsPage() {
   }
 
   async function handleReevaluateAll() {
+    if (jobInProgress) return;
+
     setIsReevaluatingAll(true);
-    const updates = await reEvaluateAllAssessments();
-    setAssessments(updates);
-    setIsReevaluatingAll(false);
-    setMessage("All visible controls were re-evaluated.");
+    try {
+      const result = await startAuditCycle();
+      setAuditJob({
+        jobId: result.jobId,
+        status: "running",
+        progress: 0,
+        total: 0,
+        completionPercent: 0,
+      });
+    } catch (error) {
+      if (error.status === 409 && error.activeJob) {
+        setAuditJob(error.activeJob);
+        setIsReevaluatingAll(true);
+        return;
+      }
+      setIsReevaluatingAll(false);
+      setMessage(error.message || "Unable to start audit.");
+    }
   }
 
   function setFilter(name, value) {
@@ -250,7 +312,7 @@ export default function AssessmentsPage() {
           leftActions={
             <>
               <Button onClick={handleReevaluateAll} disabled={isReevaluatingAll || jobInProgress}>
-                {isReevaluatingAll ? "Audit All" : "Currently Auditing..."}
+                {jobInProgress ? "Audit in Progress..." : "Start Audit"}
               </Button>
               {jobInProgress ? (
                 <Button variant="secondary" onClick={cancelAudit}>
@@ -265,7 +327,7 @@ export default function AssessmentsPage() {
       <PageStatsCard
         metrics={summaryMetrics}
         contextItems={[
-          { label: "Average confidence", value: `${overview?.latestAssessment?.confidence_floor ?? 0}%` },
+          { label: "Average confidence", value: `${averageConfidence}%` },
           { label: "Last evaluated", value: overview?.latestAssessment?.completed_at ? new Date(overview.latestAssessment.completed_at).toLocaleDateString() : "Today" },
         ]}
       />
@@ -277,8 +339,8 @@ export default function AssessmentsPage() {
       ) : null}
 
       <section className="mb-5 rounded-[var(--radius-lg)] border border-[rgba(148,163,184,0.3)] bg-[rgba(255,255,255,0.78)] p-3 shadow-[0_10px_24px_rgba(15,23,42,0.06)] backdrop-blur-[20px]">
-        <div className="flex flex-wrap gap-4 items-end">
-          <div className="flex-1 min-w-[200px]">
+        <div className="flex flex-wrap items-end justify-start gap-3">
+          <div className="w-full max-w-[420px]">
             <p className="text-[10px] font-semibold text-[#CBD5E1] mb-1">Search</p>
             <Input
               value={filters.search}
@@ -287,7 +349,7 @@ export default function AssessmentsPage() {
             />
           </div>
 
-          <div className="flex-1 min-w-[140px]">
+          <div className="min-w-[140px]">
             <p className="text-[10px] font-semibold text-[#CBD5E1] mb-1">Category</p>
             <Select
               value={filters.category}
@@ -296,7 +358,7 @@ export default function AssessmentsPage() {
             />
           </div>
 
-          <div className="flex-1 min-w-[140px]">
+          <div className="min-w-[140px]">
             <p className="text-[10px] font-semibold text-[#CBD5E1] mb-1">Status</p>
             <Select
               value={filters.status}
@@ -304,15 +366,13 @@ export default function AssessmentsPage() {
               options={[
                 "all",
                 "compliant",
-                "partial",
-                "non_compliant",
-                "missing_evidence",
+                "partial",,
                 "insufficient_evidence",
               ]}
             />
           </div>
 
-          <div className="flex-1 min-w-[140px]">
+          <div className="min-w-[100px]">
             <p className="text-[10px] font-semibold text-[#CBD5E1] mb-1">Confidence</p>
             <Select
               value={filters.confidence}
@@ -321,12 +381,21 @@ export default function AssessmentsPage() {
             />
           </div>
 
-          <div className="flex-1 min-w-[140px]">
+          <div className="min-w-[140px]">
             <p className="text-[10px] font-semibold text-[#CBD5E1] mb-1">Risk</p>
             <Select
               value={filters.risk}
               onChange={(event) => setFilter("risk", event.target.value)}
               options={["all", "Low", "Medium", "High"]}
+            />
+          </div>
+
+          <div className="min-w-[140px]">
+            <p className="text-[10px] font-semibold text-[#CBD5E1] mb-1">Items per page</p>
+            <Select
+              value={filters.itemsPerPage}
+              onChange={(event) => setFilter("itemsPerPage", event.target.value)}
+              options={["5", "10", "25", "50"]}
             />
           </div>
         </div>
@@ -335,6 +404,7 @@ export default function AssessmentsPage() {
       {loading ? (
         <p className="text-sm text-[var(--color-muted)]">Loading assessments...</p>
       ) : (
+        <>
         <TableShell
           columns={[
             "Status",
@@ -345,7 +415,7 @@ export default function AssessmentsPage() {
             "Last evaluated",
             "Action",
           ]}
-          rows={filtered}
+          rows={paginatedData.items}
           emptyTitle="No controls found for this filter."
           emptyDescription="Clear filters to see the full ISO 27001 control set."
           renderRow={(item) => (
@@ -366,27 +436,50 @@ export default function AssessmentsPage() {
                     <Button size="sm">View</Button>
                   </Link>
 
-                  <details className="relative">
-                    <summary className="grid h-9 w-9 cursor-pointer list-none place-items-center rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white/62 text-[var(--color-muted)] shadow-sm backdrop-blur-xl">
-                      ...
-                    </summary>
-                    <div className="absolute right-0 z-10 mt-2 grid w-48 gap-1 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white/78 p-2 shadow-[var(--shadow-soft)] backdrop-blur-xl">
-                      <button
-                        className="rounded px-2 py-1.5 text-left text-sm hover:bg-white/62"
-                        onClick={() => handleReevaluate(item.id)}
-                      >
-                        Re-evaluate
-                      </button>
-                      <button className="rounded px-2 py-1.5 text-left text-sm hover:bg-white/62">
-                        Export Control Report
-                      </button>
-                    </div>
-                  </details>
                 </div>
               </td>
             </tr>
           )}
         />
+
+        {paginatedData.totalPages > 1 && (
+          <div className="mt-4 flex items-center justify-between rounded-[var(--radius-lg)] border border-[rgba(148,163,184,0.3)] bg-[rgba(255,255,255,0.78)] p-4 shadow-[0_10px_24px_rgba(15,23,42,0.06)] backdrop-blur-[20px]">
+            <span className="text-sm text-[var(--color-muted)]">
+              Showing {(paginatedData.currentPage - 1) * paginatedData.itemsPerPage + 1} to {Math.min(paginatedData.currentPage * paginatedData.itemsPerPage, paginatedData.totalItems)} of {paginatedData.totalItems}
+            </span>
+            <div className="flex gap-2">
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
+                disabled={paginatedData.currentPage === 1}
+              >
+                Previous
+              </Button>
+              <div className="flex items-center gap-2">
+                {Array.from({ length: paginatedData.totalPages }, (_, i) => i + 1).map((page) => (
+                  <Button
+                    key={page}
+                    size="sm"
+                    variant={paginatedData.currentPage === page ? "primary" : "secondary"}
+                    onClick={() => setCurrentPage(page)}
+                  >
+                    {page}
+                  </Button>
+                ))}
+              </div>
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => setCurrentPage(prev => Math.min(paginatedData.totalPages, prev + 1))}
+                disabled={paginatedData.currentPage === paginatedData.totalPages}
+              >
+                Next
+              </Button>
+            </div>
+          </div>
+        )}
+        </>
       )}
     </div>
   );
@@ -426,7 +519,15 @@ function AuditProgressBanner({ job }) {
   ];
   
   // Cycle through messages based on progress
-  const messageIndex = Math.floor((Date.now() / 2000)) % messages.length;
+  const [messageIndex, setMessageIndex] = useState(0);
+  
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setMessageIndex((prev) => (prev + 1) % messages.length);
+    }, 2000);
+    
+    return () => window.clearInterval(timer);
+  }, [messages.length]);
   const currentMessage = messages[messageIndex];
   
   return (
