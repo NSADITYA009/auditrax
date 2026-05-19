@@ -259,6 +259,7 @@ export default function OnboardingPage() {
     }
 
     if (step === 4) {
+      router.refresh();
       router.push("/dashboard");
       return;
     }

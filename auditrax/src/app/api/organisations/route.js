@@ -14,17 +14,22 @@ export async function POST(request) {
     const { name, industry, size, region, action } = body;
 
     // Handle invite code regeneration
-    if (action === 'regenerate-invite-code') {
+    if (action === "regenerate-invite-code") {
       // Check if user is owner of the organisation
       const member = await OrganizationMember.findOne({
         org_id: user.org_id,
         user_id: user.user_id,
       }).lean();
 
-      if (!member || member.role !== 'owner') {
+      if (!member || member.role !== "owner") {
         return Response.json(
-          { error: { message: 'Unauthorized: Only organization owner can regenerate invite code' } },
-          { status: 403 }
+          {
+            error: {
+              message:
+                "Unauthorized: Only organization owner can regenerate invite code",
+            },
+          },
+          { status: 403 },
         );
       }
 
@@ -38,35 +43,38 @@ export async function POST(request) {
             invite_code_created_at: new Date(),
           },
         },
-        { new: true }
+        { new: true },
       ).lean();
 
       if (!organization) {
-        return Response.json({ error: { message: 'Organisation not found' } }, { status: 404 });
+        return Response.json(
+          { error: { message: "Organisation not found" } },
+          { status: 404 },
+        );
       }
 
       return Response.json({
-        message: 'Invite code regenerated successfully',
+        message: "Invite code regenerated successfully",
         invite_code: newInviteCode,
         invite_code_created_at: organization.invite_code_created_at,
       });
     }
 
     // Handle member role update
-    if (action === 'update-member-role') {
+    if (action === "update-member-role") {
       const { member_id, role } = body;
 
       if (!member_id || !role) {
         return Response.json(
-          { error: { message: 'member_id and role are required' } },
-          { status: 400 }
+          { error: { message: "member_id and role are required" } },
+          { status: 400 },
         );
       }
 
-      if (!['owner', 'admin'].includes(role)) {
+      if (!["owner", "admin"].includes(role)) {
         return Response.json(
-          { error: { message: 'Invalid role. Must be owner or admin' } },
-          { status: 400 }
+          { error: { message: "Invalid role. Must be owner or admin" } },
+          { status: 400 },
         );
       }
 
@@ -76,10 +84,15 @@ export async function POST(request) {
         user_id: user.user_id,
       }).lean();
 
-      if (!requester || requester.role !== 'owner') {
+      if (!requester || requester.role !== "owner") {
         return Response.json(
-          { error: { message: 'Unauthorized: Only organization owner can update member roles' } },
-          { status: 403 }
+          {
+            error: {
+              message:
+                "Unauthorized: Only organization owner can update member roles",
+            },
+          },
+          { status: 403 },
         );
       }
 
@@ -87,17 +100,20 @@ export async function POST(request) {
       const updated = await OrganizationMember.findByIdAndUpdate(
         member_id,
         { $set: { role } },
-        { new: true }
+        { new: true },
       )
-        .populate('user_id', 'name email image')
+        .populate("user_id", "name email image")
         .lean();
 
       if (!updated) {
-        return Response.json({ error: { message: 'Member not found' } }, { status: 404 });
+        return Response.json(
+          { error: { message: "Member not found" } },
+          { status: 404 },
+        );
       }
 
       return Response.json({
-        message: 'Member role updated successfully',
+        message: "Member role updated successfully",
         member: {
           id: updated._id,
           user_id: updated.user_id._id,
@@ -109,13 +125,13 @@ export async function POST(request) {
     }
 
     // Handle member removal
-    if (action === 'remove-member') {
+    if (action === "remove-member") {
       const { member_id } = body;
 
       if (!member_id) {
         return Response.json(
-          { error: { message: 'member_id is required' } },
-          { status: 400 }
+          { error: { message: "member_id is required" } },
+          { status: 400 },
         );
       }
 
@@ -125,38 +141,56 @@ export async function POST(request) {
         user_id: user.user_id,
       }).lean();
 
-      if (!requester || requester.role !== 'owner') {
+      if (!requester || requester.role !== "owner") {
         return Response.json(
-          { error: { message: 'Unauthorized: Only organization owner can remove members' } },
-          { status: 403 }
+          {
+            error: {
+              message:
+                "Unauthorized: Only organization owner can remove members",
+            },
+          },
+          { status: 403 },
         );
       }
 
-      const memberToDelete = await OrganizationMember.findById(member_id).lean();
-      if (!memberToDelete || memberToDelete.org_id.toString() !== user.org_id.toString()) {
-        return Response.json({ error: { message: 'Member not found' } }, { status: 404 });
+      const memberToDelete =
+        await OrganizationMember.findById(member_id).lean();
+      if (
+        !memberToDelete ||
+        memberToDelete.org_id.toString() !== user.org_id.toString()
+      ) {
+        return Response.json(
+          { error: { message: "Member not found" } },
+          { status: 404 },
+        );
       }
 
       // Prevent removing the owner
-      if (memberToDelete.role === 'owner') {
+      if (memberToDelete.role === "owner") {
         return Response.json(
-          { error: { message: 'Cannot remove organization owner' } },
-          { status: 400 }
+          { error: { message: "Cannot remove organization owner" } },
+          { status: 400 },
         );
       }
 
+      // Delete member record
       await OrganizationMember.findByIdAndDelete(member_id);
 
+      // If the removed member is still pointing at this org, clear their org_id
+      await User.findByIdAndUpdate(memberToDelete.user_id, {
+        $unset: { org_id: 1 },
+      });
+
       return Response.json({
-        message: 'Member removed successfully',
+        message: "Member removed successfully",
       });
     }
 
     // Default: Create new organization
     if (!name) {
       return Response.json(
-        { error: { message: 'name is required' } },
-        { status: 400 }
+        { error: { message: "name is required" } },
+        { status: 400 },
       );
     }
 
@@ -170,18 +204,17 @@ export async function POST(request) {
     });
 
     await User.findByIdAndUpdate(user.user_id, { org_id: organization._id });
-    
+
     // Create organisation member record for the creator (as owner)
     await OrganizationMember.create({
       org_id: organization._id,
       user_id: user.user_id,
-      role: 'owner',
+      role: "owner",
     });
-
 
     return Response.json(
       {
-        message: 'Organisation created successfully',
+        message: "Organisation created successfully",
         organisation: {
           id: organization._id,
           name: organization.name,
@@ -189,10 +222,10 @@ export async function POST(request) {
           created_at: organization.created_at,
         },
       },
-      { status: 201 }
+      { status: 201 },
     );
   } catch (err) {
-    console.error('Organisation operation error:', err);
+    console.error("Organisation operation error:", err);
     return Response.json({ error: { message: err.message } }, { status: 500 });
   }
 }
@@ -204,14 +237,14 @@ export async function GET(request) {
 
   try {
     const { searchParams } = new URL(request.url);
-    const action = searchParams.get('action');
+    const action = searchParams.get("action");
 
-    if (action === 'members') {
+    if (action === "members") {
       // GET /api/organisations?action=members
       const members = await OrganizationMember.find({
         org_id: user.org_id,
       })
-        .populate('user_id', 'name email image')
+        .populate("user_id", "name email image")
         .sort({ created_at: -1 })
         .lean();
 
@@ -229,13 +262,13 @@ export async function GET(request) {
       });
     }
 
-    if (action === 'invite-code') {
+    if (action === "invite-code") {
       // GET /api/organisations?action=invite-code
       const organization = await Organization.findById(user.org_id).lean();
       if (!organization) {
         return Response.json(
-          { error: { message: 'Organisation not found' } },
-          { status: 404 }
+          { error: { message: "Organisation not found" } },
+          { status: 404 },
         );
       }
 
@@ -286,10 +319,15 @@ export async function PATCH(request) {
       user_id: user.user_id,
     }).lean();
 
-    if (!member || !['owner'].includes(member.role)) {
+    if (!member || !["owner"].includes(member.role)) {
       return Response.json(
-        { error: { message: 'Unauthorized: Only owner or admin can update organisation' } },
-        { status: 403 }
+        {
+          error: {
+            message:
+              "Unauthorized: Only owner or admin can update organisation",
+          },
+        },
+        { status: 403 },
       );
     }
 
@@ -299,15 +337,18 @@ export async function PATCH(request) {
     const organization = await Organization.findByIdAndUpdate(
       user.org_id,
       { $set: updates },
-      { new: true }
+      { new: true },
     ).lean();
 
     if (!organization) {
-      return Response.json({ error: { message: 'Organisation not found' } }, { status: 404 });
+      return Response.json(
+        { error: { message: "Organisation not found" } },
+        { status: 404 },
+      );
     }
 
     return Response.json({
-      message: 'Organisation updated successfully',
+      message: "Organisation updated successfully",
       organisation: {
         id: organization._id,
         name: organization.name,
@@ -317,7 +358,7 @@ export async function PATCH(request) {
       },
     });
   } catch (err) {
-    console.error('Organisation update error:', err);
+    console.error("Organisation update error:", err);
     return Response.json({ error: { message: err.message } }, { status: 500 });
   }
 }

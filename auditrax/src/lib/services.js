@@ -156,7 +156,16 @@ export async function removeOrganisationMember(memberId) {
       body: JSON.stringify({ action: "remove-member", member_id: memberId }),
       cache: "no-store",
     });
-    if (!response.ok) throw new Error("Failed to remove member");
+
+    if (!response.ok) {
+      const data = await response.json().catch(() => ({}));
+      const error = new Error(
+        data?.error?.message || "Failed to remove member",
+      );
+      error.status = response.status;
+      throw error;
+    }
+
     // Re-fetch the members list
     const membersResponse = await fetch("/api/organisations?action=members", {
       cache: "no-store",
@@ -164,6 +173,9 @@ export async function removeOrganisationMember(memberId) {
     const data = await membersResponse.json();
     return data.members || [];
   } catch (err) {
+    // Owner/permission failures must bubble up to UI.
+    if (err?.status != null) throw err;
+
     console.warn("Using mock member removal:", err.message);
     await shortDelay();
     organisationMembers = organisationMembers.filter(
