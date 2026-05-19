@@ -1,9 +1,19 @@
 import { inngest } from "./client";
 import { Pinecone } from "@pinecone-database/pinecone";
-import { Assessment, AssessmentSummary, Evaluation, Job, Organization, IsoRequirement } from "../lib/models.js";
+import {
+  Assessment,
+  AssessmentSummary,
+  Evaluation,
+  Job,
+  Organization,
+  IsoRequirement,
+} from "../lib/models.js";
 import ensureDb from "../lib/db.js";
 import controls from "../data/iso27001-controls.json";
-import { normalizeEvaluationPayload, toPercentage } from "../lib/evaluation-utils.js";
+import {
+  normalizeEvaluationPayload,
+  toPercentage,
+} from "../lib/evaluation-utils.js";
 
 const pinecone = new Pinecone({ apiKey: process.env.PINECONE_API_KEY });
 const THEME_KEYS = ["organizational", "people", "physical", "technological"];
@@ -13,11 +23,11 @@ async function queryPinecone(orgId, queryText) {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "Authorization": `Bearer ${process.env.OPENAI_API_KEY}`,
+      Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
     },
     body: JSON.stringify({ model: "text-embedding-3-small", input: queryText }),
   });
-  
+
   if (!res.ok) {
     console.error(`OpenAI embeddings error: ${res.status} ${res.statusText}`);
     return null;
@@ -32,17 +42,21 @@ async function queryPinecone(orgId, queryText) {
 
   const queryEmbedding = data.data[0].embedding;
 
-  const index = pinecone.index(process.env.PINECONE_INDEX_NAME).namespace(orgId);
+  const index = pinecone
+    .index(process.env.PINECONE_INDEX_NAME)
+    .namespace(orgId);
   const results = await index.query({
     vector: queryEmbedding,
     topK: 3,
     includeMetadata: true,
   });
 
-  return results.matches.map((m) => ({
-    text: m.metadata.text,
-    vectorId: m.id,
-  })).filter(m => m.text);
+  return results.matches
+    .map((m) => ({
+      text: m.metadata.text,
+      vectorId: m.id,
+    }))
+    .filter((m) => m.text);
 }
 
 async function assessControl(control, evidenceChunks) {
@@ -50,7 +64,7 @@ async function assessControl(control, evidenceChunks) {
   if (!evidenceChunks || evidenceChunks.length === 0) {
     evidence = "No relevant evidence found.";
   } else {
-    evidence = evidenceChunks.map(e => e.text).join("\n\n---\n\n");
+    evidence = evidenceChunks.map((e) => e.text).join("\n\n---\n\n");
   }
 
   let retries = 3;
@@ -62,71 +76,72 @@ async function assessControl(control, evidenceChunks) {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${process.env.OPENAI_API_KEY}`,
+          Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
         },
         body: JSON.stringify({
           model: "gpt-4o-mini",
           messages: [
             {
               role: "system",
-              content: `You are a senior ISO/IEC 27001:2022 Lead Auditor with 15 years of experience.
-Your role is to assess evidence against control requirements and return a structured JSON audit finding.
-Be precise, objective, and evidence-driven. Never infer compliance without supporting evidence.
-Respond ONLY with valid JSON — no markdown, no preamble.`,
-            },
-            {
-              role: "user",
-              content: `Assess the following ISO/IEC 27001:2022 control against the provided evidence.
+              content: `You are a senior ISO/IEC 27001:2022 Lead Auditor. Your role is to assess evidence against control requirements and return a structured JSON audit finding.
+                        Be precise, objective, and evidence-driven. Never infer compliance without supporting evidence.
+                        Respond ONLY with valid JSON — no markdown, no preamble.`,
+                                    },
+                                    {
+                                      role: "user",
+                                      content: `Assess the following ISO/IEC 27001:2022 control against the provided evidence.
 
-━━━ CONTROL ━━━
-ID:          ${control.id}
-Title:       ${control.title}
-Requirement: ${control.description}
+                        ━━━ CONTROL ━━━
+                        ID:          ${control.id}
+                        Title:       ${control.title}
+                        Requirement: ${control.description}
 
-━━━ EVIDENCE ━━━
-${evidence?.trim() || "No evidence provided."}
+                        ━━━ EVIDENCE ━━━
+                        ${evidence?.trim() || "No evidence provided."}
 
-━━━ INSTRUCTIONS ━━━
-Evaluate whether the evidence demonstrates implementation of this control.
-Apply professional skepticism — partial or implied evidence is NOT full compliance.
+                        ━━━ INSTRUCTIONS ━━━
+                        Evaluate whether the evidence demonstrates implementation of this control.
+                        Apply professional skepticism — partial or implied evidence is NOT full compliance.
 
-Assign one of the following statuses:
-  • "compliant"              - Control is fully implemented, documented, and consistently applied
-  • "partially_compliant"    - Some implementation exists but has gaps, inconsistencies, or missing documentation
-  • "insufficient_evidence"  - Evidence is absent or too vague to make a determination
+                        Assign one of the following statuses:
+                          • "compliant"              - Control is fully implemented, documented, and consistently applied
+                          • "partially_compliant"    - Some implementation exists but has gaps, inconsistencies, or missing documentation
+                          • "insufficient_evidence"  - Evidence is absent or too vague to make a determination
 
-━━━ RESPONSE SCHEMA ━━━
-Return exactly this JSON structure:
-{
-  "controlId": "${control.id}",
-  "status": "compliant" | "partially_compliant" | "insufficient_evidence",
-  "confidence": <integer 0-100>,
-  "rationale": "<4-5 sentences citing specific evidence. State what was found, what it demonstrates, and any gaps.>",
-  "evidenceUsed": [
-    { "quote": "<exact excerpt from evidence>", "relevance": "<why this excerpt supports the finding>" }
-  ],
-  "suggestedActions": [
-    "<Specific, actionable remediation step>",
-    "<Another step if applicable>"
-  ],
-  "auditRisk": "low" | "medium" | "high"
-}
+                        ━━━ RESPONSE SCHEMA ━━━
+                        Return exactly this JSON structure:
+                        {
+                          "controlId": "${control.id}",
+                          "status": "compliant" | "partially_compliant" | "insufficient_evidence",
+                          "confidence": <integer 0-100>,
+                          "rationale": "<4-5 sentences citing specific evidence. State what was found, what it demonstrates, and any gaps.>",
+                          "evidenceUsed": [
+                            { "quote": "<exact excerpt from evidence>", "relevance": "<why this excerpt supports the finding>" }
+                          ],
+                          "suggestedActions": [
+                            "<Specific, actionable remediation step>",
+                            "<Another step if applicable>"
+                          ],
+                          "auditRisk": "low" | "medium" | "high"
+                        }
 
-Rules:
-- "confidence" should reflect certainty in the finding, not the compliance level
-- "auditRisk" reflects the risk to the organisation if this finding is unresolved`,
+                        Rules:
+                        - "confidence" should reflect certainty in the finding, not the compliance level
+                        - "auditRisk" reflects the risk to the organisation if this finding is unresolved`,
             },
           ],
           response_format: { type: "json_object" },
-          temperature: 0.1,      // Near-deterministic for audit consistency
-          max_tokens: 800,       // Sufficient for full structured response
+          temperature: 0.1, // Near-deterministic for audit consistency
+          max_tokens: 800, // Sufficient for full structured response
         }),
       });
 
       if (res.status === 429) {
         const waitTime = 2000; // Exponential backoff: 1s, 2s, 4s
-        console.log(`[${control.id}] Rate limited. Waiting ${waitTime}ms before retry...`);
-        await new Promise(resolve => setTimeout(resolve, waitTime));
+        console.log(
+          `[${control.id}] Rate limited. Waiting ${waitTime}ms before retry...`,
+        );
+        await new Promise((resolve) => setTimeout(resolve, waitTime));
         retries--;
         continue;
       }
@@ -136,7 +151,7 @@ Rules:
       }
 
       const data = await res.json();
-      
+
       if (!data.choices || !data.choices[0] || !data.choices[0].message) {
         throw new Error(`Invalid OpenAI response: ${JSON.stringify(data)}`);
       }
@@ -148,7 +163,7 @@ Rules:
       retries--;
       const waitTime = 2000;
       console.log(`[${control.id}] Error, retrying in ${waitTime}ms...`);
-      await new Promise(resolve => setTimeout(resolve, waitTime));
+      await new Promise((resolve) => setTimeout(resolve, waitTime));
     }
   }
 
@@ -160,7 +175,7 @@ function normalizeAssessmentOutcome(rawAssessment) {
 }
 
 export const assessmentJob = inngest.createFunction(
-  { 
+  {
     id: "assessment-job",
     retries: 3,
     triggers: [{ event: "assessment/run" }],
@@ -176,7 +191,7 @@ export const assessmentJob = inngest.createFunction(
     let requirementMap = new Map();
     let canceled = false;
 
-    
+    let controlStart = Date.now();
     // Step 1: Fetch assessment and organization
     try {
       await step.run("fetch-assessment-org", async () => {
@@ -201,18 +216,24 @@ export const assessmentJob = inngest.createFunction(
           .select("_id code theme")
           .lean();
 
-        requirementMap = new Map(requirements.map((requirement) => [requirement.code, requirement]));
+        requirementMap = new Map(
+          requirements.map((requirement) => [requirement.code, requirement]),
+        );
       });
     } catch (err) {
       console.error("Failed to fetch assessment/org:", err.message);
       throw err;
     }
+    console.log(
+      `Step 1 TIME TAKEN: ${(Date.now() - controlStart) / 1000}s`
+    );
+    controlStart = Date.now();
 
     async function isCanceled() {
       const latestJob = await Job.findOne({ jobId }).select("status").lean();
       return latestJob?.status === "canceled";
     }
-    
+
     // Step 2: Initialize job with total control count
     try {
       await step.run("mark-running", async () => {
@@ -222,20 +243,23 @@ export const assessmentJob = inngest.createFunction(
         }
         await Job.updateOne(
           { jobId },
-          { 
-            $set: { 
-              status: "running", 
+          {
+            $set: {
+              status: "running",
               total: controls.length,
               progress: 0,
-            } 
-          }
+            },
+          },
         );
       });
     } catch (err) {
       console.error("Failed to mark job as running:", err.message);
       throw err;
     }
-    
+    console.log(
+      `Step 2 TIME TAKEN: ${(Date.now() - controlStart) / 1000}s`
+    );
+
     // Step 3: Assess each control
     for (let i = 0; i < controls.length; i++) {
       if (await isCanceled()) {
@@ -243,94 +267,125 @@ export const assessmentJob = inngest.createFunction(
         break;
       }
 
-      // Add small delay between assessments to avoid rate limiting
-      if (i > 0) {
-        const delay = 3000;
-        await new Promise(r => setTimeout(r, delay));
-      }
-
       const control = controls[i];
       const requirement = requirementMap.get(control.id);
 
-      const result = await step.run(`assess-control-${control.id}`, async () => {
-        try {
-          console.log(`[${control.id}] Querying Pinecone...`);
-          const evidenceChunks = await queryPinecone(orgId, `${control.title}: ${control.description}`);
-          console.log(`[${control.id}] Evidence chunks:`, evidenceChunks?.length || 0);
-          
-          console.log(`[${control.id}] Assessing with OpenAI...`);
-          const rawAssessment = await assessControl(control, evidenceChunks);
-          console.log(rawAssessment)
-          const assessment = normalizeAssessmentOutcome(rawAssessment);
-          console.log(assessment)
-          console.log(`[${control.id}] Assessment complete:`, assessment.status);
+      const result = await step.run(
+        `assess-control-${control.id}`,
 
-          const evaluation = await Evaluation.findOneAndUpdate(
-            { assessment_id: assessmentId, control_id: control.id },
-            {
-              $set: {
-                assessment_id: assessmentId,
-                org_id: orgId,
-                requirement_id: requirement?._id ?? null,
-                control_id: control.id,
-                control_title: control.title,
-                compliance: assessment.compliance,
-                confidence_score: toPercentage(assessment.confidence) / 100,
-                rationale: assessment.rationale,
-                evaluation_result: {
-                  raw: rawAssessment,
-                  ...assessment,
+        async () => {
+          try {
+            controlStart = Date.now();
+            console.log(`[${control.id}] Querying Pinecone...`);
+            const evidenceChunks = await queryPinecone(
+              orgId,
+              `${control.title}: ${control.description}`,
+            );
+            console.log(
+              `[${control.id}] Evidence chunks:`,
+              evidenceChunks?.length || 0,
+            );
+            console.log(
+              `${control.id} QUERY TIME TAKEN: ${(Date.now() - controlStart) / 1000}s`
+            );
+            controlStart = Date.now();
+
+            console.log(`[${control.id}] Assessing with OpenAI...`);
+            const rawAssessment = await assessControl(control, evidenceChunks);
+            console.log(
+              `${control.id} assess TIME TAKEN: ${(Date.now() - controlStart) / 1000}s`
+            );
+            controlStart = Date.now();
+            const assessment = normalizeAssessmentOutcome(rawAssessment);
+            console.log(assessment);
+            console.log(
+              `[${control.id}] Assessment complete:`,
+              assessment.status,
+            );
+            console.log(
+              `${control.id} Normalize TIME TAKEN: ${(Date.now() - controlStart) / 1000}s`
+            );
+            controlStart = Date.now();
+
+
+            const evaluation = await Evaluation.findOneAndUpdate(
+              { assessment_id: assessmentId, control_id: control.id },
+              {
+                $set: {
+                  assessment_id: assessmentId,
+                  org_id: orgId,
+                  requirement_id: requirement?._id ?? null,
+                  control_id: control.id,
+                  control_title: control.title,
+                  compliance: assessment.compliance,
+                  confidence_score: toPercentage(assessment.confidence) / 100,
+                  rationale: assessment.rationale,
+                  evaluation_result: {
+                    raw: rawAssessment,
+                    ...assessment,
+                  },
+                  ai_summary: assessment.aiSummary,
+                  audit_risk: assessment.auditRisk,
+                  confidence_label: assessment.confidenceLabel,
+                  evidence_used: assessment.evidenceUsed,
+                  findings: assessment.findings,
+                  suggested_actions: assessment.suggestedActions,
+                  missing_evidence: assessment.missingEvidence,
+                  audit_trail: assessment.auditTrail,
+                  evaluated_at: new Date(),
                 },
-                ai_summary: assessment.aiSummary,
-                audit_risk: assessment.auditRisk,
-                confidence_label: assessment.confidenceLabel,
-                evidence_used: assessment.evidenceUsed,
-                findings: assessment.findings,
-                suggested_actions: assessment.suggestedActions,
-                missing_evidence: assessment.missingEvidence,
-                audit_trail: assessment.auditTrail,
-                evaluated_at: new Date(),
+                $setOnInsert: {},
               },
-              $setOnInsert: {},
-            },
-            { upsert: true, new: true, setDefaultsOnInsert: true }
-          );
+              { upsert: true, new: true, setDefaultsOnInsert: true },
+            );
+            console.log(
+              `${control.id} update mongo TIME TAKEN: ${(Date.now() - controlStart) / 1000}s`
+            );
+            controlStart = Date.now();
 
-          await Job.updateOne({ jobId }, { $set: { progress: i + 1, currentControl: `${control.id} - ${control.title}` } });
+            await Job.updateOne(
+              { jobId },
+              {
+                $set: {
+                  progress: i + 1,
+                  currentControl: `${control.id} - ${control.title}`,
+                },
+              },
+            );
 
-          return {
-            controlId: control.id,
-            controlTitle: control.title,
-            clause: control.clause,
-            status: assessment.compliance,
-            rawStatus: assessment.status,
-            confidence: assessment.confidence,
-            rationale: assessment.rationale,
-            evidenceUsed: assessment.evidenceUsed,
-            findings: assessment.findings,
-            suggestedActions: assessment.suggestedActions,
-            missingEvidence: assessment.missingEvidence,
-            auditTrail: assessment.auditTrail,
-            evaluationId: evaluation._id,
-            assessedAt: new Date(),
-          };
-        } catch (err) {
-          console.error(`Error assessing control ${control.id}:`, err.message, err.stack);
+            return assessment;
+          } catch (err) {
+            console.error(
+              `Error assessing control ${control.id}:`,
+              err.message,
+              err.stack,
+            );
 
-          const evaluation = await Evaluation.findOneAndUpdate(
-            { assessment_id: assessmentId, control_id: control.id },
-            {
-              $set: {
-                assessment_id: assessmentId,
-                org_id: orgId,
-                requirement_id: requirement?._id ?? null,
-                control_id: control.id,
-                control_title: control.title,
-                compliance: "insufficient_evidence",
-                confidence_score: 0,
-                rationale: `Error during assessment: ${err.message}`,
-                evaluation_result: {
-                  raw: {
+            const evaluation = await Evaluation.findOneAndUpdate(
+              { assessment_id: assessmentId, control_id: control.id },
+              {
+                $set: {
+                  assessment_id: assessmentId,
+                  org_id: orgId,
+                  requirement_id: requirement?._id ?? null,
+                  control_id: control.id,
+                  control_title: control.title,
+                  compliance: "insufficient_evidence",
+                  confidence_score: 0,
+                  rationale: `Error during assessment: ${err.message}`,
+                  evaluation_result: {
+                    raw: {
+                      status: "insufficient_evidence",
+                      confidence: 0,
+                      rationale: `Error during assessment: ${err.message}`,
+                      evidenceUsed: [],
+                      findings: [],
+                      suggestedActions: ["Review assessment"],
+                      missingEvidence: [],
+                      auditTrail: [],
+                      aiSummary: `Error during assessment: ${err.message}`,
+                      auditRisk: "high",
+                    },
                     status: "insufficient_evidence",
                     confidence: 0,
                     rationale: `Error during assessment: ${err.message}`,
@@ -342,51 +397,41 @@ export const assessmentJob = inngest.createFunction(
                     aiSummary: `Error during assessment: ${err.message}`,
                     auditRisk: "high",
                   },
-                  status: "insufficient_evidence",
-                  confidence: 0,
-                  rationale: `Error during assessment: ${err.message}`,
-                  evidenceUsed: [],
+                  ai_summary: `Error during assessment: ${err.message}`,
+                  audit_risk: "high",
+                  confidence_label: "0%",
+                  evidence_used: [],
                   findings: [],
-                  suggestedActions: ["Review assessment"],
-                  missingEvidence: [],
-                  auditTrail: [],
-                  aiSummary: `Error during assessment: ${err.message}`,
-                  auditRisk: "high",
+                  suggested_actions: ["Review assessment"],
+                  missing_evidence: [],
+                  audit_trail: [],
+                  evaluated_at: new Date(),
                 },
-                ai_summary: `Error during assessment: ${err.message}`,
-                audit_risk: "high",
-                confidence_label: "0%",
-                evidence_used: [],
-                findings: [],
-                suggested_actions: ["Review assessment"],
-                missing_evidence: [],
-                audit_trail: [],
-                evaluated_at: new Date(),
+                $setOnInsert: {},
               },
-              $setOnInsert: {},
-            },
-            { upsert: true, new: true, setDefaultsOnInsert: true }
-          );
+              { upsert: true, new: true, setDefaultsOnInsert: true },
+            );
 
-          await Job.updateOne({ jobId }, { $set: { progress: i + 1 } });
+            await Job.updateOne({ jobId }, { $set: { progress: i + 1 } });
 
-          return {
-            controlId: control.id,
-            controlTitle: control.title,
-            clause: control.clause,
-            status: "insufficient_evidence",
-            confidence: 0,
-            rationale: `Error during assessment: ${err.message}`,
-            evidenceUsed: [],
-            findings: [],
-            suggestedActions: ["Review assessment"],
-            missingEvidence: [],
-            auditTrail: [],
-            evaluationId: evaluation._id,
-            assessedAt: new Date(),
-          };
+            return {
+              controlId: control.id,
+              controlTitle: control.title,
+              clause: control.clause,
+              status: "insufficient_evidence",
+              confidence: 0,
+              rationale: `Error during assessment: ${err.message}`,
+              evidenceUsed: [],
+              findings: [],
+              suggestedActions: ["Review assessment"],
+              missingEvidence: [],
+              auditTrail: [],
+              evaluationId: evaluation._id,
+              assessedAt: new Date(),
+            };
           }
-      });
+        },
+      );
 
       results.push(result);
     }
@@ -404,7 +449,7 @@ export const assessmentJob = inngest.createFunction(
               status: "canceled",
               completedAt: new Date(),
             },
-          }
+          },
         );
 
         await Assessment.updateOne(
@@ -414,7 +459,7 @@ export const assessmentJob = inngest.createFunction(
               status: "failed",
               completed_at: new Date(),
             },
-          }
+          },
         );
       });
 
@@ -432,17 +477,50 @@ export const assessmentJob = inngest.createFunction(
     try {
       await step.run("finalize-assessment", async () => {
         const totalControls = results.length;
-        const compliant_count = results.filter(r => r.status === "compliant").length;
-        const partial_count = results.filter(r => r.status === "partial").length;
-        const non_compliant_count = results.filter(r => r.status === "non_compliant").length;
-        const insufficient_count = results.filter(r => r.status === "insufficient_evidence").length;
+        const compliant_count = results.filter(
+          (r) => r.compliance === "compliant",
+        ).length;
+        const partial_count = results.filter(
+          (r) => r.compliance === "partial",
+        ).length;
+        const non_compliant_count = results.filter(
+          (r) => r.compliance === "non_compliant",
+        ).length;
+        const insufficient_count = results.filter(
+          (r) => r.compliance === "insufficient_evidence",
+        ).length;
         const high_risk_gaps = non_compliant_count + insufficient_count;
-        const evidence_coverage = totalControls ? Math.round(((totalControls - insufficient_count) / totalControls) * 100) : 0;
-        const confidence_floor = results.length ? Math.round(Math.min(...results.map((result) => Number(result.confidence) || 0))) : 0;
-        const average_confidence = results.length ? Math.round(results.reduce((sum, result) => sum + (Number(result.confidence) || 0), 0) / results.length) : 0;
-        const overall_score = totalControls ? ((compliant_count + partial_count * 0.5) / totalControls) * 100 : 0;
+        const evidence_coverage = totalControls
+          ? Math.round(
+              ((totalControls - insufficient_count) / totalControls) * 100,
+            )
+          : 0;
+        const confidence_floor = results.length
+          ? Math.round(
+              Math.min(
+                ...results.map((result) => Number(result.confidence) || 0),
+              ),
+            )
+          : 0;
+        const average_confidence = results.length
+          ? Math.round(
+              results.reduce(
+                (sum, result) => sum + (Number(result.confidence) || 0),
+                0,
+              ) / results.length,
+            )
+          : 0;
+        const overall_score = totalControls
+          ? ((compliant_count + partial_count * 0.5) / totalControls) * 100
+          : 0;
         const by_theme = THEME_KEYS.reduce((acc, key) => {
-          acc[key] = { compliant: 0, partial: 0, non_compliant: 0, insufficient: 0, total: 0 };
+          acc[key] = {
+            compliant: 0,
+            partial: 0,
+            non_compliant: 0,
+            insufficient: 0,
+            total: 0,
+          };
           return acc;
         }, {});
 
@@ -451,9 +529,10 @@ export const assessmentJob = inngest.createFunction(
           const theme = requirement?.theme;
           if (!theme || !by_theme[theme]) continue;
           by_theme[theme].total += 1;
-          if (result.status === "compliant") by_theme[theme].compliant += 1;
-          else if (result.status === "partial") by_theme[theme].partial += 1;
-          else if (result.status === "non_compliant") by_theme[theme].non_compliant += 1;
+          if (result.compliance === "compliant") by_theme[theme].compliant += 1;
+          else if (result.compliance === "partial") by_theme[theme].partial += 1;
+          else if (result.compliance === "non_compliant")
+            by_theme[theme].non_compliant += 1;
           else by_theme[theme].insufficient += 1;
         }
 
@@ -473,8 +552,8 @@ export const assessmentJob = inngest.createFunction(
               average_confidence,
               high_risk_gaps,
               completed_at: new Date(),
-            }
-          }
+            },
+          },
         );
 
         await AssessmentSummary.findOneAndUpdate(
@@ -497,9 +576,9 @@ export const assessmentJob = inngest.createFunction(
               high_risk_gaps,
               by_theme,
               completed_at: new Date(),
-            }
+            },
           },
-          { upsert: true, new: true, setDefaultsOnInsert: true }
+          { upsert: true, new: true, setDefaultsOnInsert: true },
         );
 
         await Job.updateOne(
@@ -508,12 +587,14 @@ export const assessmentJob = inngest.createFunction(
             $set: {
               status: "completed",
               completedAt: new Date(),
-            }
-          }
+            },
+          },
         );
 
         console.log("Assessment completed successfully!");
-        console.log(`Compliant: ${compliant_count}, Partial: ${partial_count}, Non-Compliant: ${non_compliant_count}, Insufficient: ${insufficient_count}`);
+        console.log(
+          `Compliant: ${compliant_count}, Partial: ${partial_count}, Non-Compliant: ${non_compliant_count}, Insufficient: ${insufficient_count}`,
+        );
         console.log(`Overall Score: ${overall_score.toFixed(1)}%`);
       });
     } catch (err) {
@@ -528,7 +609,7 @@ export const assessmentJob = inngest.createFunction(
             status: "failed",
           },
         },
-        { upsert: true, new: true, setDefaultsOnInsert: true }
+        { upsert: true, new: true, setDefaultsOnInsert: true },
       );
       await Job.updateOne(
         { jobId },
@@ -536,8 +617,8 @@ export const assessmentJob = inngest.createFunction(
           $set: {
             status: "failed",
             error: err.message,
-          }
-        }
+          },
+        },
       );
       throw err;
     }
@@ -549,6 +630,5 @@ export const assessmentJob = inngest.createFunction(
       orgId,
       controlsEvaluated: results.length,
     };
-  }
+  },
 );
-

@@ -18,7 +18,7 @@ export async function POST(request) {
       );
     }
 
-    const { email, name, organisationName, password } = validation.data;
+    const { email, name, password } = validation.data;
     const cleanEmail = email.toLowerCase().trim();
 
     const existingUser = await User.findOne({ email: cleanEmail });
@@ -32,15 +32,10 @@ export async function POST(request) {
 
     const passwordHash = await hashPassword(password);
 
-    const organisation = await Organization.create({
-      name: organisationName,
-    });
-
     const user = await User.create({
       email: cleanEmail,
       name,
       passwordHash,
-      org_id: organisation._id,
     });
 
     return NextResponse.json(
@@ -51,7 +46,7 @@ export async function POST(request) {
           email: user.email,
           name: user.name,
           role: user.role,
-          org_id: user.org_id.toString(),
+          org_id: null,
           created_at: user.created_at,
         },
       },

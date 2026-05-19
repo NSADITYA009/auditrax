@@ -311,12 +311,9 @@ export default function LandingPage() {
           AuditTrax
         </Link>
         <ul className="footer-links">
-          <li><a href="#privacy">Privacy</a></li>
-          <li><a href="#terms">Terms</a></li>
-          <li><a href="#security">Security</a></li>
           <li><Link href="/contact">Contact</Link></li>
         </ul>
-        <p className="footer-copy">© 2025 AuditTrax. Built for security-first teams.</p>
+        <p className="footer-copy">© 2026 AuditTrax. </p>
       </footer>
     </div>
   )

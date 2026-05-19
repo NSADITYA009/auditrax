@@ -1,6 +1,6 @@
-import ensureDb from '@/lib/db.js';
-import { requireApiUser } from '@/lib/requireApiUser.js';
-import { Organization, User } from '@/lib/models.js';
+import ensureDb from "@/lib/db.js";
+import { requireApiUser } from "@/lib/requireApiUser.js";
+import { Organization, OrganizationMember, User } from "@/lib/models.js";
 
 export async function POST(request) {
   await ensureDb();
@@ -12,18 +12,34 @@ export async function POST(request) {
     const { invite_code } = body;
 
     if (!invite_code) {
-      return Response.json({ error: { message: 'invite_code is required' } }, { status: 400 });
+      return Response.json(
+        { error: { message: "invite_code is required" } },
+        { status: 400 },
+      );
     }
 
-    const organization = await Organization.findOne({ invite_code: invite_code.toUpperCase() });
+    const organization = await Organization.findOne({
+      invite_code: invite_code.toUpperCase(),
+    });
     if (!organization) {
-      return Response.json({ error: { message: 'Invalid invite code' } }, { status: 404 });
+      return Response.json(
+        { error: { message: "Invalid invite code" } },
+        { status: 404 },
+      );
     }
 
-    await User.findByIdAndUpdate(user.id, { org_id: organization._id });
+    await User.findByIdAndUpdate(user.user_id, { org_id: organization._id });
+
+    // Create organisation member record for the joining user (as admin)
+    await OrganizationMember.create({
+      org_id: organization._id,
+      user_id: user.user_id,
+      role: "admin",
+      invited_by: null,
+    });
 
     return Response.json({
-      message: 'Successfully joined organisation',
+      message: "Successfully joined organisation",
       organisation: {
         id: organization._id,
         name: organization.name,
@@ -33,7 +49,7 @@ export async function POST(request) {
       },
     });
   } catch (err) {
-    console.error('Join organisation error:', err);
+    console.error("Join organisation error:", err);
     return Response.json({ error: { message: err.message } }, { status: 500 });
   }
 }

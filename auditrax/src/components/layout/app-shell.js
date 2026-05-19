@@ -5,7 +5,7 @@ import { signOut, useSession } from "next-auth/react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { CircleUserRound, Crown, Menu, Moon, PanelLeftClose, PanelLeftOpen, Sun, X } from "lucide-react";
+import { CircleUserRound, Crown, Menu, Moon, PanelLeftClose, PanelLeftOpen, Sun, X, Shield } from "lucide-react";
 
 import { PageTransition } from "@/components/layout/PageTransition";
 import { Button } from "@/components/ui/button";
@@ -159,8 +159,8 @@ export function AppShell({ children }) {
               className={cn("flex items-center gap-3 text-lg font-semibold text-white", isSidebarCollapsed ? "justify-center" : "")}
               aria-label="Auditrax home"
             >
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-dark text-sm font-bold text-[var(--color-sidebar)]">
-                A
+              <span className="grid size-[42px] place-items-center rounded-[14px] border border-[rgba(186,215,247,0.24)] bg-[linear-gradient(135deg,rgba(34,211,238,0.24),rgba(37,99,235,0.45))] text-[#D8ECF8] shadow-[0_10px_28px_rgba(37,99,235,0.24),inset_0_1px_0_rgba(255,255,255,0.2)]">
+                <Shield className="size-5" aria-hidden="true" />
               </span>
               <span
                 className={cn(
@@ -244,12 +244,7 @@ export function AppShell({ children }) {
                     className={cn("group flex items-center gap-2 text-left", isSidebarCollapsed ? "justify-center" : "w-full")}
                   >
                   <span className="grid size-9 place-items-center overflow-hidden rounded-full border border-[rgba(148,163,184,0.22)] bg-[rgba(255,255,255,0.10)] text-sm font-bold text-white">
-                    {profileImage ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={profileImage} alt={profileName} className="h-full w-full object-cover" />
-                    ) : (
-                      <CircleUserRound className="size-5 text-white" aria-hidden="true" />
-                    )}
+                    <CircleUserRound className="size-5 text-white" aria-hidden="true" />
                   </span>
                   {!isSidebarCollapsed ? (
                     <span className="min-w-0">
@@ -339,12 +334,7 @@ export function AppShell({ children }) {
                 <details className="relative">
                   <summary className="avatar-button flex cursor-pointer list-none items-center gap-2 text-sm font-medium">
                     <span className="avatar-chip grid size-7 place-items-center overflow-hidden rounded-full text-xs font-bold text-white">
-                      {profileImage ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={profileImage} alt={profileName} className="h-full w-full object-cover" />
-                      ) : (
                         <CircleUserRound className="size-4 text-white" aria-hidden="true" />
-                      )}
                     </span>
                     <ChevronIcon />
                   </summary>

@@ -339,58 +339,60 @@ export default function AssessmentsPage() {
       ) : null}
 
       <section className="mb-5 rounded-[var(--radius-lg)] border border-[rgba(148,163,184,0.3)] bg-[rgba(255,255,255,0.78)] p-3 shadow-[0_10px_24px_rgba(15,23,42,0.06)] backdrop-blur-[20px]">
-        <div className="flex flex-wrap items-end justify-start gap-3">
-          <div className="w-full max-w-[420px]">
-            <p className="text-[10px] font-semibold text-[#CBD5E1] mb-1">Search</p>
-            <Input
-              value={filters.search}
-              onChange={(event) => setFilter("search", event.target.value)}
-              placeholder="Search controls"
-            />
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div className="flex flex-wrap items-end gap-3 flex-1">
+            <div className="min-w-[200px] max-w-[300px]">
+              <p className="text-[10px] font-semibold text-[#CBD5E1] mb-1">Search</p>
+              <Input
+                value={filters.search}
+                onChange={(event) => setFilter("search", event.target.value)}
+                placeholder="Search controls"
+              />
+            </div>
+
+            <div className="min-w-[140px]">
+              <p className="text-[10px] font-semibold text-[#CBD5E1] mb-1">Category</p>
+              <Select
+                value={filters.category}
+                onChange={(event) => setFilter("category", event.target.value)}
+                options={["all", ...categories]}
+              />
+            </div>
+
+            <div className="min-w-[140px]">
+              <p className="text-[10px] font-semibold text-[#CBD5E1] mb-1">Status</p>
+              <Select
+                value={filters.status}
+                onChange={(event) => setFilter("status", event.target.value)}
+                options={[
+                  "all",
+                  "compliant",
+                  "partial",,
+                  "insufficient_evidence",
+                ]}
+              />
+            </div>
+
+            <div className="min-w-[100px]">
+              <p className="text-[10px] font-semibold text-[#CBD5E1] mb-1">Confidence</p>
+              <Select
+                value={filters.confidence}
+                onChange={(event) => setFilter("confidence", event.target.value)}
+                options={["all", "high", "medium", "low"]}
+              />
+            </div>
+
+            <div className="min-w-[140px]">
+              <p className="text-[10px] font-semibold text-[#CBD5E1] mb-1">Risk</p>
+              <Select
+                value={filters.risk}
+                onChange={(event) => setFilter("risk", event.target.value)}
+                options={["all", "Low", "Medium", "High"]}
+              />
+            </div>
           </div>
 
-          <div className="min-w-[140px]">
-            <p className="text-[10px] font-semibold text-[#CBD5E1] mb-1">Category</p>
-            <Select
-              value={filters.category}
-              onChange={(event) => setFilter("category", event.target.value)}
-              options={["all", ...categories]}
-            />
-          </div>
-
-          <div className="min-w-[140px]">
-            <p className="text-[10px] font-semibold text-[#CBD5E1] mb-1">Status</p>
-            <Select
-              value={filters.status}
-              onChange={(event) => setFilter("status", event.target.value)}
-              options={[
-                "all",
-                "compliant",
-                "partial",,
-                "insufficient_evidence",
-              ]}
-            />
-          </div>
-
-          <div className="min-w-[100px]">
-            <p className="text-[10px] font-semibold text-[#CBD5E1] mb-1">Confidence</p>
-            <Select
-              value={filters.confidence}
-              onChange={(event) => setFilter("confidence", event.target.value)}
-              options={["all", "high", "medium", "low"]}
-            />
-          </div>
-
-          <div className="min-w-[140px]">
-            <p className="text-[10px] font-semibold text-[#CBD5E1] mb-1">Risk</p>
-            <Select
-              value={filters.risk}
-              onChange={(event) => setFilter("risk", event.target.value)}
-              options={["all", "Low", "Medium", "High"]}
-            />
-          </div>
-
-          <div className="min-w-[140px]">
+          <div className="min-w-[140px] flex-shrink-0">
             <p className="text-[10px] font-semibold text-[#CBD5E1] mb-1">Items per page</p>
             <Select
               value={filters.itemsPerPage}
