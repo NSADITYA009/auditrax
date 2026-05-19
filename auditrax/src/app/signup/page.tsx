@@ -29,7 +29,6 @@ export default function SignupPage() {
   async function handleSignupSuccess(payload: {
     fullName?: string;
     email?: string;
-    companyName?: string;
     password?: string;
     confirmPassword?: string;
   }) {
@@ -39,7 +38,6 @@ export default function SignupPage() {
       body: JSON.stringify({
         email: payload.email,
         name: payload.fullName,
-        organisationName: payload.companyName,
         password: payload.password,
         confirmPassword: payload.confirmPassword,
       }),

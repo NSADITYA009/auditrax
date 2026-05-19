@@ -6,14 +6,27 @@ const organizationSchema = new Schema(
   {
     name: { type: String, required: true },
     invite_code: { type: String, unique: true, sparse: true },
+    invite_code_created_at: { type: Date },
     created_by: { type: Schema.Types.ObjectId, ref: 'User' },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
 
-const userSchema = new Schema(
+const organizationMemberSchema = new Schema(
   {
     org_id: { type: Schema.Types.ObjectId, ref: 'Organization', required: true },
+    user_id: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+    role: { type: String, enum: ['owner', 'admin'], default: 'admin', required: true },
+    invited_by: { type: Schema.Types.ObjectId, ref: 'User' },
+  },
+  { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
+);
+
+organizationMemberSchema.index({ org_id: 1, user_id: 1 }, { unique: true });
+
+const userSchema = new Schema(
+  {
+    org_id: { type: Schema.Types.ObjectId, ref: 'Organization', required: false },
     email: { type: String, required: true, unique: true, lowercase: true },
     name: { type: String, required: true },
     image: { type: String },
@@ -224,6 +237,7 @@ evidenceSchema.index({ evaluation_id: 1 });
 jobSchema.index({ org_id: 1, jobId: 1 }, { unique: true });
 
 export const Organization = models.Organization || model('Organization', organizationSchema, 'organizations');
+export const OrganizationMember = models.OrganizationMember || model('OrganizationMember', organizationMemberSchema, 'organization_members');
 export const User = models.User || model('User', userSchema, 'users');
 export const Account = models.Account || model('Account', accountSchema, 'accounts');
 export const DataSource = models.DataSource || model('DataSource', dataSourceSchema, 'data_sources');

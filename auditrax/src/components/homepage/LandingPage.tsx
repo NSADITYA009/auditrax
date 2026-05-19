@@ -543,7 +543,18 @@ export default function HomeLandingPage() {
         </div>
       </section>
 
-      <Footer />
+      <footer className="footer">
+        <Link href="/" className="footer-logo">
+          <div className="logo-mark logo-mark--sm">
+            <svg width="12" height="14" viewBox="0 0 80 88" fill="none" aria-hidden="true">
+              <path d="M40 5 L68 16 L68 43 C68 61 55 74 40 81 C25 74 12 61 12 43 L12 16 Z" stroke="#22D3EE" strokeWidth="5" strokeLinejoin="round" fill="rgba(34,211,238,0.12)" />
+              <path d="M29 43 L37 51 L52 33" stroke="#22D3EE" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+            </svg>
+          </div>
+          Auditrax
+        </Link>
+        <p className="footer-copy">(c) 2026 Auditrax.</p>
+      </footer>
     </div>
   );
 }

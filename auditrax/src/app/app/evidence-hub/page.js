@@ -53,7 +53,7 @@ function computeEvidenceSummaryMetrics(items) {
 }
 
 const filterOptions = {
-  type: ["all", "pdf", "docx", "xlsx", "csv", "png", "jpg"],
+  type: ["all", "pdf", "docx", "txt"],
   status: ["all", "indexed", "processing", "failed"],
   source: ["all", "manual upload", "google drive"],
   uploadedBy: ["all"],
@@ -487,7 +487,7 @@ export default function EvidenceHubPage() {
                   Drag and drop files here
                 </p>
                 <p className="mt-2 text-sm text-[var(--color-muted)]">
-                  Supports PDF, DOCX, XLSX, CSV, PNG, JPG
+                  Supports PDF, DOCX, TXT
                 </p>
                 <p className="mt-1 text-xs text-[var(--color-muted)]">Max 200MB per file</p>
                 <Button

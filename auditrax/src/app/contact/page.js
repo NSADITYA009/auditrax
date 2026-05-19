@@ -23,17 +23,41 @@ export default function PublicContactPage() {
     setFormData((current) => ({ ...current, [name]: value }));
   }
 
-  function submitContact(event) {
-    event.preventDefault();
-    setSubmitted(false);
+async function submitContact(event) {
+  event.preventDefault();
 
-    if (!formData.name || !formData.email || !formData.company || !formData.message) {
-      setError("Please complete your name, work email, company, and message.");
-      return;
+  setSubmitted(false);
+  setError("");
+
+  if (
+    !formData.name ||
+    !formData.email ||
+    !formData.company ||
+    !formData.message
+  ) {
+    setError(
+      "Please complete your name, work email, company, and message."
+    );
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/contact", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(formData),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Something went wrong");
     }
 
-    setError("");
     setSubmitted(true);
+
     setFormData({
       name: "",
       email: "",
@@ -41,7 +65,10 @@ export default function PublicContactPage() {
       enquiryType: "Demo enquiry",
       message: "",
     });
+  } catch (err) {
+    setError(err.message || "Failed to send message");
   }
+}
 
   return (
     <PublicLayout

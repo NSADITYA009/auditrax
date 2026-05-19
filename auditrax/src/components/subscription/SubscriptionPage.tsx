@@ -267,10 +267,6 @@ export function SubscriptionPage() {
           </Link>
         </section>
       </main>
-
-      <footer className={styles.footer}>
-        <p>© 2026 Auditrax. Built for security-first teams.</p>
-      </footer>
     </div>
   );
 }

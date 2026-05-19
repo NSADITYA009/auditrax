@@ -8,13 +8,16 @@ import { Account, Organization, User } from "./models.js";
 
 const pbkdf2 = promisify(pbkdf2Callback);
 const GoogleProvider = GoogleProviderModule.default || GoogleProviderModule;
-const CredentialsProvider = CredentialsProviderModule.default || CredentialsProviderModule;
+const CredentialsProvider =
+  CredentialsProviderModule.default || CredentialsProviderModule;
 const PASSWORD_HASH_ITERATIONS = 310000;
 const PASSWORD_HASH_KEYLEN = 32;
 const PASSWORD_HASH_DIGEST = "sha256";
 
 function normaliseEmail(email) {
-  return String(email || "").toLowerCase().trim();
+  return String(email || "")
+    .toLowerCase()
+    .trim();
 }
 
 function getDefaultOrgName(email) {
@@ -29,7 +32,7 @@ export async function hashPassword(password) {
     salt,
     PASSWORD_HASH_ITERATIONS,
     PASSWORD_HASH_KEYLEN,
-    PASSWORD_HASH_DIGEST
+    PASSWORD_HASH_DIGEST,
   );
 
   return [
@@ -44,8 +47,15 @@ export async function hashPassword(password) {
 export async function verifyPassword(password, passwordHash) {
   if (!password || !passwordHash) return false;
 
-  const [scheme, digest, iterationsRaw, salt, storedHash] = passwordHash.split("$");
-  if (scheme !== "pbkdf2" || !digest || !iterationsRaw || !salt || !storedHash) {
+  const [scheme, digest, iterationsRaw, salt, storedHash] =
+    passwordHash.split("$");
+  if (
+    scheme !== "pbkdf2" ||
+    !digest ||
+    !iterationsRaw ||
+    !salt ||
+    !storedHash
+  ) {
     return false;
   }
 
@@ -54,11 +64,14 @@ export async function verifyPassword(password, passwordHash) {
     salt,
     Number(iterationsRaw),
     Buffer.from(storedHash, "hex").length,
-    digest
+    digest,
   );
   const storedKey = Buffer.from(storedHash, "hex");
 
-  return storedKey.length === derivedKey.length && timingSafeEqual(storedKey, derivedKey);
+  return (
+    storedKey.length === derivedKey.length &&
+    timingSafeEqual(storedKey, derivedKey)
+  );
 }
 
 export async function findOrCreateAuthUser({ email, name, image, account }) {
@@ -68,22 +81,17 @@ export async function findOrCreateAuthUser({ email, name, image, account }) {
   await ensureDb();
 
   const displayName = name || cleanEmail.split("@")[0] || "Auditrax User";
-  let org = await Organization.findOne({ name: getDefaultOrgName(cleanEmail) });
-  if (!org) {
-    org = await Organization.create({ name: getDefaultOrgName(cleanEmail) });
-  }
 
   let user = await User.findOne({ email: cleanEmail });
   if (!user) {
     user = await User.create({
-      org_id: org._id,
+      org_id: null, // No default org - user must create/join during onboarding
       email: cleanEmail,
       name: displayName,
       image,
-      role: "admin",
+      role: "admin", // Default role for new users (must match User.role enum)
     });
   } else {
-    user.org_id = user.org_id || org._id;
     user.name = user.name || displayName;
     if (image) user.image = image;
     await user.save();
@@ -91,7 +99,10 @@ export async function findOrCreateAuthUser({ email, name, image, account }) {
 
   if (account?.provider && account?.providerAccountId) {
     await Account.findOneAndUpdate(
-      { provider: account.provider, provider_account_id: account.providerAccountId },
+      {
+        provider: account.provider,
+        provider_account_id: account.providerAccountId,
+      },
       {
         user_id: user._id,
         provider: account.provider,
@@ -100,7 +111,7 @@ export async function findOrCreateAuthUser({ email, name, image, account }) {
         refresh_token: account.refresh_token,
         expires_at: account.expires_at,
       },
-      { upsert: true, new: true, setDefaultsOnInsert: true }
+      { upsert: true, new: true, setDefaultsOnInsert: true },
     );
   }
 
@@ -123,7 +134,10 @@ export const authOptions = {
 
         await ensureDb();
         const user = await User.findOne({ email });
-        const isValidPassword = await verifyPassword(password, user?.passwordHash);
+        const isValidPassword = await verifyPassword(
+          password,
+          user?.passwordHash,
+        );
 
         if (!user || !isValidPassword) return null;
 
@@ -175,7 +189,9 @@ export const authOptions = {
       }
 
       if (token.email && (!token.id || !token.org_id)) {
-        const dbUser = await User.findOne({ email: normaliseEmail(token.email) }).lean();
+        const dbUser = await User.findOne({
+          email: normaliseEmail(token.email),
+        }).lean();
         if (dbUser) {
           token.id = dbUser._id.toString();
           token.role = dbUser.role;

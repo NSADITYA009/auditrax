@@ -10,7 +10,7 @@ import { isAuthenticated, signInSession } from "@/lib/session-state";
 export default function AuthenticatedLayout({ children }) {
   const router = useRouter();
   const pathname = usePathname();
-  const { status } = useSession();
+  const { data: session, status } = useSession();
   const [authed, setAuthed] = useState(null);
 
   useEffect(() => {
@@ -19,6 +19,17 @@ export default function AuthenticatedLayout({ children }) {
 
       if (status === "authenticated") {
         signInSession();
+
+        // Check if user has an organisation
+        if (!session?.user?.org_id) {
+          // Redirect to onboarding if no org
+          if (!pathname.startsWith("/onboarding")) {
+            router.replace("/onboarding");
+          }
+          setAuthed(true);
+          return;
+        }
+
         setAuthed(true);
         return;
       }
@@ -34,7 +45,7 @@ export default function AuthenticatedLayout({ children }) {
     }, 0);
 
     return () => window.clearTimeout(authCheck);
-  }, [pathname, router, status]);
+  }, [pathname, router, status, session?.user?.org_id]);
 
   if (authed !== true) return null;
 

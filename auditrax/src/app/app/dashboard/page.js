@@ -35,7 +35,6 @@ const statusRows = [
 const workflowSteps = [
   { title: "Review Assessments", text: "Check control status and identify gaps", href: "/app/assessments", icon: FileSearch },
   { title: "Inspect Control Details", text: "Review AI confidence, findings, evidence, and suggestions", href: "/app/assessments", icon: ClipboardCheck },
-  { title: "Upload or Connect Evidence", text: "Upload files manually or connect Google Drive", href: "/app/evidence-hub", icon: CloudUpload },
   { title: "Generate Full Report", text: "Create the compliance summary, findings, and roadmap", href: "/app/reports", icon: FileChartColumn },
 ];
 
@@ -345,16 +344,12 @@ function AuditProgress() {
         <CardDescription>Follow the recommended audit workflow to complete your assessment.</CardDescription>
       </CardHeader>
       <CardContent className="px-5 pb-5 pt-3">
-        <div className="relative grid gap-6 md:grid-cols-4">
-          <div className="absolute left-[10%] right-[10%] top-[42px] hidden h-px bg-[var(--color-border)] md:block" />
+        <div className="relative grid gap-10 md:grid-cols-3">
+          <div className="absolute left-[16%] right-[16%] top-[42px] hidden h-px bg-[var(--color-border)] md:block" />
           {workflowSteps.map((step, index) => (
             <WorkflowStep key={step.title} step={step} index={index} />
           ))}
         </div>
-        <Link href="/app/assessments" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)]">
-          View full workflow
-          <ChevronRight className="size-4" aria-hidden="true" />
-        </Link>
       </CardContent>
     </Card>
   );
@@ -363,13 +358,16 @@ function AuditProgress() {
 function WorkflowStep({ step, index }) {
   const Icon = step.icon;
   return (
-    <Link href={step.href} className="group relative flex flex-col items-center text-center">
+    <Link
+      href={step.href}
+      className="group relative flex flex-col items-center text-center px-4"
+    >
       <span className="relative z-10 grid size-7 place-items-center rounded-full bg-[rgba(37,99,235,0.86)] text-xs font-semibold text-white shadow-sm">{index + 1}</span>
       <span className="relative z-10 mt-2 grid size-14 place-items-center rounded-full border border-[rgba(203,213,225,0.8)] bg-[rgba(255,255,255,0.72)] text-[var(--color-muted)] shadow-sm backdrop-blur-[12px] transition group-hover:border-[rgba(37,99,235,0.32)] group-hover:text-[var(--color-accent)]">
         <Icon className="size-6" aria-hidden="true" />
       </span>
       <span className="mt-3 text-xs font-semibold text-[#07111f]">{step.title}</span>
-      <span className="mt-2 max-w-36 text-xs leading-5 text-[var(--color-muted)]">{step.text}</span>
+      <span className="mt-2 max-w-[220px] text-sm leading-6 text-[var(--color-muted)]">{step.text}</span>
     </Link>
   );
 }
@@ -448,7 +446,7 @@ function RecentAssessments({ rows }) {
           <table className="min-w-full border-collapse text-left">
             <thead>
               <tr className="border-b border-[var(--color-border)] bg-[rgba(248,250,252,0.65)] backdrop-blur-xl">
-                {["Control", "Status", "Evidence", "Confidence", "Last Evaluated", "Action"].map((column) => (
+                {["Control", "Status", "Confidence", "Last Evaluated", "Action"].map((column) => (
                   <th key={column} className="px-3 py-3 pr-5 text-[11px] font-semibold uppercase tracking-wide text-[var(--color-muted)] first:rounded-l-xl last:rounded-r-xl">
                     {column}
                   </th>
@@ -460,7 +458,6 @@ function RecentAssessments({ rows }) {
                 <tr key={item.id} className="border-b border-[rgba(226,232,240,0.72)] last:border-b-0">
                   <td className="max-w-80 px-3 py-3 pr-5 text-sm font-semibold text-[#07111f]">{item.fullTitle}</td>
                   <td className="py-3 pr-5"><Badge variant={item.status} showIcon={false} /></td>
-                  <td className="py-3 pr-5 text-sm font-semibold text-[#07111f]">{item.evidenceCount} {item.evidenceCount === 1 ? "file" : "files"}</td>
                   <td className="py-3 pr-5 text-sm font-semibold text-[#07111f]">{item.confidenceLabel}</td>
                   <td className="py-3 pr-5 text-sm font-semibold text-[var(--color-muted)]">{item.lastEvaluated}</td>
                   <td className="py-3">
@@ -505,10 +502,6 @@ function RecentActivity({ rows }) {
             </div>
           );
         })}
-        <Link href="/app/reports" className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)]">
-          View all activity
-          <ChevronRight className="size-4" aria-hidden="true" />
-        </Link>
       </CardContent>
     </Card>
   );

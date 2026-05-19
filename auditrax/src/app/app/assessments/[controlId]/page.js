@@ -187,9 +187,7 @@ export default function ControlDetailPage() {
         backAction={<BackButton href="/app/assessments" />}
         action={
           <div className="flex flex-wrap gap-2">
-            <Button onClick={handleReevaluate} disabled={isReevaluating}>
-              {isReevaluating ? "Re-evaluating..." : "Re-evaluate"}
-            </Button>
+            
           </div>
         }
       />
@@ -364,7 +362,7 @@ export default function ControlDetailPage() {
                 {evidenceUsed.map((item, index) => {
                   const quote = item.quote ?? item.excerpt ?? item.text ?? item.snippet ?? "";
                   const relevance = item.relevance ?? item.reason ?? item.note ?? "";
-                  const source = item.source ?? item.documentName ?? item.fileName ?? "Assessment run";
+                  const source = "Evidence Hub";
 
                   return (
                     <div key={index} className="space-y-2 rounded-xl border border-white/10 bg-white/5 p-4 shadow-[0_10px_24px_rgba(0,0,0,0.12)]">
@@ -463,9 +461,6 @@ export default function ControlDetailPage() {
       <div className="flex gap-3 justify-between">
         <Link href="/app/assessments">
           <Button variant="secondary">Back to Assessments</Button>
-        </Link>
-        <Link href="/app/contact">
-          <Button variant="secondary">Contact Support</Button>
         </Link>
       </div>
     </div>
