@@ -3,6 +3,7 @@ import { Pinecone } from "@pinecone-database/pinecone";
 import { Assessment, AssessmentSummary, Evaluation, Job, Organization, IsoRequirement } from "../lib/models.js";
 import ensureDb from "../lib/db.js";
 import controls from "../data/iso27001-controls.json";
+import { normalizeEvaluationPayload, toPercentage } from "../lib/evaluation-utils.js";
 
 const pinecone = new Pinecone({ apiKey: process.env.PINECONE_API_KEY });
 const THEME_KEYS = ["organizational", "people", "physical", "technological"];
@@ -68,40 +69,62 @@ async function assessControl(control, evidenceChunks) {
           messages: [
             {
               role: "system",
-              content: "You are an ISO/IEC 27001:2022 compliance auditor. Respond only with valid JSON.",
+              content: `You are a senior ISO/IEC 27001:2022 Lead Auditor with 15 years of experience.
+Your role is to assess evidence against control requirements and return a structured JSON audit finding.
+Be precise, objective, and evidence-driven. Never infer compliance without supporting evidence.
+Respond ONLY with valid JSON — no markdown, no preamble.`,
             },
             {
               role: "user",
-              content: `Assess this ISO 27001 control:
+              content: `Assess the following ISO/IEC 27001:2022 control against the provided evidence.
 
-CONTROL: ${control.id} - ${control.title}
-REQUIREMENT: ${control.description}
+━━━ CONTROL ━━━
+ID:          ${control.id}
+Title:       ${control.title}
+Requirement: ${control.description}
 
-EVIDENCE: ${evidence || "No relevant evidence found."}
+━━━ EVIDENCE ━━━
+${evidence?.trim() || "No evidence provided."}
 
-Determine compliance status:
-- "compliant": Fully implemented with documented procedures
-- "partially_compliant": Some implementation but incomplete/inconsistent
-- "non_compliant": Evidence shows control NOT implemented
-- "insufficient_evidence": No information in evidence
+━━━ INSTRUCTIONS ━━━
+Evaluate whether the evidence demonstrates implementation of this control.
+Apply professional skepticism — partial or implied evidence is NOT full compliance.
 
-JSON response:
+Assign one of the following statuses:
+  • "compliant"              - Control is fully implemented, documented, and consistently applied
+  • "partially_compliant"    - Some implementation exists but has gaps, inconsistencies, or missing documentation
+  • "insufficient_evidence"  - Evidence is absent or too vague to make a determination
+
+━━━ RESPONSE SCHEMA ━━━
+Return exactly this JSON structure:
 {
-  "status": "compliant" | "partially_compliant" | "non_compliant" | "insufficient_evidence",
-  "confidence": 0-100,
-  "rationale": "1-2 sentences with evidence reference",
-  "evidence_used": "Key quote or 'No relevant evidence'"
-}`,
+  "controlId": "${control.id}",
+  "status": "compliant" | "partially_compliant" | "insufficient_evidence",
+  "confidence": <integer 0-100>,
+  "rationale": "<4-5 sentences citing specific evidence. State what was found, what it demonstrates, and any gaps.>",
+  "evidenceUsed": [
+    { "quote": "<exact excerpt from evidence>", "relevance": "<why this excerpt supports the finding>" }
+  ],
+  "suggestedActions": [
+    "<Specific, actionable remediation step>",
+    "<Another step if applicable>"
+  ],
+  "auditRisk": "low" | "medium" | "high"
+}
+
+Rules:
+- "confidence" should reflect certainty in the finding, not the compliance level
+- "auditRisk" reflects the risk to the organisation if this finding is unresolved`,
             },
           ],
           response_format: { type: "json_object" },
-          temperature: 0.7,
-          max_tokens: 250,
+          temperature: 0.1,      // Near-deterministic for audit consistency
+          max_tokens: 800,       // Sufficient for full structured response
         }),
       });
 
       if (res.status === 429) {
-        const waitTime = Math.pow(2, 3 - retries) * 1000; // Exponential backoff: 1s, 2s, 4s
+        const waitTime = 2000; // Exponential backoff: 1s, 2s, 4s
         console.log(`[${control.id}] Rate limited. Waiting ${waitTime}ms before retry...`);
         await new Promise(resolve => setTimeout(resolve, waitTime));
         retries--;
@@ -123,13 +146,17 @@ JSON response:
       lastError = err;
       if (retries === 1) throw err;
       retries--;
-      const waitTime = Math.pow(2, 4 - retries) * 1000;
+      const waitTime = 2000;
       console.log(`[${control.id}] Error, retrying in ${waitTime}ms...`);
       await new Promise(resolve => setTimeout(resolve, waitTime));
     }
   }
 
   throw lastError;
+}
+
+function normalizeAssessmentOutcome(rawAssessment) {
+  return normalizeEvaluationPayload(rawAssessment);
 }
 
 export const assessmentJob = inngest.createFunction(
@@ -218,7 +245,8 @@ export const assessmentJob = inngest.createFunction(
 
       // Add small delay between assessments to avoid rate limiting
       if (i > 0) {
-        await new Promise(resolve => setTimeout(resolve, 500));
+        const delay = 3000;
+        await new Promise(r => setTimeout(r, delay));
       }
 
       const control = controls[i];
@@ -231,7 +259,10 @@ export const assessmentJob = inngest.createFunction(
           console.log(`[${control.id}] Evidence chunks:`, evidenceChunks?.length || 0);
           
           console.log(`[${control.id}] Assessing with OpenAI...`);
-          const assessment = await assessControl(control, evidenceChunks);
+          const rawAssessment = await assessControl(control, evidenceChunks);
+          console.log(rawAssessment)
+          const assessment = normalizeAssessmentOutcome(rawAssessment);
+          console.log(assessment)
           console.log(`[${control.id}] Assessment complete:`, assessment.status);
 
           const evaluation = await Evaluation.findOneAndUpdate(
@@ -243,10 +274,22 @@ export const assessmentJob = inngest.createFunction(
                 requirement_id: requirement?._id ?? null,
                 control_id: control.id,
                 control_title: control.title,
-                compliance: mapStatusToCompliance(assessment.status),
-                confidence_score: assessment.confidence / 100,
+                compliance: assessment.compliance,
+                confidence_score: toPercentage(assessment.confidence) / 100,
                 rationale: assessment.rationale,
-                suggested_action: getSuggestedAction(assessment.status),
+                evaluation_result: {
+                  raw: rawAssessment,
+                  ...assessment,
+                },
+                ai_summary: assessment.aiSummary,
+                audit_risk: assessment.auditRisk,
+                confidence_label: assessment.confidenceLabel,
+                evidence_used: assessment.evidenceUsed,
+                findings: assessment.findings,
+                suggested_actions: assessment.suggestedActions,
+                missing_evidence: assessment.missingEvidence,
+                audit_trail: assessment.auditTrail,
+                evaluated_at: new Date(),
               },
               $setOnInsert: {},
             },
@@ -259,10 +302,15 @@ export const assessmentJob = inngest.createFunction(
             controlId: control.id,
             controlTitle: control.title,
             clause: control.clause,
-            status: assessment.status,
+            status: assessment.compliance,
+            rawStatus: assessment.status,
             confidence: assessment.confidence,
             rationale: assessment.rationale,
-            evidenceUsed: assessment.evidence_used,
+            evidenceUsed: assessment.evidenceUsed,
+            findings: assessment.findings,
+            suggestedActions: assessment.suggestedActions,
+            missingEvidence: assessment.missingEvidence,
+            auditTrail: assessment.auditTrail,
             evaluationId: evaluation._id,
             assessedAt: new Date(),
           };
@@ -281,7 +329,39 @@ export const assessmentJob = inngest.createFunction(
                 compliance: "insufficient_evidence",
                 confidence_score: 0,
                 rationale: `Error during assessment: ${err.message}`,
-                suggested_action: "Review assessment",
+                evaluation_result: {
+                  raw: {
+                    status: "insufficient_evidence",
+                    confidence: 0,
+                    rationale: `Error during assessment: ${err.message}`,
+                    evidenceUsed: [],
+                    findings: [],
+                    suggestedActions: ["Review assessment"],
+                    missingEvidence: [],
+                    auditTrail: [],
+                    aiSummary: `Error during assessment: ${err.message}`,
+                    auditRisk: "high",
+                  },
+                  status: "insufficient_evidence",
+                  confidence: 0,
+                  rationale: `Error during assessment: ${err.message}`,
+                  evidenceUsed: [],
+                  findings: [],
+                  suggestedActions: ["Review assessment"],
+                  missingEvidence: [],
+                  auditTrail: [],
+                  aiSummary: `Error during assessment: ${err.message}`,
+                  auditRisk: "high",
+                },
+                ai_summary: `Error during assessment: ${err.message}`,
+                audit_risk: "high",
+                confidence_label: "0%",
+                evidence_used: [],
+                findings: [],
+                suggested_actions: ["Review assessment"],
+                missing_evidence: [],
+                audit_trail: [],
+                evaluated_at: new Date(),
               },
               $setOnInsert: {},
             },
@@ -297,7 +377,11 @@ export const assessmentJob = inngest.createFunction(
             status: "insufficient_evidence",
             confidence: 0,
             rationale: `Error during assessment: ${err.message}`,
-            evidenceUsed: "N/A",
+            evidenceUsed: [],
+            findings: [],
+            suggestedActions: ["Review assessment"],
+            missingEvidence: [],
+            auditTrail: [],
             evaluationId: evaluation._id,
             assessedAt: new Date(),
           };
@@ -349,12 +433,13 @@ export const assessmentJob = inngest.createFunction(
       await step.run("finalize-assessment", async () => {
         const totalControls = results.length;
         const compliant_count = results.filter(r => r.status === "compliant").length;
-        const partial_count = results.filter(r => r.status === "partially_compliant").length;
+        const partial_count = results.filter(r => r.status === "partial").length;
         const non_compliant_count = results.filter(r => r.status === "non_compliant").length;
         const insufficient_count = results.filter(r => r.status === "insufficient_evidence").length;
         const high_risk_gaps = non_compliant_count + insufficient_count;
         const evidence_coverage = totalControls ? Math.round(((totalControls - insufficient_count) / totalControls) * 100) : 0;
         const confidence_floor = results.length ? Math.round(Math.min(...results.map((result) => Number(result.confidence) || 0))) : 0;
+        const average_confidence = results.length ? Math.round(results.reduce((sum, result) => sum + (Number(result.confidence) || 0), 0) / results.length) : 0;
         const overall_score = totalControls ? ((compliant_count + partial_count * 0.5) / totalControls) * 100 : 0;
         const by_theme = THEME_KEYS.reduce((acc, key) => {
           acc[key] = { compliant: 0, partial: 0, non_compliant: 0, insufficient: 0, total: 0 };
@@ -367,7 +452,7 @@ export const assessmentJob = inngest.createFunction(
           if (!theme || !by_theme[theme]) continue;
           by_theme[theme].total += 1;
           if (result.status === "compliant") by_theme[theme].compliant += 1;
-          else if (result.status === "partially_compliant") by_theme[theme].partial += 1;
+          else if (result.status === "partial") by_theme[theme].partial += 1;
           else if (result.status === "non_compliant") by_theme[theme].non_compliant += 1;
           else by_theme[theme].insufficient += 1;
         }
@@ -385,6 +470,7 @@ export const assessmentJob = inngest.createFunction(
               overall_score: Math.round(overall_score),
               evidence_coverage,
               confidence_floor,
+              average_confidence,
               high_risk_gaps,
               completed_at: new Date(),
             }
@@ -407,6 +493,7 @@ export const assessmentJob = inngest.createFunction(
               overall_score: Math.round(overall_score),
               evidence_coverage,
               confidence_floor,
+              average_confidence,
               high_risk_gaps,
               by_theme,
               completed_at: new Date(),
@@ -465,22 +552,3 @@ export const assessmentJob = inngest.createFunction(
   }
 );
 
-function mapStatusToCompliance(status) {
-  const mapping = {
-    "compliant": "compliant",
-    "partially_compliant": "partial",
-    "non_compliant": "non_compliant",
-    "insufficient_evidence": "insufficient_evidence",
-  };
-  return mapping[status] || "insufficient_evidence";
-}
-
-function getSuggestedAction(status) {
-  const suggestions = {
-    "compliant": "Continue monitoring and maintain current practices.",
-    "partially_compliant": "Implement missing aspects of this control.",
-    "non_compliant": "Implement this control immediately.",
-    "insufficient_evidence": "Provide evidence or documentation of this control.",
-  };
-  return suggestions[status] || "Review and assess";
-}

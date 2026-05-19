@@ -18,7 +18,7 @@ const SIDEBAR_STORAGE_KEY = "auditrax-sidebar-collapsed";
 const APP_BACKGROUND_STORAGE_KEY = "auditrax-app-background";
 
 const navItems = [
-  { href: "/app/dashboard", label: "Overview", icon: DashboardIcon },
+  { href: "/app/dashboard", label: "Dashboard", icon: DashboardIcon },
   { href: "/app/evidence-hub", label: "Evidence Hub", icon: FolderIcon },
   { href: "/app/assessments", label: "Assessments", icon: ClipboardIcon },
   { href: "/app/organisation", label: "Organisation", icon: UsersIcon },

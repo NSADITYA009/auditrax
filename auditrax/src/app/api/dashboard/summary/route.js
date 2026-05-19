@@ -1,6 +1,7 @@
 import ensureDb from '@/lib/db.js';
 import { requireApiUser } from '@/lib/requireApiUser.js';
-import { Assessment, AssessmentSummary, Document, DataSource, Evidence, Evaluation, Job } from '@/lib/models.js';
+import { Assessment, AssessmentSummary, Document, DataSource, Evaluation, Job } from '@/lib/models.js';
+import { normalizeEvaluationPayload, toPercentage } from '@/lib/evaluation-utils.js';
 
 export async function GET(request) {
   await ensureDb();
@@ -14,11 +15,11 @@ export async function GET(request) {
   const latestAssessmentId = latestSummary?.assessment_id ?? null;
   const latestAssessment = latestAssessmentId
     ? await Assessment.findOne({ _id: latestAssessmentId, org_id: user.org_id })
-        .select('name status total_controls overall_score compliant_count partial_count non_compliant_count insufficient_count evidence_coverage confidence_floor high_risk_gaps completed_at')
+      .select('name status total_controls overall_score compliant_count partial_count non_compliant_count insufficient_count evidence_coverage confidence_floor average_confidence high_risk_gaps completed_at')
         .lean()
     : await Assessment.findOne({ org_id: user.org_id })
         .sort({ created_at: -1 })
-        .select('name status total_controls overall_score compliant_count partial_count non_compliant_count insufficient_count evidence_coverage confidence_floor high_risk_gaps completed_at')
+      .select('name status total_controls overall_score compliant_count partial_count non_compliant_count insufficient_count evidence_coverage confidence_floor average_confidence high_risk_gaps completed_at')
         .lean();
 
   const effectiveAssessmentId = latestAssessmentId ?? latestAssessment?._id ?? null;
@@ -36,29 +37,35 @@ export async function GET(request) {
   const assessmentHistory = await Assessment.find({ org_id: user.org_id })
     .sort({ created_at: -1 })
     .limit(5)
-    .select('name status total_controls overall_score compliant_count partial_count non_compliant_count insufficient_count evidence_coverage confidence_floor high_risk_gaps created_at completed_at')
+    .select('name status total_controls overall_score compliant_count partial_count non_compliant_count insufficient_count evidence_coverage confidence_floor average_confidence high_risk_gaps created_at completed_at')
     .lean();
 
     const recentAssessments = effectiveAssessmentId
     ? await Evaluation.find({ assessment_id: effectiveAssessmentId, org_id: user.org_id })
         .sort({ created_at: -1 })
         .limit(5)
-        .select('control_id control_title compliance confidence_score created_at')
+        .select('control_id control_title compliance confidence_score confidence_label evidence_used findings suggested_actions missing_evidence audit_trail ai_summary evaluation_result audit_risk rationale created_at evaluated_at')
         .lean()
     : [];
 
   const recentAssessmentRows = await Promise.all(
     recentAssessments.map(async (evaluation) => {
-      const evidenceCount = await Evidence.countDocuments({ evaluation_id: evaluation._id });
-      const status = evaluation.compliance || 'insufficient_evidence';
+          const details = normalizeEvaluationPayload(evaluation.evaluation_result || {});
+          const evidenceUsed = evaluation.evidence_used?.length ? evaluation.evidence_used : details.evidenceUsed;
+          const status = evaluation.compliance || details.compliance || 'insufficient_evidence';
       return {
         id: evaluation._id,
         controlId: evaluation.control_id,
         fullTitle: evaluation.control_title,
         status,
-        evidenceCount,
-        confidenceLabel: `${Math.round((Number(evaluation.confidence_score) || 0) * 100)}%`,
-        lastEvaluated: evaluation.created_at ? new Date(evaluation.created_at).toLocaleDateString() : 'Recently',
+            evidenceCount: evidenceUsed.length,
+            confidenceLabel: `${toPercentage(evaluation.confidence_score ?? details.confidence)}%`,
+            lastEvaluated: evaluation.evaluated_at ? new Date(evaluation.evaluated_at).toLocaleDateString() : evaluation.created_at ? new Date(evaluation.created_at).toLocaleDateString() : 'Recently',
+            aiSummary: evaluation.ai_summary || details.aiSummary || evaluation.rationale || '',
+            findings: evaluation.findings?.length ? evaluation.findings : details.findings,
+            suggestions: evaluation.suggested_actions?.length ? evaluation.suggested_actions : details.suggestedActions,
+            missingEvidence: evaluation.missing_evidence?.length ? evaluation.missing_evidence : details.missingEvidence,
+            auditTrail: evaluation.audit_trail?.length ? evaluation.audit_trail : details.auditTrail,
       };
     })
   );
@@ -98,6 +105,7 @@ export async function GET(request) {
           insufficient: latestAssessment.insufficient_count,
           evidence_coverage: latestAssessment.evidence_coverage ?? 0,
           confidence_floor: latestAssessment.confidence_floor ?? 0,
+          average_confidence: latestAssessment.average_confidence ?? 0,
           high_risk_gaps: latestAssessment.high_risk_gaps ?? 0,
           completed_at: latestAssessment.completed_at,
         }

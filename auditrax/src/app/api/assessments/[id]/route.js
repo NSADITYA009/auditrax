@@ -1,6 +1,6 @@
 import ensureDb from '@/lib/db.js';
 import { requireApiUser } from '@/lib/requireApiUser.js';
-import { Assessment, Evaluation, Evidence } from '@/lib/models.js';
+import { Assessment, Evaluation } from '@/lib/models.js';
 
 export async function GET(request, { params }) {
   await ensureDb();
@@ -47,8 +47,6 @@ export async function DELETE(request, { params }) {
   const assessment = await Assessment.findOne({ _id: id, org_id: user.org_id });
   if (!assessment) return Response.json({ error: { message: 'Assessment not found' } }, { status: 404 });
 
-  const evaluationIds = await Evaluation.find({ assessment_id: assessment._id }).distinct('_id');
-  await Evidence.deleteMany({ evaluation_id: { $in: evaluationIds } });
   await Evaluation.deleteMany({ assessment_id: assessment._id });
   await assessment.deleteOne();
   return Response.json({ message: 'Assessment and related evaluations deleted' });

@@ -137,10 +137,7 @@ export default function OrganisationPage() {
 
     return [
       { label: "Active users", value: activeUsers, icon: Users, variant: "blue" },
-      { label: "Pending invites", value: pendingInvites, icon: BellRing, variant: "amber" },
       { label: "Admins", value: admins, icon: Shield, variant: "blue" },
-      { label: "Auditors", value: auditors, icon: UserCog, variant: "blue" },
-      { label: "Viewers", value: viewers, icon: UserRound, variant: "neutral" },
     ];
   }, [members]);
 
@@ -271,7 +268,6 @@ export default function OrganisationPage() {
           { label: "Organisation", value: organisation.name },
           { label: "Owner / Manager", value: currentUserName },
           { label: "Plan", value: organisation.currentPlan },
-          { label: "Last updated", value: organisation.createdAt },
         ]}
       />
 

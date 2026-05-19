@@ -188,6 +188,8 @@ export async function listEvidenceForControl(controlId) {
     const rows = await listAssessments();
     const item = rows.find((row) => row.controlId === controlId);
     if (item?.evidence?.length) return clone(item.evidence);
+    if (item?.evidenceUsed?.length) return clone(item.evidenceUsed);
+    if (item?.evidence_used?.length) return clone(item.evidence_used);
     return clone([]);
   } catch (_err) {
     await shortDelay();
