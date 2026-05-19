@@ -275,7 +275,6 @@ export default function OrganisationPage() {
       setMessage(validationMessage);
       return;
     }
-    
 
     try {
       const updated = await updateOrganisation(draft);
@@ -352,16 +351,32 @@ export default function OrganisationPage() {
     const member = members.find((item) => item.id === memberId);
     if (!member) return;
 
+    // UI rule: only the owner can remove members.
+    // Backend also enforces this; this prevents showing the action to non-owners.
+    // const requesterRole = user?.role?.toLowerCase();
+    // if (!["owner"].includes(requesterRole)) {
+    //   setMessage("Only the organisation owner can remove members.");
+    //   return;
+    // }
+
+    // Owner cannot be removed.
     if (member.role === "Owner") {
       setMessage("Owner cannot be removed from this page.");
       return;
     }
 
-    const updated = await removeOrganisationMember(memberId);
-    // Normalize the updated members data
-    const normalizedMembers = updated.map(normalizeMember);
-    setMembers(normalizedMembers);
-    setMessage(`${member.name} removed.`);
+    try {
+      const updated = await removeOrganisationMember(memberId);
+      const normalizedMembers = updated.map(normalizeMember);
+      setMembers(normalizedMembers);
+      setMessage(`${member.name} removed.`);
+    } catch (err) {
+      if (err?.status === 403) {
+        setMessage("You do not have permission to remove this member.");
+        return;
+      }
+      setMessage("Failed to remove member.");
+    }
   }
 
   function resendInvite(member) {
@@ -572,7 +587,7 @@ export default function OrganisationPage() {
           <CardHeader>
             <CardTitle>Team Members</CardTitle>
             <CardDescription>
-              Manage active users and pending invitations.
+              Manage active users.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -660,7 +675,13 @@ export default function OrganisationPage() {
                               </Button>
                             </div>
                           ) : (
-                            <div className="flex items-center gap-2">-</div>
+                            <div className="flex items-center gap-2"><Button
+                                size="sm"
+                                variant="danger_outline"
+                                onClick={() => removeMemberFromOrg(member.id)}
+                              >
+                                Remove
+                              </Button></div>
                           )}
                         </td>
                       </tr>
