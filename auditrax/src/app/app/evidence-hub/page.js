@@ -490,26 +490,29 @@ export default function EvidenceHubPage() {
                   Supports PDF, DOCX, TXT
                 </p>
                 <p className="mt-1 text-xs text-[var(--color-muted)]">Max 200MB per file</p>
+                <div className="mt-5 flex items-center gap-2">
                 <Button
-                  className="mt-5"
                   type="button"
                   onClick={(event) => {
                     event.stopPropagation();
                     openFilePicker();
                   }}
+                  className="h-10 rounded-xl px-4"
                 >
                   Add File
                 </Button>
+
                 <button
                   type="button"
-                  className="mt-2 text-xs font-medium text-[var(--color-accent)] hover:underline"
                   onClick={(event) => {
                     event.stopPropagation();
                     openFilePicker();
                   }}
+                  className="text-sm text-[#8FB4FF] transition hover:text-white hover:underline"
                 >
-                  or click to browse
+                  or browse files
                 </button>
+              </div>
               </div>
             </div>
 

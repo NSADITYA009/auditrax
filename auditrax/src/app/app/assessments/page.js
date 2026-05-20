@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { AlertTriangle, ClipboardCheck, Files, ShieldAlert, ShieldCheck, ShieldX } from "lucide-react";
+import { AlertTriangle, ClipboardCheck, Files, ShieldAlert, ShieldCheck, ShieldX, CirclePlay } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
@@ -312,6 +312,7 @@ export default function AssessmentsPage() {
           leftActions={
             <>
               <Button onClick={handleReevaluateAll} disabled={isReevaluatingAll || jobInProgress}>
+                <CirclePlay className="size-4" aria-hidden="true" />
                 {jobInProgress ? "Audit in Progress..." : "Start Audit"}
               </Button>
               {jobInProgress ? (

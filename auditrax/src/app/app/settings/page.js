@@ -142,7 +142,7 @@ export default function SettingsPage() {
               <span className="grid size-12 place-items-center overflow-hidden rounded-full bg-[rgba(37,99,235,0.16)] text-sm font-bold text-[var(--color-accent)]">
                 {profileImage ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={profileImage} alt={profileName} className="h-full w-full object-cover" />
+                  <CircleUserRound className="size-7" aria-hidden="true" />
                 ) : (
                   <CircleUserRound className="size-7" aria-hidden="true" />
                 )}
