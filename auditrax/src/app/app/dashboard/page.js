@@ -341,7 +341,7 @@ function AuditProgress() {
     <Card>
       <CardHeader>
         <CardTitle className="text-xl tracking-[-0.035em]">Audit Progress</CardTitle>
-        <CardDescription>Follow the recommended audit workflow to complete your assessment.</CardDescription>
+        <CardDescription>Recommended audit workflow to complete your assessment.</CardDescription>
       </CardHeader>
       <CardContent className="px-5 pb-5 pt-3">
         <div className="relative grid gap-10 md:grid-cols-3">
@@ -377,7 +377,7 @@ function ComplianceSummary({ overview }) {
     <Card>
       <CardHeader>
         <CardTitle className="text-xl tracking-[-0.035em]">Compliance Summary</CardTitle>
-        <CardDescription>Current ISO 27001 readiness overview based on tracked controls and available evidence.</CardDescription>
+        <CardDescription className="pb-5">Current ISO 27001 readiness overview based on tracked controls and available evidence.</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-5 px-5 pb-5 pt-2 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
         <div className="grid gap-3 text-sm">
@@ -387,7 +387,6 @@ function ComplianceSummary({ overview }) {
             ["Evidence coverage", `${overview.evidenceCoverage}%`],
             ["AI confidence floor", `${overview.aiConfidenceFloor}%`],
             ["High-risk gaps", overview.highRiskGaps],
-            ["Current cycle", "Q2 2026 ISO review"],
           ].map(([label, value]) => (
             <div key={label} className="grid grid-cols-[1fr_auto] gap-4">
               <p className="font-semibold text-[var(--color-muted)]">{label}</p>
