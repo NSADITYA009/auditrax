@@ -15,7 +15,7 @@ import {
   Link2,
   UploadCloud,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -145,7 +145,7 @@ export default function DashboardPage() {
         backHref="/app/dashboard"
         icon={<Building2 className="size-7" aria-hidden="true" />}
         title="Dashboard"
-        subtitle="Overview of your organisation's ISO 27001 compliance readiness, evidence coverage, and audit progress."
+        subtitle="Overview of your organisation's compliance readiness and audit progress."
       />
 
       <PageActionBar
@@ -300,7 +300,7 @@ function ComplianceOverview({ overview }) {
         <div className="rounded-[22px] border border-[rgba(191,219,254,0.55)] bg-[rgba(239,246,255,0.58)] p-5 shadow-sm backdrop-blur-[12px]">
           <p className="text-base font-semibold text-[#07111f]">Key Insights</p>
           <div className="mt-5 flex flex-col gap-4">
-            <Insight icon={ChartNoAxesColumn} text={`Evidence coverage is ${overview.evidenceCoverage}% across tracked controls`} />
+            <Insight icon={ChartNoAxesColumn} text={`Average AI confidence is ${overview.averageConfidence}% across tracked controls`} />
             <Insight icon={Link2} text={`${overview.highRiskGaps} high-risk gap requires immediate attention`} />
             <Insight icon={CheckCircle2} text={`AI confidence floor is ${overview.aiConfidenceFloor}% for this assessment cycle`} />
           </div>
@@ -384,7 +384,7 @@ function ComplianceSummary({ overview }) {
           {[
             ["Tracked controls", overview.totalControls],
             ["Overall compliance", `${overview.completion}%`],
-            ["Evidence coverage", `${overview.evidenceCoverage}%`],
+            ["Average AI confidence", `${overview.averageConfidence}%`],
             ["AI confidence floor", `${overview.aiConfidenceFloor}%`],
             ["High-risk gaps", overview.highRiskGaps],
           ].map(([label, value]) => (
