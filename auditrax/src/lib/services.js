@@ -369,9 +369,48 @@ export async function listEvidenceForControl(controlId) {
     );
   }
 }
+
 export async function getEvidenceById(evidenceId) {
-  await shortDelay();
-  return clone(evidenceItems.find((item) => item.id === evidenceId) ?? null);
+  const [documentResponse, chunksResponse] = await Promise.all([
+    fetch(`/api/documents/${evidenceId}`, {
+      cache: "no-store",
+    }),
+    fetch(`/api/documents/${evidenceId}/chunks`, {
+      cache: "no-store",
+    }),
+  ]);
+
+  if (!documentResponse.ok) {
+    return null;
+  }
+
+  const documentData = await documentResponse.json();
+  const document = documentData.document;
+
+  let extractedText = "";
+
+  if (chunksResponse.ok) {
+    const chunksData = await chunksResponse.json();
+
+    extractedText = chunksData.chunks
+      .map((chunk) => chunk.text || "")
+      .join("\n\n");
+  }
+
+  return clone({
+    id: document._id,
+    name: document.file_name,
+    type: document.mime_type || "Document",
+    status: document.status || "ready",
+    source: document.source || "Uploaded",
+    uploadedBy: document.uploaded_by || "Unknown",
+    updated: document.updated_at || document.createdAt,
+    confidence: document.confidence ?? 0,
+    matchedSection: document.matched_section || "N/A",
+    extractedText,
+    linkedControlIds: document.linked_control_ids || [],
+    chunkCount: document.chunk_count || 0,
+  });
 }
 
 export async function addEvidenceItem({
@@ -461,11 +500,23 @@ export async function reprocessEvidenceItem(evidenceId) {
   );
   return clone(evidenceItems.find((item) => item.id === evidenceId) ?? null);
 }
+
 export async function removeEvidenceItem(evidenceId) {
-  await shortDelay();
-  evidenceItems = evidenceItems.filter((item) => item.id !== evidenceId);
+  const response = await fetch(`/api/documents/${evidenceId}`, {
+    method: "DELETE",
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to delete document");
+  }
+
+  evidenceItems = evidenceItems.filter(
+    (item) => item.id !== evidenceId,
+  );
+
   return clone(evidenceItems);
 }
+
 export async function syncEvidenceSource(sourceId) {
   await shortDelay(450);
   evidenceSources = evidenceSources.map((source) =>
@@ -497,6 +548,7 @@ function normalizeAuditOverview(payload = {}) {
     nonCompliant: Number(latest.non_compliant ?? 0),
     completion: Number(latest.score ?? 0),
     evidenceCoverage: Number(latest.evidence_coverage ?? 0),
+    averageConfidence: Number(latest.average_confidence ?? 0),
     aiConfidenceFloor: Number(latest.confidence_floor ?? 0),
     highRiskGaps: Number(latest.high_risk_gaps ?? 0),
     activeJob,
@@ -518,25 +570,54 @@ export async function getDashboardOverview() {
     const response = await fetch("/api/dashboard/summary", {
       cache: "no-store",
     });
-    if (!response.ok) throw new Error("Failed to fetch dashboard summary");
+
+    if (!response.ok) {
+      throw new Error("Failed to fetch dashboard summary");
+    }
+
     const data = await response.json();
     return clone(normalizeAuditOverview(data));
   } catch (err) {
     console.warn("Using mock dashboard overview:", err.message);
+
     await shortDelay();
+
     const total = assessments.length;
+
+    const aiConfidenceFloor = assessments.reduce(
+      (min, item) => Math.min(min, item.confidence || 0),
+      100,
+    );
+
     const compliant = assessments.filter(
       (item) => item.status === "compliant",
     ).length;
+
     const partial = assessments.filter(
       (item) => item.status === "partial",
     ).length;
+
     const missing = assessments.filter(
-      (item) => item.status === "missing_evidence" || item.status === "missing",
+      (item) =>
+        item.status === "missing_evidence" ||
+        item.status === "missing",
     ).length;
+
     const nonCompliant = assessments.filter(
       (item) => item.status === "non_compliant",
     ).length;
+
+    const confidenceValues = assessments
+      .map((item) => Number(item.confidence))
+      .filter((value) => !Number.isNaN(value));
+
+    const averageConfidence = confidenceValues.length
+      ? Math.round(
+          confidenceValues.reduce((sum, value) => sum + value, 0) /
+            confidenceValues.length,
+        )
+      : 0;
+  
     return clone({
       organisation,
       totalControls: total,
@@ -544,10 +625,15 @@ export async function getDashboardOverview() {
       partial,
       missing,
       nonCompliant,
-      completion: Math.round((compliant / Math.max(total, 1)) * 100),
+      completion: Math.round(
+        (compliant / Math.max(total, 1)) * 100,
+      ),
       evidenceCoverage: 80,
-      aiConfidenceFloor: 75,
-      highRiskGaps: assessments.filter((item) => item.risk === "High").length,
+      aiConfidenceFloor, 
+      averageConfidence,
+      highRiskGaps: assessments.filter(
+        (item) => item.risk === "High",
+      ).length,
       activeJob: null,
       recentAssessments: assessments,
       recentActivity: activities.slice(0, 6),

@@ -376,9 +376,6 @@ function CertBadges() {
     >
       {[
         "ISO/IEC 27001:2022",
-        "SOC 2 Type II crosswalk",
-        "GDPR Article 32",
-        "NIST CSF mapping",
       ].map((item) => (
         <div key={item} className="cert-badge">
           <span className="cert-check">OK</span>
@@ -407,12 +404,11 @@ function CTABox() {
         <br />
         to compliance delays
       </h2>
-      <p>See your full ISO 27001 gap report in under 15 minutes. Free to start.</p>
+      <p>See your full audit in under 30 minutes.</p>
       <div className="cta-btns">
-        <Link href="/app/dashboard" className="btn btn-primary">Start free audit -&gt;</Link>
-        <Link href="/app/contact" className="btn btn-ghost">Book a demo</Link>
+        <Link href="/contact" className="btn btn-primary">Book a demo</Link>
       </div>
-      <span className="cta-note">Free 14-day trial - No credit card - Setup in less than 15 minutes</span>
+      <span className="cta-note">Setup in less than 15 minutes</span>
     </motion.div>
   );
 }
@@ -444,7 +440,7 @@ export default function HomeLandingPage() {
           <ShieldMark />
           <HeroBrand />
           <motion.div className="hero-tagline" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.01, delay: 2.7 }}>
-            <Typewriter text="ISO 27001 compliance - automated. Audit-ready in days, not months." startDelay={2.75} />
+            <Typewriter text="Compliance - automated. Audit-ready in days, not months." startDelay={2.75} />
           </motion.div>
           <motion.p
             className="hero-sub"
@@ -460,7 +456,7 @@ export default function HomeLandingPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 3.85 }}
           >
-            <Link href="/app/dashboard" className="btn btn-primary btn-lg">Start free audit -&gt;</Link>
+            <Link href="/contact" className="btn btn-primary btn-lg">Start Now!</Link>
             <a href="#steps" className="btn btn-ghost btn-lg">See how it works</a>
           </motion.div>
           <motion.div className="stats-row" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4, delay: 4.0 }}>
@@ -480,11 +476,11 @@ export default function HomeLandingPage() {
           <SectionEyebrow text="THE PROBLEM" />
           <SectionTitle>Compliance is fragmented by design</SectionTitle>
           <SectionSub>
-            B2B SaaS teams spend months mapping policies to 93 controls in spreadsheets. Critical gaps only surface when the auditor asks, and by then, the damage is done.
+            B2B SaaS teams spend months mapping policies to controls in spreadsheets. Critical gaps only surface when the auditor asks, and by then, the damage is done.
           </SectionSub>
           <div className="pain-grid">
             {[
-              { icon: ShieldAlert, title: "No single source of truth", desc: "Controls are scattered across Notion, Google Drive, Confluence, and Jira. Evidence lives everywhere and nowhere." },
+              { icon: ShieldAlert, title: "No single source of truth", desc: "Controls are scattered. Evidence lives everywhere and nowhere." },
               { icon: Search, title: "Gaps found too late", desc: "Manual gap analysis takes weeks. Missing controls only surface when the auditor is already in the room." },
               { icon: CircleDollarSign, title: "Consultants cost $40-80K", desc: "External advisors charge enterprise rates for work that should be automated. Delays block sales cycles." },
               { icon: FolderOpen, title: "Evidence is not audit-ready", desc: "Auditors need specific formats and traceability. Scrambling to compile evidence under pressure causes errors." },
@@ -506,7 +502,7 @@ export default function HomeLandingPage() {
               </SectionSub>
               <div className="feat-list">
                 {[
-                  { num: "01", title: "AI control mapping", desc: "Reads your policies and maps them to all 93 ISO 27001:2022 Annex A controls automatically." },
+                  { num: "01", title: "AI control mapping", desc: "Reads your policies and maps them to all controls automatically." },
                   { num: "02", title: "Continuous gap detection", desc: "Real-time monitoring surfaces missing controls with a prioritised, actionable remediation backlog." },
                   { num: "03", title: "Evidence vault", desc: "One organised repository mapped to control domains. Ready to hand directly to your auditor." },
                   { num: "04", title: "One-click audit pack", desc: "Generates your SoA, risk register, and evidence folder in the exact format your certifier requires." },
@@ -527,8 +523,8 @@ export default function HomeLandingPage() {
           <SectionSub center>No rip-and-replace required. Works with the tools your team already uses.</SectionSub>
           <div className="steps-grid">
             {[
-              { num: "1", title: "Connect your stack", desc: "Integrates with Confluence, Notion, Google Drive, GitHub, and Jira. Reads existing policies instantly." },
-              { num: "2", title: "AI maps your controls", desc: "Maps documentation to all 93 Annex A controls. Full coverage picture in minutes, not weeks." },
+              { num: "1", title: "Connect your stack", desc: "Upload or integrates with your dbms. Reads existing policies instantly." },
+              { num: "2", title: "AI maps your controls", desc: "Maps documentation to all controls. Full coverage picture in minutes, not weeks." },
               { num: "3", title: "Fix your gaps", desc: "Prioritised, actionable remediation backlog. Know exactly what to fix and in what order." },
               { num: "4", title: "Export your audit pack", desc: "One-click export of SoA, risk register, and evidence folder in the format your certifier expects." },
             ].map((step, index) => (

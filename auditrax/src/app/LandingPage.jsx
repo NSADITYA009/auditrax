@@ -164,7 +164,7 @@ function CertBadges() {
   const ref = useRef(null); const inView = useInView(ref, { once: true })
   return (
     <motion.div ref={ref} className="certs" initial={{ opacity: 0, y: 14 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5, delay: 0.3 }}>
-      {['ISO/IEC 27001:2022','SOC 2 Type II crosswalk','GDPR Article 32','NIST CSF mapping'].map((c, i) => (<div key={i} className="cert-badge"><span className="cert-check">✓</span>{c}</div>))}
+      {['ISO/IEC 27001:2022'].map((c, i) => (<div key={i} className="cert-badge"><span className="cert-check">✓</span>{c}</div>))}
     </motion.div>
   )
 }
