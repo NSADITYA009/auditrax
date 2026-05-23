@@ -82,11 +82,13 @@ function Typewriter({ text, startDelay = 2.85 }) {
   return <span className="typewriter">{text.slice(0, chars)}{chars < text.length && <span className="tw-cursor">▋</span>}</span>
 }
 
-function StatItem({ prefix = '', target, suffix = '', label, delay = 0, active }) {
-  const count = useCounter(target, 1300, active)
+function StatItem({ value = null, prefix = '', target = 0, suffix = '', label, delay = 0, active }) {
+  const numericTarget = typeof target === 'number' && Number.isFinite(target)
+  const count = useCounter(numericTarget ? target : 0, 1300, active)
+  const displayValue = value ?? (numericTarget ? `${prefix}${count}${suffix}` : `${prefix}${suffix}`)
   return (
     <motion.div className="stat-item" initial={{ opacity: 0, y: 18 }} animate={active ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5, delay }}>
-      <div className="stat-num">{prefix}{count}{suffix}</div>
+      <div className="stat-num">{displayValue}</div>
       <div className="stat-label">{label}</div>
     </motion.div>
   )
@@ -142,7 +144,7 @@ function ComplianceMockup() {
     <motion.div ref={ref} className="mockup" initial={{ opacity: 0, y: 28, rotateX: 4 }} animate={inView ? { opacity: 1, y: 0, rotateX: 0 } : {}} transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.15 }} style={{ transformPerspective: 900 }}>
       <div className="mock-topbar"><span className="wdot wd-r" /><span className="wdot wd-y" /><span className="wdot wd-g" /><span className="mock-url">auditrax.io — compliance overview</span></div>
       <div className="mock-body">
-        <div className="mock-header-row"><span className="mock-title">ISO 27001:2022 — 78% ready</span><span className="mock-badge">On track</span></div>
+        <div className="mock-header-row"><span className="mock-title">ISO 27001:2022 — Readiness overview</span><span className="mock-badge">On track</span></div>
         {bars.map((b, i) => (<div key={i} className="ctrl-row"><div className="ctrl-meta"><span className="ctrl-label">{b.label}</span><span className="ctrl-pct" style={{ color: b.clr }}>{b.pct}%</span></div><div className="ctrl-track"><motion.div className={`ctrl-fill ${b.cls}`} initial={{ width: 0 }} animate={inView ? { width: `${b.pct}%` } : {}} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.35 + i * 0.11 }} /></div></div>))}
         <div className="gaps-head">Active gaps</div>
         <div className="gaps-list">{gaps.map((g, i) => (<motion.div key={i} className="gap-row" initial={{ opacity: 0, x: 10 }} animate={inView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.38, delay: 0.85 + i * 0.1 }}><span className="gap-dot" style={{ background: g.clr, boxShadow: `0 0 7px ${g.clr}88` }} />{g.text}</motion.div>))}</div>
@@ -175,12 +177,12 @@ function CTABox() {
     <motion.div ref={ref} className="cta-box" initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}>
       <div className="cta-glow" />
       <h2>Stop losing enterprise deals<br />to compliance delays</h2>
-      <p>See your full ISO 27001 gap report in under 15 minutes. Free to start.</p>
+      <p>See your ISO 27001 readiness view with mapped controls and evidence in one place. Free to start.</p>
       <div className="cta-btns">
-        <Link href="/dashboard" className="btn btn-primary">Start free audit →</Link>
+        <Link href="/dashboard" className="btn btn-primary">Run readiness check -&gt;</Link>
         <Link href="/contact" className="btn btn-ghost">Book a demo</Link>
       </div>
-      <span className="cta-note">Free 14-day trial · No credit card · Setup in &lt;15 minutes</span>
+      <span className="cta-note">Free trial · No credit card · Guided setup</span>
     </motion.div>
   )
 }
@@ -226,23 +228,23 @@ export default function LandingPage() {
           <ShieldMark />
           <HeroBrand />
           <motion.div className="hero-tagline" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.01, delay: 2.7 }}>
-            <Typewriter text="ISO 27001 compliance — automated. Audit-ready in days, not months." startDelay={2.75} />
+            <Typewriter text="ISO 27001 readiness, automated. Evidence mapped faster, gaps surfaced earlier." startDelay={2.75} />
           </motion.div>
           <motion.p className="hero-sub" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 3.55 }}>
-            Connect your tools, map your controls, close your gaps — and walk into your certification audit with every piece of evidence already organised.
+            Connect your tools, centralise your evidence, map it to ISO 27001 controls, and identify compliance gaps before the audit stage.
           </motion.p>
           <motion.div className="hero-btns" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 3.85 }}>
-            <Link href="/dashboard" className="btn btn-primary btn-lg">Start free audit →</Link>
-            <a href="#steps" className="btn btn-ghost btn-lg">See how it works</a>
+            <Link href="/dashboard" className="btn btn-primary btn-lg">Run readiness check -&gt;</Link>
+            <a href="#steps" className="btn btn-ghost btn-lg">View workflow</a>
           </motion.div>
           <motion.div className="stats-row" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4, delay: 4.0 }}>
-            <StatItem target={78} suffix="%" label="Faster audit prep" delay={0} active={statsActive} />
+            <StatItem target={93} label="ISO controls supported" delay={0} active={statsActive} />
             <div className="stat-sep" />
-            <StatItem target={93} suffix="" label="ISO controls mapped" delay={0.1} active={statsActive} />
+            <StatItem value="Centralised" label="Evidence hub" delay={0.1} active={statsActive} />
             <div className="stat-sep" />
-            <StatItem target={40} prefix="$" suffix="K+" label="Avg. consultant savings" delay={0.2} active={statsActive} />
+            <StatItem value="AI-assisted" label="Gap analysis" delay={0.2} active={statsActive} />
             <div className="stat-sep" />
-            <StatItem target={14} suffix=" days" label="To first certification" delay={0.3} active={statsActive} />
+            <StatItem value="Traceable" label="Audit evidence" delay={0.3} active={statsActive} />
           </motion.div>
         </div>
       </section>
@@ -250,14 +252,14 @@ export default function LandingPage() {
       <section className="section" id="problem">
         <div className="wrap">
           <SectionEyebrow text="The problem" />
-          <SectionTitle>Compliance is fragmented by design</SectionTitle>
-          <SectionSub>B2B SaaS teams spend months mapping policies to 93 controls in spreadsheets. Critical gaps only surface when the auditor asks — and by then, the damage is done.</SectionSub>
+          <SectionTitle>ISO 27001 readiness is still too manual</SectionTitle>
+          <SectionSub>B2B SaaS teams often manage policies, evidence, and control mapping across disconnected tools. Gaps are hard to detect until review time, when fixing them becomes slower and more expensive.</SectionSub>
           <div className="pain-grid">
             {[
-              { icon: '⚠', title: 'No single source of truth', desc: 'Controls scattered across Notion, Google Drive, Confluence, and Jira. Evidence lives everywhere and nowhere.' },
-              { icon: '🔍', title: 'Gaps found too late', desc: 'Manual gap analysis takes weeks. Missing controls only surface when the auditor is already in the room.' },
-              { icon: '💸', title: 'Consultants cost $40–80K', desc: 'External advisors charge enterprise rates for work that should be automated. Delays block sales cycles.' },
-              { icon: '📁', title: "Evidence isn't audit-ready", desc: 'Auditors need specific formats and traceability. Scrambling to compile evidence under pressure causes errors.' },
+              { icon: '⚠', title: 'Evidence is scattered', desc: 'Policies, screenshots, tickets, and documents sit across Drive, Notion, Confluence, Jira, and internal folders.' },
+              { icon: '🔍', title: 'Gaps surface late', desc: 'Manual reviews make it difficult to spot missing evidence or weak controls before the audit preparation stage.' },
+              { icon: '💸', title: 'Consultant-heavy process', desc: 'Teams often rely on external advisors for repetitive evidence collection, control mapping, and readiness reviews.' },
+              { icon: '📁', title: 'Evidence lacks traceability', desc: 'Even when evidence exists, teams still need to prove which control it supports, where it came from, and whether it is current.' },
             ].map((c, i) => <ProblemCard key={i} index={i} {...c} />)}
           </div>
         </div>

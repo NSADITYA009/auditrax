@@ -208,16 +208,18 @@
   display: flex;
   align-items: center;
   gap: 0;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
   padding-top: 40px;
   border-top: 1px solid rgba(186, 215, 247, 0.14);
   width: 100%;
-  max-width: 720px;
+  max-width: 860px;
 }
  .landing .stat-item {
   text-align: center;
-  padding: 0 32px;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 20px;
 }
  .landing .stat-num {
   font-size: 30px;
@@ -662,6 +664,7 @@
 
   .landing .stats-row {
     gap: 18px;
+    flex-wrap: wrap;
     border-top: 0;
     padding-top: 24px;
   }
