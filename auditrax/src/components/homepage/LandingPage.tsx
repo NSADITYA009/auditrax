@@ -448,7 +448,7 @@ export default function HomeLandingPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 3.55 }}
           >
-            Connect your tools, centralise your evidence, map it to ISO 27001 controls, and identify compliance gaps before the audit stage.
+            Connect your tools, centralise your evidence, map it to controls, and identify compliance gaps before the audit stage.
           </motion.p>
           <motion.div
             className="hero-btns"
@@ -474,7 +474,7 @@ export default function HomeLandingPage() {
       <section className="section" id="problem">
         <div className="wrap">
           <SectionEyebrow text="THE PROBLEM" />
-          <SectionTitle>ISO 27001 readiness is still too manual</SectionTitle>
+          <SectionTitle>Compliance readiness is still too manual</SectionTitle>
           <SectionSub>
             B2B SaaS teams spend months mapping policies to controls in spreadsheets. Critical gaps only surface when the auditor asks, and by then, the damage is done.
           </SectionSub>

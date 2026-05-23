@@ -15,30 +15,56 @@ export default function AboutPage() {
         </h1>
         <p className="mt-4 max-w-4xl text-base leading-8 text-[rgba(216,236,248,0.74)]">
           Auditrax is a compliance workspace focused on helping B2B SaaS teams
-          improve ISO 27001 readiness through evidence organization, control
+          improve compliance readiness through evidence organization, control
           mapping, and AI-assisted gap analysis. The product is designed to
           reduce manual review effort, improve traceability, and give teams a
           clearer view of what to fix before formal audit preparation.
+        </p>
+
+        <p className="mt-6 max-w-4xl text-base leading-8 text-[rgba(216,236,248,0.68)]">
+          This project was developed by a student team as part of the Deep Tech
+          Entrepreneurship unit, with a focus on exploring how AI systems can be
+          applied to real-world governance, risk, and compliance workflows. The
+          platform combines product design, software engineering, and applied AI
+          research to address operational challenges commonly faced by growing
+          technology companies preparing for security and compliance audits.
         </p>
 
         <div className="mt-8">
           <h2 className="text-xl font-semibold tracking-[-0.02em] text-white">
             Project Team
           </h2>
-          <p className="mt-2 text-sm text-[rgba(216,236,248,0.7)]">
-            Placeholder names below can be updated later.
-          </p>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            {["Name 1", "Name 2", "Name 3", "Name 4"].map((name) => (
-              <div
-                key={name}
-                className="rounded-[14px] border border-[rgba(186,215,247,0.16)] bg-white/[0.06] px-4 py-3 text-sm font-medium text-[#d8ecf8]"
-              >
-                {name}
-              </div>
-            ))}
-          </div>
+              {[
+                {
+                  name: "Wong Yik Ping",
+                  link: "https://www.yikping.com",
+                },
+                {
+                  name: "Name 2",
+                  link: "https://github.com/username",
+                },
+                {
+                  name: "Name 3",
+                  link: "https://portfolio.com",
+                },
+                {
+                  name: "Name 4",
+                  link: "https://linkedin.com",
+                },
+              ].map((member) => (
+                <a
+                  key={member.name}
+                  href={member.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-[14px] border border-[rgba(186,215,247,0.16)] bg-white/[0.06] px-4 py-3 text-sm font-medium text-[#d8ecf8] transition hover:border-[rgba(96,165,250,0.4)] hover:bg-white/[0.1]"
+                >
+                  {member.name}
+                </a>
+              ))}
+            </div>
         </div>
       </section>
     </PublicLayout>

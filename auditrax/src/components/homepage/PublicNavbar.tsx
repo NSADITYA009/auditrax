@@ -18,7 +18,8 @@ type PublicPageKey =
   | "dashboard"
   | "standards"
   | "contact"
-  | "subscription";
+  | "subscription"
+  | "about";
 
 type NavbarUser = {
   id?: string;
@@ -66,6 +67,7 @@ function deriveActivePage(pathname: string): PublicPageKey {
   if (pathname.startsWith("/app/standards") || pathname.startsWith("/standards")) return "standards";
   if (pathname.startsWith("/app/subscription") || pathname.startsWith("/subscription")) return "subscription";
   if (pathname.startsWith("/app/contact") || pathname.startsWith("/contact")) return "contact";
+  if (pathname.startsWith("/app/about") || pathname.startsWith("/about")) return "about";
   return "home";
 }
 
@@ -126,6 +128,7 @@ export function PublicNavbar({
       { key: "standards", label: "Standards", href: "/standards" },
       { key: "subscription", label: "Subscription", href: "/subscription" },
       { key: "contact", label: "Contact", href: "/contact" },
+      { key: "about", label: "About", href: "/about" },
     ],
     [dashboardHref]
   );
