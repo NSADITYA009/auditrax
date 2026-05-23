@@ -11,7 +11,6 @@ import { GoogleAuthButton } from "@/components/auth/GoogleAuthButton";
 type SignupSubmitPayload = {
   fullName: string;
   email: string;
-  companyName: string;
   password: string;
   confirmPassword: string;
   acceptTerms: boolean;
@@ -25,7 +24,6 @@ type SignupFormProps = {
 type SignupErrors = {
   fullName?: string;
   email?: string;
-  companyName?: string;
   password?: string;
   confirmPassword?: string;
   acceptTerms?: string;
@@ -37,7 +35,6 @@ const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export function SignupForm({ onSubmit, onGoogleAuth }: SignupFormProps) {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
-  const [companyName, setCompanyName] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [acceptTerms, setAcceptTerms] = useState(false);
@@ -53,9 +50,8 @@ export function SignupForm({ onSubmit, onGoogleAuth }: SignupFormProps) {
     if (!fullName.trim()) nextErrors.fullName = "Full name is required.";
     if (!email.trim()) nextErrors.email = "Work email is required.";
     else if (!emailRegex.test(email.trim())) nextErrors.email = "Please enter a valid email address.";
-    if (!companyName.trim()) nextErrors.companyName = "Company name is required.";
     if (!password) nextErrors.password = "Password is required.";
-    else if (password.length < 6) nextErrors.password = "Password must be at least 6 characters.";
+    else if (password.length < 8) nextErrors.password = "Password must be at least 8 characters.";
     if (!confirmPassword) nextErrors.confirmPassword = "Confirm password is required.";
     else if (confirmPassword !== password) nextErrors.confirmPassword = "Passwords must match.";
     if (!acceptTerms) nextErrors.acceptTerms = "You must accept the Terms of Service and Privacy Policy.";
@@ -75,7 +71,6 @@ export function SignupForm({ onSubmit, onGoogleAuth }: SignupFormProps) {
       await onSubmit({
         fullName: fullName.trim(),
         email: email.trim(),
-        companyName: companyName.trim(),
         password,
         confirmPassword,
         acceptTerms,
@@ -141,20 +136,6 @@ export function SignupForm({ onSubmit, onGoogleAuth }: SignupFormProps) {
             icon={Mail}
             error={errors.email}
             autoComplete="email"
-            disabled={isBusy}
-          />
-
-          <AuthInput
-            id="companyName"
-            name="companyName"
-            type="text"
-            label="Company name"
-            value={companyName}
-            onChange={(event) => setCompanyName(event.target.value)}
-            placeholder="Enter your company name"
-            icon={Building2}
-            error={errors.companyName}
-            autoComplete="organization"
             disabled={isBusy}
           />
 

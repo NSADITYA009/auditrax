@@ -15,7 +15,7 @@ import {
   Link2,
   UploadCloud,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -23,19 +23,18 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { PageActionBar } from "@/components/layout/PageActionBar";
 import { PageStatsCard } from "@/components/layout/PageStatsCard";
 import { PageTitleCard } from "@/components/layout/PageTitleCard";
-import { getDashboardOverview, runAuditCycle } from "@/lib/services";
+import { ProgressBar } from "@/components/ui/progress";
+import { cancelAuditCycle, getAuditJobStatus, getDashboardOverview, startAuditCycle } from "@/lib/services";
 
 const statusRows = [
   { label: "Compliant", key: "compliant", color: "#2fa866", variant: "compliant" },
   { label: "Partial", key: "partial", color: "#f59e2e", variant: "partial" },
-  { label: "Missing Evidence", key: "missing", color: "#e25563", variant: "missing_evidence" },
-  { label: "Non-compliant", key: "nonCompliant", color: "#cbd5e1", variant: "insufficient" },
+  { label: "Insufficient Evidence", key: "missing", color: "#e25563", variant: "missing_evidence" },
 ];
 
 const workflowSteps = [
   { title: "Review Assessments", text: "Check control status and identify gaps", href: "/app/assessments", icon: FileSearch },
   { title: "Inspect Control Details", text: "Review AI confidence, findings, evidence, and suggestions", href: "/app/assessments", icon: ClipboardCheck },
-  { title: "Upload or Connect Evidence", text: "Upload files manually or connect Google Drive", href: "/app/evidence-hub", icon: CloudUpload },
   { title: "Generate Full Report", text: "Create the compliance summary, findings, and roadmap", href: "/app/reports", icon: FileChartColumn },
 ];
 
@@ -43,40 +42,124 @@ export default function DashboardPage() {
   const [overview, setOverview] = useState(null);
   const [loading, setLoading] = useState(true);
   const [isRunningAudit, setIsRunningAudit] = useState(false);
+  const [auditJob, setAuditJob] = useState(null);
 
   useEffect(() => {
+    let isActive = true;
+
     getDashboardOverview().then((result) => {
+      if (!isActive) return;
       setOverview(result);
+      setAuditJob(result.activeJob ?? null);
+      setIsRunningAudit(result.activeJob?.status === "running");
       setLoading(false);
     });
+
+    return () => {
+      isActive = false;
+    };
   }, []);
 
+  useEffect(() => {
+    if (!auditJob?.jobId || auditJob.status !== "running") return undefined;
+
+    let timer = null;
+    let cancelled = false;
+
+    async function poll() {
+      try {
+        const status = await getAuditJobStatus(auditJob.jobId);
+        if (cancelled) return;
+        setAuditJob(status);
+        setIsRunningAudit(status.status === "running");
+        if (status.status === "completed" || status.status === "failed" || status.status === "canceled") {
+          const refreshed = await getDashboardOverview();
+          if (!cancelled) {
+            setOverview(refreshed);
+            setAuditJob(refreshed.activeJob ?? null);
+            setIsRunningAudit(false);
+          }
+          return;
+        }
+      } catch (error) {
+        if (!cancelled) setIsRunningAudit(false);
+        return;
+      }
+
+      timer = window.setTimeout(poll, 2500);
+    }
+
+    timer = window.setTimeout(poll, 750);
+
+    return () => {
+      cancelled = true;
+      if (timer) window.clearTimeout(timer);
+    };
+  }, [auditJob?.jobId, auditJob?.status]);
+
   async function runAudit() {
+    if (isRunningAudit) return;
+
     setIsRunningAudit(true);
-    const refreshed = await runAuditCycle();
-    setOverview(refreshed);
-    setIsRunningAudit(false);
+    try {
+      const result = await startAuditCycle();
+      setAuditJob({
+        jobId: result.jobId,
+        status: "running",
+        progress: 0,
+        total: 0,
+        completionPercent: 0,
+      });
+    } catch (error) {
+      if (error.status === 409 && error.activeJob) {
+        setAuditJob(error.activeJob);
+        setIsRunningAudit(true);
+        return;
+      }
+      setIsRunningAudit(false);
+    }
   }
 
   if (loading || !overview) return <DashboardSkeleton />;
 
+  const currentJob = auditJob ?? overview.activeJob ?? null;
+  const jobInProgress = currentJob?.status === "running";
+
+  async function cancelAudit() {
+    if (!currentJob?.jobId || !jobInProgress) return;
+
+    try {
+      await cancelAuditCycle(currentJob.jobId);
+      const refreshed = await getDashboardOverview();
+      setOverview(refreshed);
+      setAuditJob(refreshed.activeJob ?? null);
+      setIsRunningAudit(false);
+    } catch (error) {
+      setIsRunningAudit(true);
+    }
+  }
+
   return (
-    <div className="dashboard-page overview-page overview-layout flex w-full flex-col gap-5">
+    <div className="dashboard-page overview-page overview-layout flex w-full flex-col gap-3">
       <PageTitleCard
         backHref="/app/dashboard"
         icon={<Building2 className="size-7" aria-hidden="true" />}
-        title="Overview"
-        subtitle="Overview of your organisation's ISO 27001 compliance readiness, evidence coverage, and audit progress."
+        title="Dashboard"
+        subtitle="Overview of your organisation's compliance readiness and audit progress."
       />
 
-      <OrganisationOverview organisation={overview.organisation} />
       <PageActionBar
         leftActions={
           <>
             <Button onClick={runAudit} disabled={isRunningAudit} className="h-11 rounded-xl px-5 shadow-[0_16px_38px_rgba(37,99,235,0.24)]">
               <CirclePlay className="size-4" aria-hidden="true" />
-              {isRunningAudit ? "Running Audit..." : "Run Audit"}
+              {isRunningAudit ? "Audit Running..." : "Start Audit"}
             </Button>
+            {jobInProgress ? (
+              <Button variant="secondary" onClick={cancelAudit} className="h-11 rounded-xl px-5">
+                Cancel Audit
+              </Button>
+            ) : null}
             <Link href="/app/assessments">
               <Button variant="secondary" className="h-11 rounded-xl px-5">
                 <ClipboardCheck className="size-4" aria-hidden="true" />
@@ -86,6 +169,9 @@ export default function DashboardPage() {
           </>
         }
       />
+      {jobInProgress ? (
+        <AuditProgressBanner job={currentJob} />
+      ) : null}
       <ComplianceOverview overview={overview} />
 
       <section className="grid gap-5 xl:grid-cols-[1.05fr_1fr]">
@@ -110,6 +196,58 @@ function DashboardSkeleton() {
         <div key={item} className="h-36 animate-pulse rounded-[22px] border border-white/55 bg-[rgba(255,255,255,0.62)] shadow-[var(--shadow-subtle)] backdrop-blur-[18px]" />
       ))}
     </div>
+  );
+}
+
+function AuditProgressBanner({ job }) {
+  const progress = Math.max(0, Math.min(100, Number(job?.completionPercent ?? (job?.total ? (job.progress / job.total) * 100 : 0)) || 0));
+  const messages = [
+    "Analyzing security policies...",
+    "Scanning for compliance evidence...",
+    "Evaluating control implementation...",
+    "Processing organizational procedures...",
+    "Checking evidence documentation...",
+    "Verifying control status...",
+    "Comparing standards requirements...",
+    "Assessing risk factors...",
+    "Reviewing control maturity...",
+  ];
+  const [messageIndex, setMessageIndex] = useState(0);
+
+  useEffect(() => {
+    setMessageIndex(0);
+
+    const timer = window.setInterval(() => {
+      setMessageIndex((current) => (current + 1) % messages.length);
+    }, 2000);
+
+    return () => window.clearInterval(timer);
+  }, [job?.jobId]);
+
+  const currentMessage = messages[messageIndex];
+  
+  return (
+    <Card className="border-[rgba(37,99,235,0.18)] bg-[rgba(255,255,255,0.72)]">
+      <CardContent className="space-y-3 px-5 py-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex-1">
+            <p className="text-sm font-semibold text-[#07111f]">Audit in progress</p>
+            <p className="text-xs text-[var(--color-muted)] mt-1">
+              {Number(job?.progress ?? 0)} of {Number(job?.total ?? 0)} controls assessed
+            </p>
+            {job?.currentControl && (
+              <p className="text-xs text-[var(--color-accent)] font-medium mt-1.5">
+                📋 {job.currentControl}
+              </p>
+            )}
+            <p className="text-xs text-[var(--color-muted)] mt-1 italic">{currentMessage}</p>
+          </div>
+          <Badge variant="active">{job?.status === "running" ? "Running" : job?.status === "canceled" ? "Canceled" : "Active"}</Badge>
+        </div>
+        <ProgressBar value={progress} />
+        <p className="text-xs text-[var(--color-muted)]">{Math.round(progress)}% complete</p>
+      </CardContent>
+    </Card>
   );
 }
 
@@ -162,7 +300,7 @@ function ComplianceOverview({ overview }) {
         <div className="rounded-[22px] border border-[rgba(191,219,254,0.55)] bg-[rgba(239,246,255,0.58)] p-5 shadow-sm backdrop-blur-[12px]">
           <p className="text-base font-semibold text-[#07111f]">Key Insights</p>
           <div className="mt-5 flex flex-col gap-4">
-            <Insight icon={ChartNoAxesColumn} text={`Evidence coverage is ${overview.evidenceCoverage}% across tracked controls`} />
+            <Insight icon={ChartNoAxesColumn} text={`Average AI confidence is ${overview.averageConfidence}% across tracked controls`} />
             <Insight icon={Link2} text={`${overview.highRiskGaps} high-risk gap requires immediate attention`} />
             <Insight icon={CheckCircle2} text={`AI confidence floor is ${overview.aiConfidenceFloor}% for this assessment cycle`} />
           </div>
@@ -203,19 +341,15 @@ function AuditProgress() {
     <Card>
       <CardHeader>
         <CardTitle className="text-xl tracking-[-0.035em]">Audit Progress</CardTitle>
-        <CardDescription>Follow the recommended audit workflow to complete your assessment.</CardDescription>
+        <CardDescription>Recommended audit workflow to complete your assessment.</CardDescription>
       </CardHeader>
       <CardContent className="px-5 pb-5 pt-3">
-        <div className="relative grid gap-6 md:grid-cols-4">
-          <div className="absolute left-[10%] right-[10%] top-[42px] hidden h-px bg-[var(--color-border)] md:block" />
+        <div className="relative grid gap-10 md:grid-cols-3">
+          <div className="absolute left-[16%] right-[16%] top-[42px] hidden h-px bg-[var(--color-border)] md:block" />
           {workflowSteps.map((step, index) => (
             <WorkflowStep key={step.title} step={step} index={index} />
           ))}
         </div>
-        <Link href="/app/assessments" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)]">
-          View full workflow
-          <ChevronRight className="size-4" aria-hidden="true" />
-        </Link>
       </CardContent>
     </Card>
   );
@@ -224,13 +358,16 @@ function AuditProgress() {
 function WorkflowStep({ step, index }) {
   const Icon = step.icon;
   return (
-    <Link href={step.href} className="group relative flex flex-col items-center text-center">
+    <Link
+      href={step.href}
+      className="group relative flex flex-col items-center text-center px-4"
+    >
       <span className="relative z-10 grid size-7 place-items-center rounded-full bg-[rgba(37,99,235,0.86)] text-xs font-semibold text-white shadow-sm">{index + 1}</span>
       <span className="relative z-10 mt-2 grid size-14 place-items-center rounded-full border border-[rgba(203,213,225,0.8)] bg-[rgba(255,255,255,0.72)] text-[var(--color-muted)] shadow-sm backdrop-blur-[12px] transition group-hover:border-[rgba(37,99,235,0.32)] group-hover:text-[var(--color-accent)]">
         <Icon className="size-6" aria-hidden="true" />
       </span>
       <span className="mt-3 text-xs font-semibold text-[#07111f]">{step.title}</span>
-      <span className="mt-2 max-w-36 text-xs leading-5 text-[var(--color-muted)]">{step.text}</span>
+      <span className="mt-2 max-w-[220px] text-sm leading-6 text-[var(--color-muted)]">{step.text}</span>
     </Link>
   );
 }
@@ -240,17 +377,16 @@ function ComplianceSummary({ overview }) {
     <Card>
       <CardHeader>
         <CardTitle className="text-xl tracking-[-0.035em]">Compliance Summary</CardTitle>
-        <CardDescription>Current ISO 27001 readiness overview based on tracked controls and available evidence.</CardDescription>
+        <CardDescription className="pb-5">Current ISO 27001 readiness overview based on tracked controls and available evidence.</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-5 px-5 pb-5 pt-2 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
         <div className="grid gap-3 text-sm">
           {[
             ["Tracked controls", overview.totalControls],
             ["Overall compliance", `${overview.completion}%`],
-            ["Evidence coverage", `${overview.evidenceCoverage}%`],
+            ["Average AI confidence", `${overview.averageConfidence}%`],
             ["AI confidence floor", `${overview.aiConfidenceFloor}%`],
             ["High-risk gaps", overview.highRiskGaps],
-            ["Current cycle", "Q2 2026 ISO review"],
           ].map(([label, value]) => (
             <div key={label} className="grid grid-cols-[1fr_auto] gap-4">
               <p className="font-semibold text-[var(--color-muted)]">{label}</p>
@@ -309,7 +445,7 @@ function RecentAssessments({ rows }) {
           <table className="min-w-full border-collapse text-left">
             <thead>
               <tr className="border-b border-[var(--color-border)] bg-[rgba(248,250,252,0.65)] backdrop-blur-xl">
-                {["Control", "Status", "Evidence", "Confidence", "Last Evaluated", "Action"].map((column) => (
+                {["Control", "Status", "Confidence", "Last Evaluated", "Action"].map((column) => (
                   <th key={column} className="px-3 py-3 pr-5 text-[11px] font-semibold uppercase tracking-wide text-[var(--color-muted)] first:rounded-l-xl last:rounded-r-xl">
                     {column}
                   </th>
@@ -321,7 +457,6 @@ function RecentAssessments({ rows }) {
                 <tr key={item.id} className="border-b border-[rgba(226,232,240,0.72)] last:border-b-0">
                   <td className="max-w-80 px-3 py-3 pr-5 text-sm font-semibold text-[#07111f]">{item.fullTitle}</td>
                   <td className="py-3 pr-5"><Badge variant={item.status} showIcon={false} /></td>
-                  <td className="py-3 pr-5 text-sm font-semibold text-[#07111f]">{item.evidenceCount} {item.evidenceCount === 1 ? "file" : "files"}</td>
                   <td className="py-3 pr-5 text-sm font-semibold text-[#07111f]">{item.confidenceLabel}</td>
                   <td className="py-3 pr-5 text-sm font-semibold text-[var(--color-muted)]">{item.lastEvaluated}</td>
                   <td className="py-3">
@@ -366,10 +501,6 @@ function RecentActivity({ rows }) {
             </div>
           );
         })}
-        <Link href="/app/reports" className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)]">
-          View all activity
-          <ChevronRight className="size-4" aria-hidden="true" />
-        </Link>
       </CardContent>
     </Card>
   );
@@ -388,9 +519,15 @@ function SupportCTA() {
             Our team can help you configure evidence sources, review audit results, or choose the right subscription plan.
           </p>
         </div>
-        <Link href="/app/contact">
-          <Button variant="secondary" className="h-12 rounded-xl px-6">Contact Us</Button>
-        </Link>
+        <div className="cursor-not-allowed">
+          <Button
+            variant="secondary"
+            disabled
+            className="h-12 rounded-xl px-6 opacity-50 cursor-not-allowed"
+          >
+            Contact Us
+          </Button>
+        </div>
       </CardContent>
     </Card>
   );

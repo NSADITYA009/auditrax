@@ -1,0 +1,60 @@
+REDROCK CONSTRUCTION SERVICES
+IT Notes — Compiled by Sandra Budd for Tender Purposes
+Date: February 2025
+
+─────────────────────────────────────────────
+WHAT WE HAVE (as best as I can tell):
+
+Computers:
+- About 22 laptops, mostly Dell. Ages vary. Some are 5+ years old.
+- 4 desktop PCs in the site office (Parramatta)
+- 2 desktops at head office (Surry Hills)
+- All run Windows — mix of Windows 10 and Windows 11
+- Antivirus: I think most have Windows Defender. Some older machines might have Trend Micro from the old managed service before Datafix.
+
+Software:
+- Microsoft 365 (email, Word, Excel, Teams)
+- Procore (project management) — SaaS, cloud
+- Xero (accounting) — SaaS, cloud
+- AutoCAD (installed on a few engineering laptops)
+- File server: A shared drive on the office NAS. Staff map to it as S:\
+
+Internet:
+- Optus NBN at Surry Hills office
+- 4G hotspots for site offices (staff use their phones as hotspots sometimes)
+
+─────────────────────────────────────────────
+WHAT I DON'T KNOW:
+
+Sandra's notes: "Honestly I'm not sure what's on each computer or what software is installed. The boys on site sometimes install things themselves (games, random utilities). I've asked Datafix to do a full audit but they haven't got back to me on pricing."
+
+Staff working from home: Several project managers work from home 2–3 days a week. They VPN in... actually I don't think we have a VPN. They just log into Procore and email via the internet. Some connect to the file share via a Windows Remote Desktop thing that Steve from Datafix set up. Not sure if it's secure.
+
+─────────────────────────────────────────────
+BACKUPS:
+
+NAS file server: Has a USB external drive attached. I think it backs up automatically? Steve set it up. Last time I asked him he said "yeah it should be fine." I've never personally verified the backups work.
+
+Procore: Cloud — they handle it I assume.
+
+Xero: Cloud — they handle it.
+
+Email: Microsoft 365 — I assume Microsoft handles it.
+
+No offsite backup that I know of. The NAS is on-site. If the office burnt down, the backup would be there too.
+
+─────────────────────────────────────────────
+EMAIL FROM DATAFIX SOLUTIONS:
+From: Steve Pham (Datafix) | To: Sandra Budd | 17 January 2025
+
+Hi Sandra,
+Thanks for your call. Regarding what security documentation you should have for a tender — it really depends on what they're asking for. Typically things like an IT policy (you have this), maybe a data handling procedure, proof of antivirus, and sometimes a cyber insurance certificate.
+
+For the security improvements you mentioned — I'd suggest at minimum:
+1. Make sure everyone has 2FA on their Microsoft 365 accounts
+2. Keep Windows up to date
+3. Make sure the NAS backup is actually working
+
+Happy to quote for a security review if useful.
+
+Steve

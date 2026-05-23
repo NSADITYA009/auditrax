@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
   --color-background: #f3f6fb;
@@ -92,6 +95,143 @@ button {
   border: 1px solid rgba(148, 163, 184, 0.16);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(18px);
+}
+
+.startup-loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 74% 18%, rgba(37, 99, 235, 0.18), transparent 30%),
+    radial-gradient(circle at 24% 78%, rgba(34, 211, 238, 0.12), transparent 32%),
+    linear-gradient(135deg, #05060f 0%, #06111f 54%, #081a33 100%);
+  color: #f8fafc;
+}
+
+.startup-loading-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(circle at center, black, transparent 74%);
+}
+
+.startup-loading-screen__inner {
+  position: relative;
+  display: grid;
+  width: min(520px, calc(100vw - 48px));
+  justify-items: center;
+  gap: 1.25rem;
+  padding: 2.75rem 2rem;
+}
+
+.startup-logo-shell {
+  position: relative;
+  display: grid;
+  width: min(340px, 74vw);
+  aspect-ratio: 1120 / 250;
+  place-items: center;
+}
+
+.startup-logo-glow {
+  position: absolute;
+  inset: -38% -18%;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle, rgba(96, 165, 250, 0.26), transparent 58%),
+    radial-gradient(circle at 24% 52%, rgba(34, 211, 238, 0.18), transparent 36%);
+  filter: blur(18px);
+  animation: startup-glow 1800ms ease-in-out infinite alternate;
+}
+
+.startup-logo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+.startup-logo--outline {
+  color: rgba(226, 232, 240, 0.34);
+  opacity: 0.72;
+}
+
+.startup-logo--outline-image {
+  filter: grayscale(1) brightness(1.65) opacity(0.34);
+}
+
+.startup-logo-fill-wrapper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  animation: startup-logo-fill 1850ms cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.startup-logo--filled {
+  color: #f8fafc;
+  filter: drop-shadow(0 12px 30px rgba(96, 165, 250, 0.22));
+}
+
+.startup-loading-label {
+  position: relative;
+  margin: 0;
+  min-height: 1.25rem;
+  color: rgba(226, 232, 240, 0.82);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.startup-loading-label::after {
+  content: "";
+  display: block;
+  width: min(240px, 52vw);
+  height: 3px;
+  margin: 0.75rem auto 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, transparent, #60a5fa, #22d3ee, transparent),
+    rgba(148, 163, 184, 0.14);
+  background-size: 45% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  animation: startup-progress 1150ms ease-in-out infinite;
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.58), rgba(226, 232, 240, 0.58));
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.66);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.58), transparent);
+  animation: skeleton-shimmer 1400ms ease-in-out infinite;
+}
+
+.app-shell-landing-bg .skeleton,
+.startup-loading-screen .skeleton {
+  background:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.68), rgba(30, 41, 59, 0.48));
+  border-color: rgba(186, 215, 247, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 18px 40px rgba(0, 0, 0, 0.16);
 }
 
 .app-top-navbar {
@@ -407,6 +547,42 @@ button {
   }
 }
 
+@keyframes startup-logo-fill {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  58%,
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes startup-progress {
+  0% {
+    background-position: -55% 0, 0 0;
+  }
+  100% {
+    background-position: 155% 0, 0 0;
+  }
+}
+
+@keyframes startup-glow {
+  from {
+    opacity: 0.62;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes skeleton-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
 @keyframes audit-panel {
   0% {
     opacity: 0;
@@ -496,7 +672,11 @@ button {
   .audit-status,
   .audit-progress,
   .audit-scan-line,
-  .audit-words span {
+  .audit-words span,
+  .startup-logo-glow,
+  .startup-logo-fill-wrapper,
+  .startup-loading-label::after,
+  .skeleton::after {
     animation-duration: 1ms;
     animation-iteration-count: 1;
   }

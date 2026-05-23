@@ -2,12 +2,12 @@ import { cn } from "@/lib/cn";
 
 const variantStyles = {
   compliant: "border-[rgba(21,128,61,0.18)] bg-white/64 text-[var(--color-success)] backdrop-blur-xl",
-  partial: "border-[rgba(217,119,6,0.2)] bg-white/64 text-[var(--color-warning)] backdrop-blur-xl",
+  partial: "border-[rgba(217,119,6,0.25)] bg-white/70 text-[#d97706] backdrop-blur-xl",
   missing: "border-[rgba(220,38,38,0.18)] bg-white/64 text-[var(--color-danger)] backdrop-blur-xl",
   missing_evidence: "border-[rgba(220,38,38,0.18)] bg-white/64 text-[var(--color-danger)] backdrop-blur-xl",
   non_compliant: "border-[rgba(220,38,38,0.18)] bg-white/64 text-[var(--color-danger)] backdrop-blur-xl",
-  insufficient: "border-[rgba(100,116,139,0.22)] bg-white/58 text-[var(--color-muted)] backdrop-blur-xl",
-  insufficient_evidence: "border-[rgba(100,116,139,0.22)] bg-white/58 text-[var(--color-muted)] backdrop-blur-xl",
+  insufficient: "border-[rgba(220,38,38,0.2)] bg-white/70 text-[var(--color-danger)] backdrop-blur-xl",
+  insufficient_evidence: "border-[rgba(220,38,38,0.2)] bg-white/70 text-[var(--color-danger)] backdrop-blur-xl",
   indexed: "border-[rgba(21,128,61,0.18)] bg-white/64 text-[var(--color-success)] backdrop-blur-xl",
   processing: "border-[rgba(217,119,6,0.2)] bg-white/64 text-[var(--color-warning)] backdrop-blur-xl",
   failed: "border-[rgba(220,38,38,0.18)] bg-white/64 text-[var(--color-danger)] backdrop-blur-xl",
@@ -17,7 +17,7 @@ const variantStyles = {
 
 const labels = {
   compliant: "Compliant",
-  partial: "Partial",
+  partial: "Partial Compliant",
   missing: "Missing Evidence",
   missing_evidence: "Missing Evidence",
   non_compliant: "Non-compliant",
@@ -30,17 +30,17 @@ const labels = {
 };
 
 const icons = {
-  compliant: "ok",
-  partial: "!",
-  missing: "doc",
-  missing_evidence: "doc",
-  non_compliant: "x",
-  insufficient: "?",
-  insufficient_evidence: "?",
-  indexed: "ok",
-  processing: "...",
-  failed: "x",
-  active: "on",
+  compliant: "✓",
+  partial: "⚠",
+  missing: "📄",
+  missing_evidence: "📄",
+  non_compliant: "✕",
+  insufficient: "⚠",
+  insufficient_evidence: "⚠",
+  indexed: "✓",
+  processing: "…",
+  failed: "✕",
+  active: "●",
   neutral: "-",
 };
 

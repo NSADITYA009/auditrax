@@ -1,0 +1,104 @@
+MERIDIAN LEGAL PARTNERS LLP
+Incident Register
+Document Reference: MLP-INC-LOG
+Maintained by: IT Director — Cassandra Holt
+Export Date: 30 April 2025
+Classification: Strictly Confidential
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+INCIDENT: INC-2024-017
+Date Opened: 03 September 2024
+Category: Accidental Disclosure
+Severity: High
+Reported By: Associate — T. Nakamura (self-reported)
+
+Description: Associate inadvertently attached the wrong document to a client email — a confidential board minute from a different client (Client B) was sent to Client A's external counsel. Both clients are in unrelated matters. The error was noticed 4 minutes after sending.
+
+Actions:
+1. Email recalled via O365 (successful — recipient had not opened)
+2. Associate notified supervising partner and IT Director immediately
+3. Privacy assessment: Confidential but not legally privileged information. Information about Client B's internal board decision.
+4. Client B's relationship partner notified within 2 hours.
+5. NDB assessment: Meets "serious harm" threshold test given commercial sensitivity — reported to OAIC within 30 days (report submitted 29 September 2024).
+6. Client B notified per NDB obligations and as a matter of professional duty.
+7. O365 DLP rule tuned to flag attachments containing certain document metadata patterns for review before send.
+
+Root Cause: Manual error; no technical control prevented sending wrong attachment. DLP rule existed for external email but did not flag this specific document type.
+
+Lessons Learned:
+- DLP Purview rules updated (October 2024) — extended to flag documents with client classification metadata cross-matched against recipient domain
+- Team briefing on email discipline (all staff, October 2024)
+- "Pause before send" reminder added to Outlook desktop (informational banner via O365 policy)
+
+Post-incident review: Completed 15 October 2024 — IT Director, Managing Partner, Practice Group Head.
+Closed: 30 October 2024
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+INCIDENT: INC-2024-022
+Date Opened: 21 November 2024
+Category: Physical Security
+Severity: Low
+Reported By: Receptionist
+
+Description: A courier arrived after hours and was granted access to the office floor by a cleaning staff member who did not verify the courier's identity or the delivery. The courier left a package in the open-plan area.
+
+Actions:
+1. Package examined — standard stationery delivery, no security concern.
+2. Cleaning staff briefed on visitor policy (no unescorted after-hours access).
+3. Facilities reviewed: no CCTV coverage of courier entry point after hours.
+4. Recommendation raised to install camera at freight entry point (pending facilities budget approval Q1 2025).
+
+Closed: 25 November 2024.
+Note: Q1 2025 budget — freight entry camera not approved. Cassandra to re-raise in Q2 budget cycle.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+INCIDENT: INC-2025-003
+Date Opened: 16 January 2025
+Category: Lost/Stolen Device
+Severity: Medium
+Reported By: Senior Associate — P. Rodriguez (self-reported)
+
+Description: Laptop left on public transport (train, Sydney). Device contained no locally stored client data — all work performed via browser on O365 and iManage cloud. BitLocker full-disk encryption confirmed active. Remote wipe initiated via Intune as precautionary measure.
+
+Actions:
+1. Remote wipe executed within 40 minutes of report.
+2. BitLocker confirmed — data at rest protected even without remote wipe.
+3. O365 session revoked; password reset.
+4. MFA tokens revoked and re-enrolled on new device.
+5. NDB assessment: No personal data at risk given encryption and cloud-only storage model.
+
+Closed: 20 January 2025. No NDB notification required.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+INCIDENT: INC-2025-008
+Date Opened: 04 March 2025
+Category: Phishing / Credential Compromise Attempt
+Severity: High
+Reported By: SIEM alert (Defender for Identity)
+
+Description: Microsoft Defender for Identity alerted on a sign-in attempt to Partner H. Beaumont's O365 account from an IP address in Romania immediately following a successful MFA prompt. Suspicious because H. Beaumont was confirmed to be in the Sydney office at the time (building access log cross-referenced). Investigation revealed that H. Beaumont had been sent a convincing phishing email mimicking a Microsoft security alert and had entered credentials AND approved an MFA push notification from the attacker.
+
+Actions:
+1. H. Beaumont's session immediately terminated and all tokens revoked.
+2. O365 audit log reviewed — no email exfiltration, no forwarding rules added, no data accessed in 12-minute window before detection.
+3. iManage access log reviewed — no access from attacker IP.
+4. H. Beaumont's MFA method changed to FIDO2 hardware key (YubiKey) — same day.
+5. All partners offered hardware security key upgrade — 6 of 9 partners opted in within 2 weeks.
+6. RCC notified. IT Director raised proposal for mandatory hardware keys for all partners (deferred to Q2 — see Risk Register).
+
+NDB assessment: No personal data accessed — not reportable. Professional conduct assessment: No client data accessed — no professional obligation triggered.
+
+Post-Incident Review: 18 March 2025 — IT Director, Managing Partner, 2 Practice Group Heads.
+Closed: 20 March 2025.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+INCIDENT METRICS — FY2025 to April 2025:
+Total incidents: 12
+High: 2 | Medium: 3 | Low: 7
+NDB notifications made: 1 (INC-2024-017, lodged Sep 2024)
+Mean time to containment (High): 26 minutes
+Mean time to closure (all): 11.3 days

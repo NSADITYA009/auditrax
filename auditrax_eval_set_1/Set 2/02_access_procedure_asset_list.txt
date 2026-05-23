@@ -1,0 +1,56 @@
+VANTAGE LOGISTICS GROUP
+IT Access Request Procedure
+Version: 1.0
+Author: Craig Dawson, IT Manager
+Date: March 2023
+Classification: Internal
+
+─────────────────────────────────────────────
+HOW TO REQUEST SYSTEM ACCESS
+
+1. Complete the IT Access Request Form (ITF-001) — available on the SharePoint intranet.
+2. Get your line manager to sign the form.
+3. Email to it@vantagelogistics.com.au with subject "Access Request – [Your Name]"
+4. IT will process within 3–5 business days.
+
+SYSTEMS YOU CAN REQUEST ACCESS TO:
+- FleetTrack (fleet management system)
+- Warehouse Management System (WMS)
+- Finance (MYOB)
+- SharePoint intranet
+- Email (O365)
+
+ADMIN ACCESS:
+Only IT staff can have admin access. Requests from non-IT staff will be rejected.
+
+PASSWORD REQUIREMENTS (as of Jan 2023):
+- Minimum 12 characters
+- Must include a number
+- Must be changed every 90 days
+
+MFA:
+Multi-factor authentication is available for O365 and is recommended for remote access. Currently optional for most staff — IT is looking at making it mandatory for VPN.
+
+LEAVERS:
+When an employee leaves, their manager should notify HR and IT within 24 hours. IT will disable the account.
+
+─────────────────────────────────────────────
+VANTAGE LOGISTICS GROUP
+Asset Inventory (partial)
+Last updated: June 2024 — Craig Dawson
+Note: "This is a rough list — we need to do a proper audit. Some of this may be out of date."
+
+ITEM                  | OWNER        | LOCATION              | NOTES
+----------------------|--------------|-----------------------|-------------------------------
+FleetTrack server     | IT           | Sydney office DC room | Main fleet management app
+WMS application       | Operations   | AWS (not sure which region) | Moved to cloud 2022
+Finance (MYOB)        | Finance      | MYOB cloud            | SaaS
+Email (O365)          | IT           | Microsoft cloud       |
+SharePoint            | IT           | Microsoft cloud       | Intranet
+Backup NAS            | IT           | Sydney DC room        | Veeam, not sure if still running
+Staff laptops         | IT           | Various               | ~60 devices, Win11 mostly
+Network switches      | IT           | Sydney DC room        | Cisco, some HP
+Printers              | Facilities   | Various offices       |
+Old fileserver FS01   | IT           | Sydney DC room        | Think this is still in use but not sure — may be decommissioned
+
+Note from Craig: "We keep adding stuff to AWS and I lose track. Need to do a proper CMDB at some point. The dev guys spun up some EC2 instances last month that I don't have documented."

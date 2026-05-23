@@ -1,0 +1,23 @@
+VANTAGE LOGISTICS GROUP
+IT Risk Register
+Owner: Craig Dawson
+Last updated: August 2024
+Format: Excel sheet — exported to PDF for management review
+
+Note: "This is my working doc — not formally approved. Peter (GM) has seen it but we haven't had a formal sign-off meeting. Renaming this to 'Risk Register v1' once we get the sign off."
+
+RISK                               | SCORE (my estimate) | WHAT WE HAVE NOW            | WHAT WE SHOULD DO
+-----------------------------------|---------------------|-----------------------------|---------------------------------
+Ransomware                         | High                | Antivirus, email filter     | Better backups, test restores, staff training
+Staff clicking phishing emails     | High                | Email filter, AV            | Phishing training — haven't done this yet
+Unauthorised access to systems     | Medium              | Passwords, some MFA         | Roll out MFA fully — in progress
+Data breach via third party        | Medium              | Contracts (mostly)          | Need a proper vendor review process
+Losing data if server fails        | Medium              | Backup NAS                  | Test if backups work — haven't done this in a while
+Staff taking data when they leave  | Low–Medium          | Account disabling process   | DLP would be good but expensive
+Old software not patched           | High                | Manual patches when I remember | Need a formal patch process
+Physical break-in to server room   | Low                 | Lock on the door            | CCTV would be good
+
+NOTES:
+- FleetTrack vendor told us their system isn't patched since Q4 2023. Raised with management in March 2024 meeting. No action yet.
+- Backup NAS last tested: I think sometime in 2022? Hard to say. Need to check.
+- We had a "security scare" in Jan 2024 — a contractor account was used after they left. IT disabled it within a day when HR told us. No data was accessed as far as we know.

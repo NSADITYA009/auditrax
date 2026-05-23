@@ -1,0 +1,64 @@
+ARCTURUS FINANCIAL SERVICES PTY LTD
+Access Control Policy
+Version: 2.4
+Owner: IT Security Manager — Priya Nambiar
+Last Reviewed: 09 January 2025
+Next Review Due: January 2026
+Classification: Internal
+
+─────────────────────────────────────────────
+
+1. OBJECTIVE
+To ensure authorised access to AFS information systems and prevent unauthorised access.
+
+2. SCOPE
+All systems, applications, and data assets owned or managed by AFS.
+
+3. POLICY
+
+3.1 Access Provisioning
+Access rights must be requested via the IT Service Portal (JIRA) and approved by the relevant system owner and the requesting employee's line manager before provisioning. HR must be notified for all new starters.
+
+3.2 Principle of Least Privilege
+Users shall be granted the minimum level of access required to perform their role. Privileged access (admin, root, service accounts) requires additional approval from the IT Security Manager and CISO.
+
+3.3 Multi-Factor Authentication (MFA)
+MFA is mandatory for:
+- All remote access (VPN)
+- All cloud services (Office 365, AWS, Salesforce)
+- All privileged accounts
+- All access to customer data systems (FINCORE, CUSTDB)
+
+Note: MFA enforcement for internal network access to non-sensitive applications is currently under review (see Action Item #IT-2024-118).
+
+3.4 Password Standards
+Passwords must meet the following minimum requirements:
+- Minimum length: 14 characters
+- Complexity: Must include upper/lower case, numbers, and special characters
+- Maximum age: 90 days for standard accounts, 60 days for privileged accounts
+- No reuse of last 12 passwords
+- Lockout after 5 failed attempts
+
+3.5 Access Reviews
+Quarterly access reviews must be conducted by system owners for all privileged accounts. Annual reviews are required for all standard accounts. Results must be documented and retained for 3 years.
+
+3.6 Offboarding
+On the last day of employment, HR triggers an automated notification to IT. All access must be revoked within 2 hours of the employee's departure. VPN certificates must be revoked within the same window.
+
+3.7 Remote Access
+Remote access is only permitted via the AFS-managed VPN (Cisco AnyConnect). Use of personal devices requires Mobile Device Management (MDM) enrolment approved by IT Security.
+
+3.8 Third-Party Access
+Vendor and third-party access is provisioned on a time-limited basis (maximum 90 days per grant) and must be logged and monitored. Access must be reviewed and re-approved after the initial period.
+
+4. NON-COMPLIANCE
+Violations will be handled in accordance with the AFS HR Disciplinary Policy.
+
+5. RELATED DOCUMENTS
+- Information Security Policy v3.2
+- Identity and Access Management Procedure v1.7
+- Privileged Access Management Runbook v1.3
+- Remote Access Standard v1.1
+
+Approved by: CISO — Renata Kowalski
+Date: 09 January 2025

@@ -1,35 +1,37 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { signOut, useSession } from "next-auth/react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { Crown, Menu, Moon, PanelLeftClose, PanelLeftOpen, Sun, X } from "lucide-react";
+import { CircleUserRound, Crown, Menu, Moon, PanelLeftClose, PanelLeftOpen, Sun, X, Shield } from "lucide-react";
 
 import { PageTransition } from "@/components/layout/PageTransition";
 import { Button } from "@/components/ui/button";
 import { ProgressBar } from "@/components/ui/progress";
 import { cn } from "@/lib/cn";
 import { getOrganisation } from "@/lib/services";
-import { signOutSession } from "@/lib/session-state";
+import { buildUserInitials, getSessionUser, signOutSession } from "@/lib/session-state";
 
 const SIDEBAR_STORAGE_KEY = "auditrax-sidebar-collapsed";
 const APP_BACKGROUND_STORAGE_KEY = "auditrax-app-background";
 
 const navItems = [
-  { href: "/app/dashboard", label: "Overview", icon: DashboardIcon },
-  { href: "/app/assessments", label: "Assessments", icon: ClipboardIcon },
+  { href: "/app/dashboard", label: "Dashboard", icon: DashboardIcon },
   { href: "/app/evidence-hub", label: "Evidence Hub", icon: FolderIcon },
-  { href: "/app/standards", label: "Standards", icon: ShieldIcon },
-  { href: "/app/reports", label: "Reports", icon: ChartIcon },
+  { href: "/app/assessments", label: "Assessments", icon: ClipboardIcon },
   { href: "/app/organisation", label: "Organisation", icon: UsersIcon },
-  { href: "/app/contact", label: "Support", icon: MailIcon },
+  { href: "/app/standards", label: "Standards", icon: ShieldIcon, locked: true },
+  { href: "/app/reports", label: "Reports", icon: ChartIcon, locked: true },
+  { href: "/app/contact", label: "Support", icon: MailIcon, locked: true  },
   { href: "/app/settings", label: "Settings", icon: SettingsIcon },
 ];
 
+
 const topNavItems = [
   { href: "/app/dashboard", label: "Dashboard" },
-  { href: "/app/contact", label: "Support" },
+  { href: "/app/contact", label: "Support", locked: true },
 ];
 
 function isActive(pathname, href) {
@@ -57,7 +59,7 @@ function ExternalIcon() { return <SidebarIcon className="h-3.5 w-3.5"><path d="M
 
 export function AppShell({ children }) {
   const pathname = usePathname();
-  const router = useRouter();
+  const { data: session } = useSession();
   const [organisation, setOrganisation] = useState(null);
   const [hoveredSidebarHref, setHoveredSidebarHref] = useState(null);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
@@ -106,9 +108,10 @@ export function AppShell({ children }) {
     });
   }
 
-  function logout() {
+  async function logout() {
     signOutSession();
-    router.push("/");
+    await signOut({ redirect: false });
+    window.location.assign("/");
   }
 
   function toggleAppBackground() {
@@ -129,6 +132,14 @@ export function AppShell({ children }) {
 
   const desktopSidebarWidth = isSidebarCollapsed ? "76px" : "260px";
   const isLandingBackground = appBackground === "landing";
+  const storedUser = getSessionUser();
+  const currentUser = session?.user || storedUser || {};
+  const profileName = currentUser.name || storedUser?.name || "Auditrax User";
+  const profileEmail = currentUser.email || storedUser?.email || "";
+  const profileRole = String(currentUser.role || storedUser?.role || "member").trim().toLowerCase();
+  const profileRoleLabel = profileRole ? profileRole.charAt(0).toUpperCase() + profileRole.slice(1) : "Member";
+  const profileImage = currentUser.image || storedUser?.avatarUrl || "";
+  const workspaceName = organisation?.name || "Audit Sandbox";
 
   return (
     <div
@@ -148,8 +159,8 @@ export function AppShell({ children }) {
               className={cn("flex items-center gap-3 text-lg font-semibold text-white", isSidebarCollapsed ? "justify-center" : "")}
               aria-label="Auditrax home"
             >
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-dark text-sm font-bold text-[var(--color-sidebar)]">
-                A
+              <span className="grid size-[42px] place-items-center rounded-[14px] border border-[rgba(186,215,247,0.24)] bg-[linear-gradient(135deg,rgba(34,211,238,0.24),rgba(37,99,235,0.45))] text-[#D8ECF8] shadow-[0_10px_28px_rgba(37,99,235,0.24),inset_0_1px_0_rgba(255,255,255,0.2)]">
+                <Shield className="size-5" aria-hidden="true" />
               </span>
               <span
                 className={cn(
@@ -202,7 +213,7 @@ export function AppShell({ children }) {
                 <div>
                   <p className="text-xs font-semibold text-[rgba(226,232,240,0.82)]">Current Plan</p>
                   <p className="mt-2 text-sm font-semibold text-white">{organisation?.currentPlan ?? "Pro"}</p>
-                  <p className="mt-2 text-xs text-[rgba(203,213,225,0.72)]">Renews on 24 May 2026</p>
+                  {/* <p className="mt-2 text-xs text-[rgba(203,213,225,0.72)]">Renews on 24 May 2026</p> */}
                 </div>
                 {/* <div className="flex flex-col gap-3">
                   <div>
@@ -226,19 +237,19 @@ export function AppShell({ children }) {
             )}
 
             <div className={cn("flex items-center", isSidebarCollapsed ? "justify-center" : "rounded-xl border border-[rgba(148,163,184,0.16)] bg-[rgba(255,255,255,0.07)] px-3 py-2")}>
-              <TooltipWrapper label="Kasra Admin">
-                <button
-                  type="button"
-                  aria-label="Kasra Admin profile"
-                  className={cn("group flex items-center gap-2 text-left", isSidebarCollapsed ? "justify-center" : "w-full")}
-                >
-                  <span className="grid size-9 place-items-center rounded-full border border-[rgba(148,163,184,0.22)] bg-[rgba(255,255,255,0.10)] text-sm font-bold text-white">
-                    AP
+                <TooltipWrapper label={profileName}>
+                  <button
+                    type="button"
+                    aria-label={`${profileName} profile`}
+                    className={cn("group flex items-center gap-2 text-left", isSidebarCollapsed ? "justify-center" : "w-full")}
+                  >
+                  <span className="grid size-9 place-items-center overflow-hidden rounded-full border border-[rgba(148,163,184,0.22)] bg-[rgba(255,255,255,0.10)] text-sm font-bold text-white">
+                    <CircleUserRound className="size-5 text-white" aria-hidden="true" />
                   </span>
                   {!isSidebarCollapsed ? (
                     <span className="min-w-0">
-                      <span className="block truncate text-xs font-semibold text-white">Kasra Admin</span>
-                      <span className="block truncate text-[11px] text-[rgba(203,213,225,0.76)]">Owner</span>
+                      <span className="block truncate text-xs font-semibold text-white">{profileName}</span>
+                      <span className="block truncate text-[11px] text-[rgba(203,213,225,0.76)]">{profileRoleLabel}</span>
                     </span>
                   ) : null}
                 </button>
@@ -263,15 +274,33 @@ export function AppShell({ children }) {
                 <button className="workspace-selector" type="button">
                   <span className="flex min-w-0 items-center gap-3">
                     <span className="grid size-6 shrink-0 place-items-center rounded-md bg-[rgba(37,99,235,0.2)] text-blue-200"><BuildingIcon /></span>
-                    <span className="truncate">Audit Sandbox</span>
+                    <span className="truncate">{workspaceName}</span>
                   </span>
-                  <ChevronIcon />
                 </button>
               </div>
 
               <nav className="app-navbar-center hidden xl:flex">
                 {topNavItems.map((item) => {
                   const active = item.label === topNavActiveLabel;
+                  const isLocked = item.locked;
+
+                  if (isLocked) {
+                    return (
+                      <div
+                        key={item.href}
+                        aria-label={`${item.label} (Locked)`}
+                        className={cn(
+                          "app-nav-link",
+                          active && "app-nav-link-active",
+                          "cursor-not-allowed select-none opacity-50 grayscale"
+                        )}
+                        title={`${item.label} is coming soon`}
+                      >
+                        {item.label}
+                      </div>
+                    );
+                  }
+
                   return (
                     <Link
                       key={item.href}
@@ -288,11 +317,7 @@ export function AppShell({ children }) {
               </nav>
 
               <div className="app-navbar-right">
-                <label className="search-bar hidden lg:flex">
-                  <SearchIcon />
-                  <input placeholder="Search controls, evidence, policies..." className="min-w-0 flex-1 bg-transparent text-sm text-[#F8FAFC] outline-none placeholder:text-[#94A3B8]" />
-                  <span className="search-kbd">Cmd K</span>
-                </label>
+                
                 <button
                   type="button"
                   className="nav-icon-button"
@@ -302,16 +327,22 @@ export function AppShell({ children }) {
                 >
                   {isLandingBackground ? <Sun className="size-4" aria-hidden="true" /> : <Moon className="size-4" aria-hidden="true" />}
                 </button>
-                <button className="nav-icon-button relative" aria-label="Notifications">
+                {/* <button className="nav-icon-button relative" aria-label="Notifications">
                   <BellIcon />
                   <span className="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-red-500 text-[10px] font-bold text-white">2</span>
-                </button>
+                </button> */}
                 <details className="relative">
                   <summary className="avatar-button flex cursor-pointer list-none items-center gap-2 text-sm font-medium">
-                    <span className="avatar-chip grid size-7 place-items-center rounded-full text-xs font-bold text-white">AP</span>
+                    <span className="avatar-chip grid size-7 place-items-center overflow-hidden rounded-full text-xs font-bold text-white">
+                        <CircleUserRound className="size-4 text-white" aria-hidden="true" />
+                    </span>
                     <ChevronIcon />
                   </summary>
                   <div className="absolute right-0 mt-2 grid w-44 gap-1 rounded-[var(--radius-sm)] border border-[rgba(148,163,184,0.24)] bg-[rgba(6,17,31,0.92)] p-2 text-[#CBD5E1] shadow-[0_18px_36px_rgba(2,6,23,0.36)] backdrop-blur-2xl">
+                    <div className="border-b border-white/10 px-2 py-1.5">
+                      <p className="truncate text-sm font-semibold text-white">{profileName}</p>
+                      <p className="truncate text-[11px] text-[rgba(203,213,225,0.76)]">{profileEmail || profileRoleLabel}</p>
+                    </div>
                     <Link href="/app/settings" className="rounded px-2 py-1.5 text-sm hover:bg-white/10 hover:text-white">Profile</Link>
                     <Link href="/app/settings" className="rounded px-2 py-1.5 text-sm hover:bg-white/10 hover:text-white">Settings</Link>
                     <button className="rounded px-2 py-1.5 text-left text-sm hover:bg-white/10 hover:text-white" type="button" onClick={logout}>Logout</button>
@@ -356,6 +387,45 @@ function SidebarToggleButton({ collapsed, onToggle }) {
 
 function SidebarLink({ item, active, hovered, onHover, collapsed }) {
   const Icon = item.icon;
+  const isLocked = item.locked;
+
+  if (isLocked) {
+    return (
+      <div
+        role="button"
+        tabIndex={-1}
+        aria-label={`${item.label} (Locked)`}
+        title={collapsed ? item.label : undefined}
+        onMouseEnter={() => onHover(null)}
+        onMouseLeave={() => onHover(null)}
+        className={cn(
+          "group relative flex rounded-xl border text-sm font-medium transition-colors",
+          collapsed ? "mx-auto h-11 w-11 items-center justify-center px-0 py-0" : "items-center gap-3 px-4 py-3",
+          "border-white/10 text-[rgba(148,163,184,0.7)] cursor-not-allowed bg-white/0"
+        )}
+      >
+        <span className="absolute inset-0 rounded-xl bg-[rgba(148,163,184,0.10)]" />
+
+        <div className="relative z-10 flex items-center gap-2">
+          <Icon className="h-4 w-4 shrink-0 text-[rgba(148,163,184,0.75)]" />
+          {!collapsed ? (
+            <span className="whitespace-nowrap">{item.label}</span>
+          ) : null}
+        </div>
+
+        {!collapsed ? (
+          <span className="relative z-10 ml-auto inline-flex items-center gap-1 rounded-full border border-[rgba(148,163,184,0.22)] bg-[rgba(148,163,184,0.10)] px-2 py-0.5 text-[10px] font-semibold text-[rgba(148,163,184,0.9)]">
+            <span aria-hidden="true">🔒</span> Locked
+          </span>
+        ) : (
+          <span className="pointer-events-none absolute left-[calc(100%+12px)] top-1/2 z-30 -translate-y-1/2 whitespace-nowrap rounded-md border border-[rgba(148,163,184,0.24)] bg-[rgba(6,17,31,0.94)] px-2 py-1 text-xs font-medium text-white opacity-0 shadow-[0_12px_30px_rgba(2,6,23,0.35)] transition-opacity duration-150 group-hover:opacity-100">
+            🔒 {item.label} (Locked)
+          </span>
+        )}
+      </div>
+    );
+  }
+
   return (
     <Link
       href={item.href}
@@ -395,6 +465,7 @@ function SidebarLink({ item, active, hovered, onHover, collapsed }) {
     </Link>
   );
 }
+
 
 function MobileSidebarDrawer({ open, onClose, pathname, organisation, logout }) {
   return (
@@ -439,6 +510,29 @@ function MobileSidebarDrawer({ open, onClose, pathname, organisation, logout }) 
               {navItems.map((item) => {
                 const Icon = item.icon;
                 const active = isActive(pathname, item.href);
+                if (item.locked) {
+                  return (
+                    <div
+                      key={item.href}
+                      role="button"
+                      tabIndex={-1}
+                      aria-label={`${item.label} (Locked)`}
+                      className={cn(
+                        "group relative flex items-center gap-3 rounded-xl border px-4 py-3 text-sm font-medium transition-colors",
+                        active ? "border-white/15 bg-[rgba(37,99,235,0.85)] text-white shadow-sm" : "border-white/10 bg-white/[0.02] text-[rgba(148,163,184,0.85)]",
+                        "cursor-not-allowed"
+                      )}
+                      title={item.label}
+                    >
+                      <Icon className={cn("h-4 w-4 shrink-0", "text-[rgba(148,163,184,0.85)]")} />
+                      <span className="min-w-0 truncate">{item.label}</span>
+                      <span className="ml-auto inline-flex items-center gap-1 rounded-full border border-[rgba(148,163,184,0.22)] bg-[rgba(148,163,184,0.10)] px-2 py-0.5 text-[10px] font-semibold text-[rgba(148,163,184,0.95)]">
+                        🔒 Locked
+                      </span>
+                    </div>
+                  );
+                }
+
                 return (
                   <Link
                     key={item.href}
@@ -460,7 +554,7 @@ function MobileSidebarDrawer({ open, onClose, pathname, organisation, logout }) 
               <div>
                 <p className="text-xs font-semibold text-[rgba(226,232,240,0.82)]">Current Plan</p>
                 <p className="mt-2 text-sm font-semibold text-white">{organisation?.currentPlan ?? "Pro"}</p>
-                <p className="mt-2 text-xs text-[rgba(203,213,225,0.72)]">Renews on 24 May 2026</p>
+                {/* <p className="mt-2 text-xs text-[rgba(203,213,225,0.72)]">Renews on 24 May 2026</p> */}
               </div>
               <Link href="/subscription" onClick={onClose}>
                 <Button variant="secondary" size="sm" className="w-full border-white/10 bg-white/10 text-white hover:bg-white/15">

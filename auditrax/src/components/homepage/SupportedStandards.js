@@ -6,26 +6,31 @@ const standards = [
     description: "Information Security Management",
     icon: BookCheck,
     tone: "text-[#93c5fd] bg-blue-500/12 border-blue-400/18",
+    availabilityLabel: "Available",
   },
   {
     title: "SOC 2",
     description: "Security, Availability & Confidentiality",
     icon: ShieldCheck,
     tone: "text-[#86efac] bg-emerald-500/12 border-emerald-400/18",
+    availabilityLabel: "Coming soon",
   },
   {
     title: "GDPR",
     description: "Data Protection & Privacy",
     icon: Building2,
     tone: "text-[#c4b5fd] bg-violet-500/12 border-violet-400/18",
+    availabilityLabel: "Coming soon",
   },
   {
     title: "Custom Frameworks",
     description: "Build and manage your own frameworks",
     icon: Code2,
     tone: "text-[#fde68a] bg-amber-500/12 border-amber-400/18",
+    availabilityLabel: "Coming soon",
   },
 ];
+
 
 export function SupportedStandards() {
   return (
@@ -51,6 +56,17 @@ export function SupportedStandards() {
                 </span>
                 <p className="mt-5 text-base font-semibold text-white">{standard.title}</p>
                 <p className="mt-2 text-sm text-[rgba(216,236,248,0.68)]">{standard.description}</p>
+
+                <p
+                  className={`mt-4 inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold backdrop-blur-[10px] ${
+                    standard.availabilityLabel === "Available"
+                      ? "border-[rgba(186,215,247,0.18)] bg-white/10 text-[#93c5fd]"
+                      : "border-[rgba(253,230,138,0.22)] bg-amber-500/10 text-[#fbbf24]"
+                  }`}
+                >
+                  {standard.availabilityLabel}
+                </p>
+
               </article>
             );
           })}

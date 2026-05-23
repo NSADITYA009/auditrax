@@ -1,0 +1,51 @@
+MERIDIAN LEGAL PARTNERS LLP
+Information Security Policy
+Document Reference: MLP-SEC-001
+Version: 2.2
+Author: IT Director — Cassandra Holt
+Approved by: Managing Partner — Jonathan Osei-Mensah
+Approval Date: 08 February 2025
+Review Due: February 2026
+Classification: Internal
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. PURPOSE
+
+Meridian Legal Partners (MLP) handles highly sensitive client information including privileged legal communications, court documents, commercial transaction records, and personal data of clients and counterparties. This policy establishes the framework for protecting that information in compliance with our professional obligations under the Legal Profession Uniform Law (NSW), Australian Privacy Principles, and client contractual obligations.
+
+2. SCOPE
+
+All partners, associates, paralegals, administrative staff, and contractors. All systems and devices used to access or process MLP information, including personally-owned devices used under the BYOD programme.
+
+3. POLICY PRINCIPLES
+
+3.1 Client Confidentiality
+All client information is treated as strictly confidential. Legal professional privilege applies to all client communications. Staff must not discuss client matters in public spaces, shared environments, or via unsecured channels.
+
+3.2 Information Security Governance
+The IT Director is responsible for day-to-day ISMS operations. The Managing Partner retains ultimate accountability. The Risk and Compliance Committee (RCC) meets quarterly to review security posture, incidents, and risk treatment.
+
+3.3 Regulatory Obligations
+MLP maintains awareness of obligations under:
+- Privacy Act 1988 (Cth) and Australian Privacy Principles
+- Notifiable Data Breaches scheme
+- Law Society of NSW practice rules
+- Client data handling obligations per engagement letters and NDAs
+
+3.4 Third-Party and Counsel Obligations
+All external barristers, e-discovery vendors, and litigation support providers engaged by MLP must sign the MLP Supplier Security Addendum (SSA) prior to receiving client data. Exceptions require Managing Partner sign-off.
+
+3.5 Data Classification
+MLP operates the following classification scheme:
+- Privileged & Confidential: Legally privileged client communications (attorney-client)
+- Strictly Confidential: Non-privileged client data, commercial transaction data
+- Internal: General firm operations, HR, finance
+- Public: Marketing, published materials
+
+3.6 Acceptable Use
+Legal and administrative systems are for professional use. Limited personal use is acceptable. Personal cloud storage (Google Drive personal, Dropbox personal) must not be used for any MLP data. Approved cloud storage: SharePoint (O365), iManage DMS.
+
+4. REVIEW AND COMPLIANCE
+Annual review by IT Director and RCC. Violations handled per the MLP Disciplinary Policy and may constitute a professional conduct matter if client data is involved.
+
+RELATED DOCUMENTS: MLP-SEC-002 (Access Control), MLP-SEC-003 (Incident Response), MLP-SEC-004 (BCP), MLP-SEC-005 (Data Retention), MLP-SEC-006 (Supplier Security Standard), MLP-SEC-007 (Endpoint Policy), MLP-SEC-008 (Remote Working Policy), MLP-SEC-009 (Cryptographic Controls)

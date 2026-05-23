@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { signOut, useSession } from "next-auth/react";
 import { usePathname, useRouter } from "next/navigation";
-import { Menu, Shield, X } from "lucide-react";
+import { CircleUserRound, Menu, Shield, X, House  } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 
@@ -17,7 +18,8 @@ type PublicPageKey =
   | "dashboard"
   | "standards"
   | "contact"
-  | "subscription";
+  | "subscription"
+  | "about";
 
 type NavbarUser = {
   id?: string;
@@ -28,6 +30,29 @@ type NavbarUser = {
   role?: "owner" | "admin" | "auditor" | "viewer" | "member";
   onboardingComplete?: boolean;
 };
+
+type SessionNavbarUser = {
+  id?: string;
+  name?: string | null;
+  email?: string | null;
+  image?: string | null;
+  role?: string;
+  onboardingComplete?: boolean;
+};
+
+function normalizeRole(role?: string): NavbarUser["role"] {
+  const normalized = String(role ?? "").trim().toLowerCase();
+  if (
+    normalized === "owner" ||
+    normalized === "admin" ||
+    normalized === "auditor" ||
+    normalized === "viewer" ||
+    normalized === "member"
+  ) {
+    return normalized;
+  }
+  return undefined;
+}
 
 type PublicNavbarProps = {
   activePage?: PublicPageKey;
@@ -40,8 +65,9 @@ function deriveActivePage(pathname: string): PublicPageKey {
   if (pathname === "/") return "home";
   if (pathname.startsWith("/app/dashboard") || pathname.startsWith("/dashboard")) return "dashboard";
   if (pathname.startsWith("/app/standards") || pathname.startsWith("/standards")) return "standards";
-  if (pathname.startsWith("/app/contact") || pathname.startsWith("/contact")) return "contact";
   if (pathname.startsWith("/app/subscription") || pathname.startsWith("/subscription")) return "subscription";
+  if (pathname.startsWith("/app/contact") || pathname.startsWith("/contact")) return "contact";
+  if (pathname.startsWith("/app/about") || pathname.startsWith("/about")) return "about";
   return "home";
 }
 
@@ -69,14 +95,26 @@ export function PublicNavbar({
 }: PublicNavbarProps = {}) {
   const pathname = usePathname();
   const router = useRouter();
+  const { data: nextAuthSession, status } = useSession();
   const prefersReducedMotion = useReducedMotion();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [sessionAuthenticated, setSessionAuthenticated] = useState(false);
   const [sessionUser, setSessionUserState] = useState<NavbarUser | null>(null);
 
-  const resolvedIsAuthenticated = isAuthenticated ?? sessionAuthenticated;
-  const resolvedUser = user ?? sessionUser ?? null;
-  const userInitials = deriveInitials(resolvedUser);
+  const nextAuthSessionUser = nextAuthSession?.user as SessionNavbarUser | undefined;
+  const nextAuthUser: NavbarUser | null = nextAuthSessionUser
+    ? {
+        id: nextAuthSessionUser.id,
+        name: nextAuthSessionUser.name ?? undefined,
+        email: nextAuthSessionUser.email ?? undefined,
+        avatarUrl: nextAuthSessionUser.image ?? undefined,
+        role: normalizeRole(nextAuthSessionUser.role),
+        onboardingComplete: nextAuthSessionUser.onboardingComplete,
+      }
+    : null;
+  const resolvedIsAuthenticated =
+    isAuthenticated ?? (status === "authenticated" ? true : sessionAuthenticated);
+  const resolvedUser = user ?? nextAuthUser ?? sessionUser ?? null;
   const userName = resolvedUser?.name?.trim() || "Auditrax User";
   const userEmail = resolvedUser?.email?.trim() || "No email added";
   const dashboardHref = resolvedIsAuthenticated
@@ -88,8 +126,9 @@ export function PublicNavbar({
     () => [
       { key: "home", label: "Home", href: "/" },
       { key: "standards", label: "Standards", href: "/standards" },
-      { key: "contact", label: "Contact", href: "/contact" },
       { key: "subscription", label: "Subscription", href: "/subscription" },
+      { key: "contact", label: "Contact", href: "/contact" },
+      { key: "about", label: "About", href: "/about" },
     ],
     [dashboardHref]
   );
@@ -98,8 +137,16 @@ export function PublicNavbar({
     if (typeof window === "undefined") return;
 
     const syncFromSession = () => {
+      const storedUser = getSessionUser();
       setSessionAuthenticated(isSessionAuthenticated());
-      setSessionUserState(getSessionUser());
+      setSessionUserState(
+        storedUser
+          ? {
+              ...storedUser,
+              role: normalizeRole(storedUser.role),
+            }
+          : null
+      );
     };
 
     syncFromSession();
@@ -119,7 +166,9 @@ export function PublicNavbar({
     setSessionAuthenticated(false);
     setSessionUserState(null);
     setIsMenuOpen(false);
-    router.push("/");
+    await signOut({ redirect: false });
+    router.replace("/");
+    router.refresh();
   }
 
   return (
@@ -168,6 +217,8 @@ export function PublicNavbar({
         <div className="hidden items-center gap-3 xl:flex">
           {resolvedIsAuthenticated ? (
             <>
+              
+
               <details className="relative">
                 <summary
                   className="profile-button flex h-[42px] w-[42px] cursor-pointer list-none items-center justify-center overflow-hidden rounded-full border border-[rgba(186,215,247,0.18)] text-[13px] font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.10),0_10px_24px_rgba(2,6,23,0.24)] transition hover:border-[rgba(96,165,250,0.34)] hover:bg-[rgba(255,255,255,0.10)]"
@@ -178,15 +229,12 @@ export function PublicNavbar({
                 >
                   {resolvedUser?.avatarUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={resolvedUser.avatarUrl}
-                      alt={userName}
-                      className="h-full w-full object-cover"
-                    />
+                    <CircleUserRound className="size-5 text-[#D8ECF8]" aria-hidden="true" />
                   ) : (
-                    userInitials
+                    <CircleUserRound className="size-5 text-[#D8ECF8]" aria-hidden="true" />
                   )}
                 </summary>
+                 
                 <div className="absolute right-0 z-50 mt-2 w-64 rounded-2xl border border-[rgba(186,215,247,0.16)] bg-[rgba(6,17,31,0.94)] p-2 text-[#E2E8F0] shadow-[0_18px_36px_rgba(2,6,23,0.38)] backdrop-blur-xl">
                   <div className="rounded-xl border border-[rgba(186,215,247,0.12)] bg-[rgba(255,255,255,0.04)] px-3 py-2">
                     <p className="truncate text-sm font-semibold text-white">{userName}</p>
@@ -209,6 +257,13 @@ export function PublicNavbar({
                   </div>
                 </div>
               </details>
+              <Link
+                  href="/dashboard"
+                  aria-label="Go to dashboard"
+                  className="inline-flex h-[42px] w-[42px] items-center justify-center rounded-[14px] border border-[rgba(186,215,247,0.14)] bg-[rgba(255,255,255,0.045)] text-[#D8ECF8] transition hover:border-[rgba(186,215,247,0.24)] hover:bg-[rgba(255,255,255,0.08)] hover:text-white"
+                >
+                  <House className="size-5" aria-hidden="true" />
+                </Link>
 
               <button
                 type="button"
@@ -259,13 +314,9 @@ export function PublicNavbar({
                 >
                   {resolvedUser?.avatarUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={resolvedUser.avatarUrl}
-                      alt={userName}
-                      className="h-full w-full object-cover"
-                    />
+                    <CircleUserRound className="size-5 text-[#D8ECF8]" aria-hidden="true" />
                   ) : (
-                    userInitials
+                    <CircleUserRound className="size-5 text-[#D8ECF8]" aria-hidden="true" />
                   )}
                 </span>
                 <div className="min-w-0">

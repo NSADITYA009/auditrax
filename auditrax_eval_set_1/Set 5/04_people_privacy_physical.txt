@@ -1,0 +1,91 @@
+THATCH & CO PTY LTD
+People, Privacy and Miscellaneous Notes
+Compiled by: Mia Santos (Head of Ops) + Remy Okafor
+Date: April 2025 (for investor due diligence pack)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STAFF COUNT AND SETUP
+
+Full-time staff: 11
+Contractors (current): 1 (design contractor, Yuki — Google Workspace access only)
+Remote: 7 staff fully remote, 4 hybrid (Sydney office 2–3 days/week)
+
+Devices:
+- Company-issued MacBooks: 8 (all FT staff in engineering + ops)
+- BYOD: 3 staff use personal MacBooks (sales/marketing roles) — company Google Workspace account accessed via browser
+- No MDM deployed. "We looked at Jamf but didn't pull the trigger on cost." — Remy
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ONBOARDING
+
+New starters get:
+- Company laptop (if applicable) set up by Remy or Kai
+- Added to Google Workspace
+- Added to Slack
+- Added to 1Password team vault
+- GitHub org invite (for dev roles)
+- Shopify staff account (for ops/support roles)
+- "We show them the IT policy doc and ask them to read it" — Mia
+
+No formal security induction. No signed training acknowledgement. Remy usually has a quick chat about phishing and passwords.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OFFBOARDING
+
+When someone leaves: Mia triggers a Slack message to Remy to disable accounts.
+"We don't have a formal checklist. Remy usually remembers the main ones (Google, Slack, GitHub, AWS). Sometimes things get missed if it's a sudden departure or everyone's busy." — Mia
+
+Known gap: The intern Aiko who left in February 2025 — Mia thinks her Shopify staff account might still be active. Will check.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PRIVACY
+
+We collect customer data through Shopify: names, email addresses, delivery addresses, order history, browsing behaviour (via Shopify analytics and Klaviyo).
+
+Privacy Policy: Published on the website. Written by a freelance copywriter in 2022. "We should probably get a lawyer to look at it." — Remy
+
+Do we have a data register (record of processing activities)? No formal one. Remy knows what data we have and where.
+
+Privacy contact: privacy@thatchandco.com.au goes to Mia's inbox.
+
+Has a lawyer reviewed our data handling? No. "It's on the list." — Remy
+
+APPs compliance: We assume we comply because we have a privacy policy. No formal assessment done.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OFFICE / PHYSICAL
+
+Sydney office: Shared coworking space (WeWork, Pyrmont). We don't control physical access — WeWork manages building access. Our team uses keycard access for the floor.
+
+Server / hardware: No on-premise servers. Everything is cloud (AWS, Google Workspace, Shopify). Laptops are the only physical assets.
+
+Laptop security: Staff are told not to leave laptops in cars. No full-disk encryption formally required or verified — most Macs have FileVault on by default, but no one has checked. The 3 BYOD users — no visibility.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+BUSINESS CONTINUITY
+
+"If AWS went down for a day, we'd lose sales. We'd communicate to customers via social media and email (we can send from Klaviyo independently of the store). Shopify has its own availability guarantees. We haven't written a formal BCP." — Remy
+
+Critical dependencies:
+- Shopify: If down, no sales
+- AWS: If down, no API / order processing for B2B clients
+- Google Workspace: If down, no internal comms
+- Stripe: If down, no payments
+
+Disaster scenarios: Never formally documented. Remy's mental model: "Shopify and Google have better uptime than anything we'd build ourselves."
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TRAINING
+
+Formal security training: None conducted. No phishing simulations. 
+
+"Remy sends the occasional Slack message when there's a scare in the news. We talked about doing KnowBe4 when we hit 15 staff but we're not there yet." — Mia
+
+Confidentiality agreements: Dev and ops staff sign an NDA as part of the employment contract. Contractors sign a freelance agreement with a confidentiality clause. "Think so, anyway — Mia has the contracts." — Remy.
+
+Employment contracts: All FT staff have written contracts with confidentiality clause. Confirmed by Mia.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+INSURANCE
+
+Cyber insurance: We have a general business insurance policy but no standalone cyber policy. "It's on the to-do list before the next funding round." — Remy

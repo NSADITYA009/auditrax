@@ -1,5 +1,6 @@
 "use client";
 
+import { signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo } from "react";
 
@@ -7,7 +8,6 @@ import { AuthLayout } from "@/components/auth/AuthLayout";
 import { SignupForm } from "@/components/auth/SignupForm";
 import {
   buildUserInitials,
-  getSessionUser,
   SESSION_KEYS,
   setSessionUser,
   setSessionValue,
@@ -29,16 +29,44 @@ export default function SignupPage() {
   async function handleSignupSuccess(payload: {
     fullName?: string;
     email?: string;
+    password?: string;
+    confirmPassword?: string;
   }) {
-    const existingUser = getSessionUser();
-    const name = payload?.fullName?.trim() || existingUser?.name || "Auditrax User";
-    const email = payload?.email?.trim() || existingUser?.email || "";
-    const role = existingUser?.role || "owner";
+    const response = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: payload.email,
+        name: payload.fullName,
+        password: payload.password,
+        confirmPassword: payload.confirmPassword,
+      }),
+    });
+
+    if (!response.ok) {
+      throw new Error("Unable to create account");
+    }
+
+    const result = await signIn("credentials", {
+      redirect: false,
+      email: payload.email,
+      password: payload.password,
+    });
+
+    if (!result?.ok) {
+      throw new Error("Account created, but sign in failed");
+    }
+
+    const body = await response.json();
+    const user = body?.user;
+    const name = user?.name || payload?.fullName?.trim() || "Auditrax User";
+    const email = user?.email || payload?.email?.trim() || "";
+    const role = user?.role || "admin";
     setSessionUser({
-      id: existingUser?.id || "",
+      id: user?.id || "",
       name,
       email,
-      avatarUrl: existingUser?.avatarUrl || "",
+      avatarUrl: "",
       role,
       onboardingComplete: false,
       initials: buildUserInitials({ name, email }),
@@ -50,23 +78,7 @@ export default function SignupPage() {
   }
 
   async function handleGoogleSignupSuccess() {
-    const existingUser = getSessionUser();
-    const name = existingUser?.name || "Auditrax User";
-    const email = existingUser?.email || "";
-    const role = existingUser?.role || "owner";
-    setSessionUser({
-      id: existingUser?.id || "",
-      name,
-      email,
-      avatarUrl: existingUser?.avatarUrl || "",
-      role,
-      onboardingComplete: false,
-      initials: existingUser?.initials || buildUserInitials({ name, email }),
-    });
-    signInSession();
-    setSessionValue(SESSION_KEYS.hasCompletedOnboarding, "false");
-    setSessionValue(SESSION_KEYS.onboardingStep, "1");
-    router.push("/onboarding");
+    await signIn("google", { callbackUrl: "/onboarding" });
   }
 
   return (

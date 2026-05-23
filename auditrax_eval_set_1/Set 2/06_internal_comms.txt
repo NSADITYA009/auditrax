@@ -1,0 +1,76 @@
+VANTAGE LOGISTICS GROUP — INTERNAL COMMS EXTRACT
+Source: Email archive + Teams chat
+Period: 2024–2025
+Compiled by: Craig Dawson for audit preparation
+
+─────────────────────────────────────────────
+[EMAIL | From: Craig Dawson | To: Peter Salvi | 20 March 2024 10:25]
+Subject: IT Security update — a few things we need to talk about
+
+Peter,
+A few things from my end that need management attention:
+
+1. MFA enforcement — I keep pushing this but we need a decision. We had another phishing near-miss (Ticket 5489). If we had MFA mandatory we'd be protected even when someone's password gets stolen.
+
+2. FleetTrack patching — their support team told me they haven't released security patches since Q4 2023. I don't know what vulnerabilities that leaves us exposed to. We need to either pressure them to patch or find an alternative.
+
+3. Formal risk assessment — I've got my informal risk register but we really should have something more formal, especially if we end up doing a customer audit.
+
+4. BCP/DR — we had the WMS outage in January. We have no DR plan for cloud systems. If AWS went down for a day we'd be stuck.
+
+Can we get 30 mins to discuss?
+Craig
+
+─────────────────────────────────────────────
+[EMAIL | From: Peter Salvi | To: Craig Dawson | 22 March 2024 14:40]
+Subject: RE: IT Security update
+
+Craig,
+Good points. MFA — yes let's do it, get me a proposal on what it will cost/impact. FleetTrack — can you chase them? BCP/DR — agreed, let's look at what's involved after EOFY. Risk assessment — put it on the agenda for the June management meeting.
+
+Peter
+
+─────────────────────────────────────────────
+[TEAMS | Craig Dawson → Julie Ng | 07 November 2024 09:10]
+Craig: Julie — do you have the training completion records from the 2023 compliance training? The auditors might ask.
+Julie: I think those were on the old Litmos platform. We migrated to the new platform in Jan 2024 and I'm not sure if the historical records came across.
+Craig: Great. So we might not be able to prove people did it.
+Julie: I can try to export from Litmos if the account is still active. It's been a while though.
+
+─────────────────────────────────────────────
+[EMAIL | From: Craig Dawson | To: Peter Salvi, All Staff | 14 October 2024]
+Subject: Important — Please enable two-factor authentication on your Office 365 account
+
+Hi all,
+This is a reminder to enable two-factor authentication (2FA) on your Office 365 account if you haven't already. It adds an extra layer of security. Instructions are attached.
+
+If you need help, contact IT.
+
+Thanks,
+Craig
+
+─────────────────────────────────────────────
+[TEAMS | Craig Dawson → Dev team | 28 January 2025 15:45]
+Craig: Hey team — I noticed there are 4 EC2 instances running in AWS that aren't in my asset list. Can you tell me what they are?
+Dev: Those are the new WMS staging environment and a data analytics sandbox we spun up for the pilot.
+Craig: OK. Are they accessible from the internet?
+Dev: The staging one has port 22 open for our dev access. Analytics sandbox too I think.
+Craig: With passwords only? No key pairs?
+Dev: Uh... I think the original setup used a key pair but Marcus shared the private key with the team in a Teams message.
+Craig: Please don't do that. I'll send you the key management procedure. Actually, do we have one? I'll write one.
+
+─────────────────────────────────────────────
+[EMAIL | From: FleetTrack Support | To: Craig Dawson | 11 February 2025]
+Subject: RE: Patch status
+
+Hi Craig,
+Thanks for following up. We are planning to release a security update for our platform in Q2 2025. In the meantime we recommend keeping the system behind a firewall. Let us know if you have specific concerns.
+
+Regards,
+FleetTrack Technical Support
+
+─────────────────────────────────────────────
+[TEAMS | Craig Dawson → Peter Salvi | 05 March 2025 10:02]
+Craig: Peter — just to let you know we had a BEC attempt yesterday (Sarah Kim nearly sent $18k). No money lost. But we don't have DMARC enforcement on our email domain. It's a setting that would prevent spoofing of our domain in outbound email. Can I implement it?
+Peter: Do it. Whatever it takes.
+Craig: Will do. Give me a week.

@@ -6,8 +6,12 @@
  */
 'use client'
 import React, { useState, useRef, useCallback, useEffect } from 'react'
+import Link from 'next/link'
+import { useSession } from 'next-auth/react'
+import { CircleUserRound } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import './dashboard.css'
+import { getSessionUser } from '@/lib/session-state'
 
 /* ═══════════════════════════════════════════════════════
    MOCK ANALYSIS ENGINE
@@ -142,7 +146,7 @@ function Sidebar({ files, activeId, setActiveId, onUploadTrigger }) {
   return (
     <aside className="sidebar">
       {/* Logo */}
-      <a href="/" className="sidebar-logo">
+      <Link href="/" className="sidebar-logo">
         <div className="logo-mark">
           <svg width="14" height="16" viewBox="0 0 80 88" fill="none">
             <path d="M40 5 L68 16 L68 43 C68 61 55 74 40 81 C25 74 12 61 12 43 L12 16 Z"
@@ -152,7 +156,7 @@ function Sidebar({ files, activeId, setActiveId, onUploadTrigger }) {
           </svg>
         </div>
         AuditTrax
-      </a>
+      </Link>
 
       {/* Nav */}
       <nav className="sidebar-nav">
@@ -220,7 +224,7 @@ function Sidebar({ files, activeId, setActiveId, onUploadTrigger }) {
 /* ═══════════════════════════════════════════════════════
    TOP BAR
 ═══════════════════════════════════════════════════════ */
-function TopBar({ fileCount }) {
+function TopBar({ fileCount, userImage, userName }) {
   return (
     <header className="topbar">
       <div className="topbar-left">
@@ -235,7 +239,14 @@ function TopBar({ fileCount }) {
           <input type="text" placeholder="Search controls, gaps…" />
         </div>
         <button className="topbar-icon-btn" title="Notifications"><IconBell/></button>
-        <div className="topbar-avatar">AT</div>
+        <div className="topbar-avatar">
+          {userImage ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={userImage} alt={userName} style={{ height: '100%', width: '100%', objectFit: 'cover', borderRadius: 'inherit' }} />
+          ) : (
+            <CircleUserRound size={18} aria-hidden="true" />
+          )}
+        </div>
       </div>
     </header>
   )
@@ -666,6 +677,11 @@ function ResultsGrid({ fileObj }) {
    MAIN DASHBOARD
 ═══════════════════════════════════════════════════════ */
 function Dashboard() {
+  const { data: session } = useSession()
+  const storedUser = getSessionUser()
+  const profileName = session?.user?.name || storedUser?.name || 'Auditrax User'
+  const profileEmail = session?.user?.email || storedUser?.email || ''
+  const profileImage = session?.user?.image || storedUser?.avatarUrl || ''
   const [files, setFiles] = useState([])    // [{id, file, status:'uploading'|'analyzing'|'done', analysis:null}]
   const [activeId, setActiveId] = useState(null)
   const [dragging, setDragging] = useState(false)
@@ -717,7 +733,7 @@ function Dashboard() {
       />
 
       <div className="dash-main">
-        <TopBar fileCount={doneCount}/>
+        <TopBar fileCount={doneCount} userImage={profileImage} userName={profileName}/>
 
         <div className="dash-content">
           <AnimatePresence mode="wait">

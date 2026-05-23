@@ -1,0 +1,844 @@
+{
+  "jobId": "daf662b7-45a0-44c6-be1f-3208c63456ee",
+  "orgId": "org_eval_2",
+  "assessedAt": "2026-05-07T11:50:31.790Z",
+  "results": [
+    {
+      "assessedAt": "2026-05-07T11:44:10.034Z",
+      "clause": "5",
+      "controlId": "5.1",
+      "controlTitle": "Policies for information security",
+      "evidence_used": "This document has not been updated since initial creation. Some sections may not reflect current practices.",
+      "rationale": "The IT Security Policy outlines the purpose and scope of information security within the organization, and it includes a review clause that states the policy will be reviewed annually. However, it has not been updated since November 2021, indicating that it may not reflect current practices, and there is no formal approval documented for the IT Risk Register, which shows a need for more rigorous policy management and implementation.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:44:14.890Z",
+      "clause": "5",
+      "controlId": "5.2",
+      "controlTitle": "Information security roles and responsibilities",
+      "evidence_used": "We don't have a formal change management process yet. Changes to production systems are handled as follows: - Small changes (e.g. software installs, config changes on workstations): I do these as needed. No formal approval.",
+      "rationale": "The organization's IT Security Policy outlines roles related to IT security; however, there are indications of informal practices and lack of documentation, particularly around change management and access control. For example, changes to production systems are managed informally without a formal process, illustrating gaps in the assignment and awareness of roles and responsibilities.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:44:19.001Z",
+      "clause": "5",
+      "controlId": "5.3",
+      "controlTitle": "Segregation of duties",
+      "evidence_used": "No formal change management process yet. Changes to production systems are handled as follows: - Small changes (e.g. software installs, config changes on workstations): I do these as needed. No formal approval.",
+      "rationale": "The evidence shows that while IT access control requires admin access to be restricted to IT staff, there is no documented process for segregating conflicting duties within the organization. Additionally, notes reveal that there is a lack of formal change management and staff access monitoring, reflecting insufficient controls over conflicting responsibilities.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:44:24.137Z",
+      "clause": "5",
+      "controlId": "5.4",
+      "controlTitle": "Management responsibilities",
+      "evidence_used": "We got an email in September 2024 from IT about password hygiene. New starters: The onboarding checklist includes 'IT induction with Craig' but it's not always done on day 1.",
+      "rationale": "The organization has established an IT Security Policy which applies to all staff, outlining acceptable use and access control measures. However, the lack of formal training programs and inconsistent onboarding processes, especially concerning the IT induction, indicates that the control requirement is not fully implemented. Additionally, management's intent to enforce MFA and training is documented but not yet realized.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:44:26.503Z",
+      "clause": "5",
+      "controlId": "5.5",
+      "controlTitle": "Contact with authorities",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The retrieved evidence does not contain any information regarding the organization's contact with relevant authorities as required by control 5.5. Therefore, I cannot assess compliance with this control.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:44:28.827Z",
+      "clause": "5",
+      "controlId": "5.6",
+      "controlTitle": "Contact with special interest groups",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided evidence does not contain any information related to the establishment or maintenance of contact with special interest groups or security forums. Thus, it is not possible to assess compliance with the control requirement.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:44:32.173Z",
+      "clause": "5",
+      "controlId": "5.7",
+      "controlTitle": "Threat intelligence",
+      "evidence_used": "Craig: 'We had another phishing near-miss (Ticket 5489).' and 'I noticed there are 4 EC2 instances running in AWS that aren't in my asset list.'",
+      "rationale": "The organization has demonstrated some implementation of threat intelligence through regular communication about cybersecurity threats such as phishing attempts and security updates. However, there is no formalized process to consistently collect and analyze threat intelligence, nor is there evidence of a dedicated framework for managing threats identified.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:44:35.577Z",
+      "clause": "5",
+      "controlId": "5.8",
+      "controlTitle": "Information security in project management",
+      "evidence_used": "We don't have a formal change management process yet. Changes to production systems are handled as follows: - Small changes (e.g. software installs, config changes on workstations): I do these as needed. No formal approval.",
+      "rationale": "While there is evidence that Craig Dawson discusses issues related to project security, such as potential vulnerabilities and plans for updates, there are gaps in the formal integration of information security within project management activities. The change management approach is informal, and there is no formal change management process established yet, which indicates incomplete integration of information security practices into project management.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:44:39.008Z",
+      "clause": "5",
+      "controlId": "5.9",
+      "controlTitle": "Inventory of information and other associated assets",
+      "evidence_used": "ITEM | OWNER | LOCATION | NOTES | FleetTrack server | IT | Sydney office DC room | Main fleet management app ... Note: 'This is a rough list — we need to do a proper audit. Some of this may be out of date.'",
+      "rationale": "The organization has made efforts to maintain an inventory of information and associated assets, as indicated by the asset inventory provided by Craig Dawson. However, there are inconsistencies and a lack of a formal audit process, which suggests that the inventory may not be fully updated or comprehensive, as noted in the statement: 'This is a rough list — we need to do a proper audit.'",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:44:41.594Z",
+      "clause": "5",
+      "controlId": "5.10",
+      "controlTitle": "Acceptable use of information and other associated assets",
+      "evidence_used": "Some sections may not reflect current practices. — IT Security Policy Version: 1.3",
+      "rationale": "While the IT Security Policy outlines acceptable use of IT equipment and access controls, it has not been updated to reflect current practices since 2021. Additionally, the lack of a formal training program for phishing and the inconsistent application of onboarding procedures for IT induction indicate that some aspects of the control are not fully implemented.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:44:45.192Z",
+      "clause": "5",
+      "controlId": "5.11",
+      "controlTitle": "Return of assets",
+      "evidence_used": "IT will disable the account. When an employee leaves, their manager should notify HR and IT within 24 hours.",
+      "rationale": "The evidence indicates that there is a process for disabling accounts when employees leave, which is a critical aspect of the return of assets. However, there is no specific information related to ensuring the physical return of organizational assets, such as equipment or documents. The lack of clear documented procedures for returning physical assets affects full compliance.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:44:48.734Z",
+      "clause": "5",
+      "controlId": "5.12",
+      "controlTitle": "Classification of information",
+      "evidence_used": "NOTE: This document has not been updated since initial creation. Some sections may not reflect current practices.",
+      "rationale": "The evidence indicates that while there is discussion around security risks and some procedures in place, there is no formal classification of information as required by the control. The IT Security Policy is outdated and does not reflect current practices, which suggests a lack of adherence to the information classification requirements.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:44:50.887Z",
+      "clause": "5",
+      "controlId": "5.13",
+      "controlTitle": "Labelling of information",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The retrieved evidence does not address the topic of information labelling or procedures for information classification. There are no documents or statements indicating whether appropriate procedures for information labelling have been developed or implemented.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:44:53.436Z",
+      "clause": "5",
+      "controlId": "5.14",
+      "controlTitle": "Information transfer",
+      "evidence_used": "We don't have a formal change management process yet.",
+      "rationale": "The organization's evidence does not provide a formal process or documented agreements for information transfer between the organization and third parties. The absence of formal procedures is highlighted by the lack of a structured change management process and the informal handling of risks related to unauthorized access and data breaches.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:44:56.198Z",
+      "clause": "5",
+      "controlId": "5.15",
+      "controlTitle": "Access control",
+      "evidence_used": "All staff must use their individual login credentials. Passwords must be at least 8 characters. [...] The keycard system for the server room has been reporting faults since September 2024.",
+      "rationale": "The access control measures are outlined in the IT Security Policy, including requirements for individual login credentials and password policies. However, there are issues such as the sharing of private keys among team members and the keycard system for the server room experiencing faults, which indicate a lapse in physical access controls.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:45:01.379Z",
+      "clause": "5",
+      "controlId": "5.16",
+      "controlTitle": "Identity management",
+      "evidence_used": "IT will disable the account. MFA: Multi-factor authentication is available for O365 and is recommended for remote access. Currently optional for most staff — IT is looking at making it mandatory for VPN.",
+      "rationale": "The organization has documented procedures for identity management, including access requests and account disabling for leavers. However, there are gaps in enforcement, such as the non-mandatory status of multi-factor authentication and inadequacies in documenting the identity management life cycle. These issues indicate that while some aspects of identity management are implemented, others are inconsistent or lacking verification.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:45:06.715Z",
+      "clause": "5",
+      "controlId": "5.17",
+      "controlTitle": "Authentication information",
+      "evidence_used": "Current MFA status: - O365: MFA is enabled as an option. About 40% of staff have it turned on. We sent an email in October 2024 saying everyone should enable it but it's not enforced.",
+      "rationale": "The organization has made some efforts towards managing authentication information, such as enabling MFA for O365 and providing reminders about phishing. However, there are gaps in enforcement, as MFA is not mandatory, and key components of a comprehensive management process, like formal training and timely IT inductions for new starters, are lacking.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:45:10.762Z",
+      "clause": "5",
+      "controlId": "5.18",
+      "controlTitle": "Access rights",
+      "evidence_used": "NOTE: This document has not been updated since initial creation. Some sections may not reflect current practices.",
+      "rationale": "The organization has a documented IT Access Request Procedure and guidelines for access control, including password requirements and disabling access for leavers. However, there are several inconsistencies, such as the outdated password requirement in the IT Security Policy and the lack of formal change management processes. Additionally, the email and IT logs indicate the presence of access control issues, such as unauthorized access incidents.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:45:13.843Z",
+      "clause": "5",
+      "controlId": "5.19",
+      "controlTitle": "Information security in supplier relationships",
+      "evidence_used": "RISK | SCORE (my estimate) | WHAT WE HAVE NOW | WHAT WE SHOULD DO: Data breach via third party | Medium | Contracts (mostly) | Need a proper vendor review process",
+      "rationale": "The evidence provided indicates a recognition of information security in supplier relationships through the IT Risk Register, which documents risks associated with third parties, such as the need for a proper vendor review process. However, there is a lack of formalized procedures and inconsistent follow-up on identified risks, such as the ongoing issues with the FleetTrack vendor not being patched.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:45:18.474Z",
+      "clause": "5",
+      "controlId": "5.20",
+      "controlTitle": "Addressing information security within supplier agreements",
+      "evidence_used": "Need a proper vendor review process",
+      "rationale": "The evidence shows that while there are some contracts with vendors in place, there is no formal vendor review process established as highlighted in the IT Risk Register. Additionally, the lack of a documented internal review or sign-off on supplier security practices confirms that relevant information security requirements are not being adequately addressed.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:45:22.010Z",
+      "clause": "5",
+      "controlId": "5.21",
+      "controlTitle": "Managing information security in the ICT supply chain",
+      "evidence_used": "Need a proper vendor review process",
+      "rationale": "The organization has some processes in place as evidenced by the IT Risk Register, which outlines various risks including those related to the ICT supply chain, such as unauthorized access to systems and data breaches via third parties. However, the lack of a formal vendor review process and the informal status of the IT Risk Register indicate that not all necessary procedures are fully implemented or formally documented.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:45:26.351Z",
+      "clause": "5",
+      "controlId": "5.22",
+      "controlTitle": "Monitoring, review and change management of supplier services",
+      "evidence_used": "FleetTrack vendor told us their system isn't patched since Q4 2023. Raised with management in March 2024 meeting. No action yet.",
+      "rationale": "The evidence shows a lack of a formal change management process and oversight of supplier services. For example, the vendor FleetTrack has not had its system patched since Q4 2023, which has been raised with management but not acted upon, indicating deficiencies in monitoring and managing supplier security practices.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:45:29.869Z",
+      "clause": "5",
+      "controlId": "5.23",
+      "controlTitle": "Information security for use of cloud services",
+      "evidence_used": "This policy sets out the rules for protecting Vantage Logistics Group (VLG) IT systems and data.",
+      "rationale": "The organization has documented its IT Security Policy and Access Request Procedure, which partially cover the acquisition and management aspects of cloud services, but does not have clear processes for the exit from cloud services or for ensuring compliance with the organization's information security requirements. The IT Security Policy also has not been updated to reflect current practices since November 2021, and there are notes indicating outdated information.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:45:32.814Z",
+      "clause": "5",
+      "controlId": "5.24",
+      "controlTitle": "Information security incident management planning and preparation",
+      "evidence_used": "Since then: Nothing formal has been run. Craig has sent reminder emails to staff about phishing.",
+      "rationale": "The organization's incident management practices are not sufficiently established or formalized. There is evidence indicating reminders about phishing and password hygiene, but no formal incident management processes or consistent training for new starters as part of the onboarding checklist.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:45:36.548Z",
+      "clause": "5",
+      "controlId": "5.25",
+      "controlTitle": "Assessment and decision on information security events",
+      "evidence_used": "Craig has sent reminder emails to staff about phishing. I keep pushing this but we need a decision. We had another phishing near-miss.",
+      "rationale": "The organization has taken steps to address information security events, such as sending reminder emails about phishing and maintaining an informal risk register. However, there is a lack of a formalized process to assess and categorize information security incidents, as noted in the internal communications. This inconsistency suggests that while some measures are in place, they are not fully implemented or documented.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:45:39.385Z",
+      "clause": "5",
+      "controlId": "5.26",
+      "controlTitle": "Response to information security incidents",
+      "evidence_used": "Craig has sent reminder emails to staff about phishing. Are we doing phishing simulations? No, not that I know of.",
+      "rationale": "The organization has some documented procedures for responding to information security incidents, such as investigating suspicious emails and reminding staff about phishing. However, there is a lack of formalized and comprehensive incident response training or procedures, as indicated by the absence of phishing simulations and incomplete onboarding processes for new starters.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:45:43.072Z",
+      "clause": "5",
+      "controlId": "5.27",
+      "controlTitle": "Learning from information security incidents",
+      "evidence_used": "Craig has sent reminder emails to staff about phishing.",
+      "rationale": "The evidence indicates that there have been responses to information security incidents, such as reminders about phishing and actions taken after incidents. However, there is no formal training or systematic approach to learning from these incidents, and the enforcement of controls like MFA is still pending decision, indicating inconsistencies in implementation.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:45:47.103Z",
+      "clause": "5",
+      "controlId": "5.28",
+      "controlTitle": "Collection of evidence",
+      "evidence_used": "Craig: Great. So we might not be able to prove people did it.",
+      "rationale": "The organization lacks formal procedures for the collection and preservation of evidence related to information security events. There is a reliance on informal reminders and incomplete onboarding processes, indicating insufficient controls for documenting security incidents and actions taken.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:45:50.623Z",
+      "clause": "5",
+      "controlId": "5.29",
+      "controlTitle": "Information security during disruption",
+      "evidence_used": "We have no DR plan for cloud systems. If AWS went down for a day we'd be stuck.",
+      "rationale": "The organization has a documented IT Security Policy and acknowledges the importance of maintaining information security during disruptions, as evidenced by Craig's emails highlighting needs for MFA and a BCP/DR plan. However, there are significant gaps in formalizing these processes and training, as well as a lack of a disaster recovery plan for cloud systems.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:45:55.262Z",
+      "clause": "5",
+      "controlId": "5.30",
+      "controlTitle": "ICT readiness for business continuity",
+      "evidence_used": "Haven't done a formal restore test. Should probably do that.",
+      "rationale": "The evidence provided shows some measures in place for ICT readiness such as backups for FleetTrack and WMS, but it lacks comprehensive documentation of a formal testing process and does not confirm regular review or updates to the business continuity plan. Additionally, the backup strategy and restoration tests appear inconsistent, indicating that some aspects of continuity planning may not be fully implemented.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:46:05.404Z",
+      "clause": "5",
+      "controlId": "5.31",
+      "controlTitle": "Legal, statutory, regulatory and contractual requirements",
+      "evidence_used": "Note: This document has not been updated since initial creation. Some sections may not reflect current practices.",
+      "rationale": "The evidence provided indicates that Vantage Logistics Group has an IT Security Policy in place, but it hasn't been updated to reflect current practices since November 2021, which raises concerns about the identification and documentation of legal, statutory, regulatory, and contractual requirements. Additionally, there are notes and hand-written suggestions about updates needed, which show that there is some awareness of the requirement but not a complete compliance.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:46:09.184Z",
+      "clause": "5",
+      "controlId": "5.32",
+      "controlTitle": "Intellectual property rights",
+      "evidence_used": "NOTE: This document has not been updated since initial creation. Some sections may not reflect current practices.",
+      "rationale": "The evidence indicates that while there is a policy in place regarding IT security, it does not specifically address the protection of intellectual property rights or provide a formal process for implementation. Additionally, the IT security policy has not been updated to reflect current practices since its creation in 2021, suggesting that the procedures may be outdated or insufficient.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:46:11.795Z",
+      "clause": "5",
+      "controlId": "5.33",
+      "controlTitle": "Protection of records",
+      "evidence_used": "NOTE: This document has not been updated since initial creation. Some sections may not reflect current practices.",
+      "rationale": "The IT Security Policy does include measures for protecting records, such as access controls and data protection procedures; however, the policy has not been updated to reflect current practices, indicating potential gaps. Furthermore, there's a lack of formalized procedures for backup testing and risk management that are crucial for fully protecting records from loss or unauthorized access.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:46:14.515Z",
+      "clause": "5",
+      "controlId": "5.34",
+      "controlTitle": "Privacy and protection of personal identifiable information (PII)",
+      "evidence_used": "Customer data must not be shared externally without manager approval.",
+      "rationale": "While the organization's IT Security Policy addresses data protection and customer data handling, it lacks specific details regarding the preservation of privacy and protection of personal identifiable information (PII) in accordance with applicable laws and regulations. Furthermore, the security awareness training does not cover ongoing PII considerations beyond initial onboarding, and there are indications that not all necessary controls, such as vendor reviews, have been fully implemented.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:46:17.664Z",
+      "clause": "5",
+      "controlId": "5.35",
+      "controlTitle": "Independent review of information security",
+      "evidence_used": "Note: \"This is my working doc — not formally approved. Peter (GM) has seen it but we haven't had a formal sign-off meeting.\"",
+      "rationale": "The organization's approach to managing information security is implied in several documents, such as the IT Risk Register and IT Security Policy, which indicate awareness of risks and some planned responses. However, there is a lack of formal approval and periodic independent reviews as required, evidenced by notes saying that the risk register is a working document not formally approved and that the security policy hasn't been updated to reflect current practices.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:46:21.296Z",
+      "clause": "5",
+      "controlId": "5.36",
+      "controlTitle": "Compliance with policies, rules and standards for information security",
+      "evidence_used": "NOTE: This document has not been updated since initial creation. Some sections may not reflect current practices.",
+      "rationale": "The organization's IT Security Policy has not been updated since November 2021, and a handwritten note indicates uncertainty about its current applicability, particularly after updates were needed post-breach in January 2024. Additionally, the policy states it will be reviewed annually, but this has not occurred in a timely manner, demonstrating a lack of adherence to the compliance requirement.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:46:23.824Z",
+      "clause": "5",
+      "controlId": "5.37",
+      "controlTitle": "Documented operating procedures",
+      "evidence_used": "\"This is my working doc — not formally approved. Peter (GM) has seen it but we haven't had a formal sign-off meeting.\"",
+      "rationale": "The evidence shows that operating procedures for information processing facilities are not formally documented or approved. For example, the IT Risk Register is described as a 'working doc' that has not had a formal sign-off meeting, indicating that procedures lack the necessary formalization and approval process.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:46:27.383Z",
+      "clause": "6",
+      "controlId": "6.1",
+      "controlTitle": "Screening",
+      "evidence_used": "Since then: Nothing formal has been run.",
+      "rationale": "The evidence shows that background verification checks are not being formally run for new starters and ongoing checks are not mentioned. Training and induction processes are inconsistent and do not confirm that all personnel undergo necessary screenings as required by the control.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:46:29.825Z",
+      "clause": "6",
+      "controlId": "6.2",
+      "controlTitle": "Terms and conditions of employment",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided documents do not include any specific references to the employment contractual agreements or explicitly outline the personnel's and the organization's responsibilities for information security. Without this information, I cannot assess compliance with the control.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:46:32.186Z",
+      "clause": "6",
+      "controlId": "6.3",
+      "controlTitle": "Information security awareness, education and training",
+      "evidence_used": "We migrated our training platform. Since then: Nothing formal has been run.",
+      "rationale": "The organization provides some level of information security training and awareness, such as reminder emails about phishing and an onboarding checklist for new starters that includes IT induction. However, there is a lack of formal structured training, and some onboarding procedures are not consistently followed. Also, evidence indicates phishing simulations are not being conducted.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:46:35.475Z",
+      "clause": "6",
+      "controlId": "6.4",
+      "controlTitle": "Disciplinary process",
+      "evidence_used": "Since then: Nothing formal has been run. Craig has sent reminder emails to staff about phishing.",
+      "rationale": "The evidence suggests that a formal disciplinary process is absent, as no training or initiatives are being run to address information security policy violations. The informal reminders about phishing and password hygiene do not replace a formalized disciplinary process.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:46:38.817Z",
+      "clause": "6",
+      "controlId": "6.5",
+      "controlTitle": "Responsibilities after termination or change of employment",
+      "evidence_used": "Julie noticed an email sent from his account on 5 January 2024 (she can see it in the shared mailbox). IT Response: Account disabled immediately.",
+      "rationale": "The evidence reveals that there are issues with the enforcement and execution of security responsibilities post-employment. Specifically, the case of the terminated contractor whose account remained active underscores a failure to properly disable access in a timely manner. Additionally, the inconsistent IT induction for new starters further indicates a lack of effective enforcement of information security responsibilities.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:46:41.439Z",
+      "clause": "6",
+      "controlId": "6.6",
+      "controlTitle": "Confidentiality or non-disclosure agreements",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided documents do not contain any references to confidentiality or non-disclosure agreements, their identification, documentation, or review processes. Since there is no mention of this control topic in the retrieved evidence, it cannot be assessed.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:46:45.172Z",
+      "clause": "6",
+      "controlId": "6.7",
+      "controlTitle": "Remote working",
+      "evidence_used": "NOTE: This document has not been updated since initial creation. Some sections may not reflect current practices.",
+      "rationale": "The organization's IT Security Policy outlines general security measures but lacks specific details about remote working security, especially under current practices. Additionally, while there are reminders about phishing and multi-factor authentication (MFA) is encouraged, MFA is not enforced for VPN access, which is crucial for remote work security.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:46:48.472Z",
+      "clause": "6",
+      "controlId": "6.8",
+      "controlTitle": "Information security event reporting",
+      "evidence_used": "Craig has sent reminder emails to staff about phishing.",
+      "rationale": "The organization has mechanisms in place for reporting phishing attempts, as indicated by the ticket regarding a suspicious email and subsequent IT response reminding staff about BEC attacks. However, the evidence reveals that there is no formalized process for reporting security events, as seen in the lack of consistent execution of the IT inductions, and the informal reminders do not constitute a robust reporting mechanism.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:46:54.278Z",
+      "clause": "7",
+      "controlId": "7.1",
+      "controlTitle": "Physical security perimeters",
+      "evidence_used": "Keycard access required. IT staff and Facilities have access. No CCTV inside the room. CCTV covers main entrance and reception.",
+      "rationale": "The evidence shows that physical security measures are in place, such as keycard access to the server room and CCTV coverage at the entrance and reception, which contribute to securing physical perimeters. However, it also reveals issues such as faults with the keycard system and a lack of formal physical security assessment at one location, indicating that full compliance with the control is not achieved.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:46:58.146Z",
+      "clause": "7",
+      "controlId": "7.2",
+      "controlTitle": "Physical entry",
+      "evidence_used": "Keycard access required. IT staff and Facilities have access. No CCTV inside the room. Visitor sign-in book at reception — visitors escorted by staff.",
+      "rationale": "The organization has implemented keycard access for the server room and requires signage at reception for visitor access; however, there are issues like the keycard system for the server room reporting faults and the absence of CCTV within that room. Additionally, the Melbourne Depot lacks a formal physical security assessment, indicating gaps in the comprehensive implementation of physical entry controls.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:47:04.128Z",
+      "clause": "7",
+      "controlId": "7.3",
+      "controlTitle": "Securing offices, rooms and facilities",
+      "evidence_used": "Known issues: - The keycard system for the server room has been reporting faults since September 2024.",
+      "rationale": "The evidence shows that physical security measures are in place, such as keycard access and visitor sign-in processes. However, there are known issues with the keycard system for the server room, and no formal physical security assessment has been completed for the Melbourne site, indicating areas that require improvement.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:47:08.651Z",
+      "clause": "7",
+      "controlId": "7.4",
+      "controlTitle": "Physical security monitoring",
+      "evidence_used": "Notes: - FleetTrack vendor told us their system isn't patched since Q4 2023. Raised with management in March 2024 meeting. No action yet.",
+      "rationale": "The evidence indicates that physical security monitoring is not in place. Although there are mentions of security concerns, there is no indication of CCTV or other monitoring systems being utilized to prevent unauthorized physical access. Specifically, the IT Risk Register mentions that CCTV would be good for physical break-in to server room but does not confirm its implementation.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:47:14.275Z",
+      "clause": "7",
+      "controlId": "7.5",
+      "controlTitle": "Protecting against physical and environmental threats",
+      "evidence_used": "Known issues: - The keycard system for the server room has been reporting faults since September 2024.",
+      "rationale": "The evidence shows that Vantage Logistics Group has some measures in place for physical security, such as keycard access and CCTV at the main entrance. However, there are significant gaps noted, such as the faulty keycard system and lack of temperature monitoring for the server room, highlighting areas where protection against physical threats is insufficient.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:47:21.245Z",
+      "clause": "7",
+      "controlId": "7.6",
+      "controlTitle": "Working in secure areas",
+      "evidence_used": "The keycard system for the server room has been reporting faults since September 2024. The door sometimes doesn't lock after closing.",
+      "rationale": "The evidence indicates that there are some security measures implemented for working in secure areas, such as keycard access and visitor escorting. However, issues like the faulty keycard system and the lack of CCTV in sensitive areas suggest that the full security measures are not adequately maintained or enforced.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:47:24.695Z",
+      "clause": "7",
+      "controlId": "7.7",
+      "controlTitle": "Clear desk and clear screen",
+      "evidence_used": "'Staff should lock screens when away from desks.'",
+      "rationale": "While the IT Security Policy mentions that staff should lock screens when away from desks, there is no explicit documented enforcement of clear desk rules for papers and removable storage media. Additionally, the lack of a formal change management process indicates inconsistencies in enforcing certain security practices.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:47:27.385Z",
+      "clause": "7",
+      "controlId": "7.8",
+      "controlTitle": "Equipment siting and protection",
+      "evidence_used": "The server room keycard access system has reported faults, and there is no formal physical security assessment done for the Melbourne site.",
+      "rationale": "The evidence regarding equipment siting and protection is somewhat lacking, particularly in formal documentation and policies. While the IT security policy addresses general IT equipment use and access controls, there are concerns about the physical security of the server room and outdated practices that may compromise the protection of equipment.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:47:30.584Z",
+      "clause": "7",
+      "controlId": "7.9",
+      "controlTitle": "Security of assets off-premises",
+      "evidence_used": "Dev: 'Uh... I think the original setup used a key pair but Marcus shared the private key with the team in a Teams message.'",
+      "rationale": "The evidence indicates that off-site assets are not adequately protected, particularly with the sharing of private keys among team members, which violates principles of secure key management. Additionally, the presence of open ports for remote access without sufficient protection, like the lack of mandatory multi-factor authentication, raises security concerns.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:47:32.757Z",
+      "clause": "7",
+      "controlId": "7.10",
+      "controlTitle": "Storage media",
+      "evidence_used": "NOTE: This document has not been updated since initial creation. Some sections may not reflect current practices.",
+      "rationale": "The IT Security Policy mentions the importance of protecting IT systems and data, but it lacks detailed procedures for managing the life cycle of storage media as specified in control 7.10. Additionally, the Asset Inventory indicates the need for a proper audit and clarity regarding the handling and classification of storage media.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:47:36.563Z",
+      "clause": "7",
+      "controlId": "7.11",
+      "controlTitle": "Supporting utilities",
+      "evidence_used": "The keycard system for the server room has been reporting faults since September 2024. The door sometimes doesn't lock after closing.",
+      "rationale": "The evidence indicates that the keycard system for the server room has been reporting faults since September 2024, and there is no alarm system connected for temperature monitoring, which compromises the protection of the information processing facilities from power failures and other disruptions. Additionally, the lack of a formal physical security assessment for the Melbourne Depot further indicates inadequate controls.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:47:43.886Z",
+      "clause": "7",
+      "controlId": "7.12",
+      "controlTitle": "Cabling security",
+      "evidence_used": "The staging one has port 22 open for our dev access. Analytics sandbox too I think. Craig: With passwords only? No key pairs? Dev: Uh... I think the original setup used a key pair but Marcus shared the private key with the team in a Teams message.",
+      "rationale": "The evidence indicates that cables (as in the staging environment and analytics sandbox) are accessible from the internet with open ports, which contradicts the control requirement to protect against interception and interference. Furthermore, the discussion reveals a lack of key management practices, with private keys shared inappropriately, which exacerbates this non-compliance.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:47:51.212Z",
+      "clause": "7",
+      "controlId": "7.13",
+      "controlTitle": "Equipment maintenance",
+      "evidence_used": "Current backup situation: FleetTrack: SQL Server backup runs nightly to the backup NAS. I haven't done a formal restore test.",
+      "rationale": "The evidence indicates that backup processes are in place, such as nightly SQL Server backups and Veeam for on-premise servers, but it lacks formal restoration tests and does not indicate a consistent approach to testing backups across all systems. Additionally, there are concerns about outdated vendor systems and an informal change management process which undermines comprehensive equipment maintenance.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:47:53.968Z",
+      "clause": "7",
+      "controlId": "7.14",
+      "controlTitle": "Secure disposal or re-use of equipment",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The evidence provided does not include any information regarding the secure disposal or re-use of equipment, particularly concerning the verification of whether sensitive data and licensed software have been removed or securely overwritten. Due to the lack of any relevant documentation or references on this topic, it is not possible to assess compliance.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:47:58.334Z",
+      "clause": "8",
+      "controlId": "8.1",
+      "controlTitle": "User endpoint devices",
+      "evidence_used": "Dev: Uh... I think the original setup used a key pair but Marcus shared the private key with the team in a Teams message.",
+      "rationale": "The evidence reveals several security weaknesses, including the sharing of a private key in a Teams message and the lack of enforced multi-factor authentication (MFA) for several user endpoint devices. Additionally, the IT Security Policy has not been updated since November 2021, indicating that current practices may not align with documented policies.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:48:04.107Z",
+      "clause": "8",
+      "controlId": "8.2",
+      "controlTitle": "Privileged access rights",
+      "evidence_used": "Admin access is restricted to IT staff.",
+      "rationale": "The organization's IT Security Policy outlines that admin access is restricted to IT staff and that all staff must use individual login credentials, which indicates some level of control over privileged access rights. However, the lack of updates to the policy since November 2021 raises concerns about its current relevance and effectiveness, and the change management process for updates to access rights is informal and not thoroughly documented.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:48:08.107Z",
+      "clause": "8",
+      "controlId": "8.3",
+      "controlTitle": "Information access restriction",
+      "evidence_used": "This document has not been updated since initial creation. Some sections may not reflect current practices.",
+      "rationale": "The IT Security Policy outlines some access control measures, such as the requirement for individual login credentials and password policies. However, the policy has not been updated to reflect current practices, and there are indications of potential weaknesses, such as sharing of access keys. This inconsistency in implementation suggests that while there are measures in place, they are not fully effective or uniformly applied.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:48:12.615Z",
+      "clause": "8",
+      "controlId": "8.4",
+      "controlTitle": "Access to source code",
+      "evidence_used": "Dev: Uh... I think the original setup used a key pair but Marcus shared the private key with the team in a Teams message.",
+      "rationale": "The evidence indicates that access controls for source code and related tools are poorly managed. Specifically, the sharing of private keys via Teams messages and the lack of a formal key management procedure highlight significant weaknesses in the control environment.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:48:19.469Z",
+      "clause": "8",
+      "controlId": "8.5",
+      "controlTitle": "Secure authentication",
+      "evidence_used": "Password must be at least 8 characters. [Note added by Craig Dawson 2023: We moved to 12 char min last year — need to update this] - O365: MFA is enabled as an option. About 40% of staff have it turned on. We sent an email in October 2024 saying everyone should enable it but it's not enforced.",
+      "rationale": "The organization's IT Security Policy outlines the requirement for individual login credentials and a minimum password length of 8 characters, which is outdated as it should be 12 characters according to a handwritten note. Additionally, while MFA is enabled for O365, it is not enforced and there are inconsistencies in MFA deployment across other systems.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:48:24.002Z",
+      "clause": "8",
+      "controlId": "8.6",
+      "controlTitle": "Capacity management",
+      "evidence_used": "Craig notes: 'I keep adding stuff to AWS and I lose track. Need to do a proper CMDB at some point.'",
+      "rationale": "The evidence indicates a lack of formal capacity management practices. For instance, Craig Dawson mentions that asset inventory is incomplete, stating, 'We need to do a proper CMDB at some point.' Additionally, he acknowledges that the system environments like AWS lack documentation, indicating that there is no systematic approach to monitoring and adjusting resources in line with capacity.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:48:28.759Z",
+      "clause": "8",
+      "controlId": "8.7",
+      "controlTitle": "Protection against malware",
+      "evidence_used": "Craig has sent reminder emails to staff about phishing. The onboarding checklist includes 'IT induction with Craig' but it's not always done on day 1.",
+      "rationale": "The organization has implemented some measures for protection against malware, such as reminding staff about phishing and encouraging the use of MFA for O365. However, the training platform has not been effectively utilized for formal training on malware awareness, and new starters may not receive timely IT inductions, leading to gaps in user awareness.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:48:33.090Z",
+      "clause": "8",
+      "controlId": "8.8",
+      "controlTitle": "Management of technical vulnerabilities",
+      "evidence_used": "This is my working doc — not formally approved. Peter (GM) has seen it but we haven't had a formal sign-off meeting.",
+      "rationale": "The organization has a risk register and has identified various vulnerabilities, including the lack of formal patching processes and the need for vendor reviews. However, some recommendations, such as full enforcement of MFA and formalized training, remain unimplemented or inconsistent.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:48:39.748Z",
+      "clause": "8",
+      "controlId": "8.9",
+      "controlTitle": "Configuration management",
+      "evidence_used": "We don't have a formal change management process yet.",
+      "rationale": "The evidence shows some implementation of configuration management practices, such as a change log that Craig maintains and some documented procedures in the IT security policy. However, key areas are lacking formal processes and documentation, such as a formal change management process, which indicates inconsistent adherence to the control requirements.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:48:43.838Z",
+      "clause": "8",
+      "controlId": "8.10",
+      "controlTitle": "Information deletion",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The evidence regarding information deletion policies and practices is inadequate. Specifically, there is no clear procedure in place for the deletion of information when it is no longer required as indicated by informal notes and lack of documented guidelines in the IT Security Policy and Risk Register.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:48:46.418Z",
+      "clause": "8",
+      "controlId": "8.11",
+      "controlTitle": "Data masking",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided evidence does not include any information regarding data masking or related policies that discuss its implementation. Therefore, there is no basis to assess compliance with control ID 8.11.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:48:49.953Z",
+      "clause": "8",
+      "controlId": "8.12",
+      "controlTitle": "Data leakage prevention",
+      "evidence_used": "NOTE: This document has not been updated since initial creation. Some sections may not reflect current practices.",
+      "rationale": "The evidence provided shows that data leakage prevention measures are not fully implemented. For instance, there is an acknowledgment of phishing risks and a mention to improve training, but there are no documented procedures or effective measures in place to handle data leakage, as indicated by the lack of formal training or assessments regarding data protection. Additionally, the IT Security Policy is outdated and does not reflect current practices.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:48:54.807Z",
+      "clause": "8",
+      "controlId": "8.13",
+      "controlTitle": "Information backup",
+      "evidence_used": "Current backup situation: FleetTrack: SQL Server backup runs nightly... Haven't done a formal restore test.",
+      "rationale": "While there is evidence of backups being conducted for various systems (e.g., FleetTrack and Veeam for on-prem servers), the backup testing is insufficient. The IT Manager noted, 'Haven't done a formal restore test' and 'Last time I tested a restore was probably 2022,' indicating a lack of regular testing as required by the control.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:48:58.801Z",
+      "clause": "8",
+      "controlId": "8.14",
+      "controlTitle": "Redundancy of information processing facilities",
+      "evidence_used": "The keycard system for the server room has been reporting faults since September 2024.",
+      "rationale": "The evidence indicates a significant issue with physical security measures in the server room, where the keycard system has been reporting faults since September 2024 and a breakdown of redundancy is evident as the server room lacks connection to monitoring alarms for temperature and has unresolved access issues. This indicates that redundancy measures necessary to meet availability requirements are not sufficiently implemented.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:49:02.979Z",
+      "clause": "8",
+      "controlId": "8.15",
+      "controlTitle": "Logging",
+      "evidence_used": "I now keep a rough log in a spreadsheet on SharePoint.",
+      "rationale": "The evidence presented showcases a lack of formal logging and monitoring procedures, particularly regarding server and system changes. Craig Dawson highlights that changes are logged informally in a spreadsheet without a documented process, indicating that logs may not be adequately protected or analyzed.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:49:06.909Z",
+      "clause": "8",
+      "controlId": "8.16",
+      "controlTitle": "Monitoring activities",
+      "evidence_used": "We had a BEC attempt yesterday (Sarah Kim nearly sent $18k). No money lost. But we don't have DMARC enforcement on our email domain.",
+      "rationale": "The evidence indicates that there are systems in place for monitoring security incidents, such as email phishing attempts and suspicious emails being reported. However, there is inconsistency in the enforcement of security measures like MFA and a lack of formal incident response procedures. There is mention of a past incident and actions taken, but the response mechanisms are not fully documented or enforced.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:49:10.106Z",
+      "clause": "8",
+      "controlId": "8.17",
+      "controlTitle": "Clock synchronization",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The retrieved evidence does not contain any information regarding clock synchronization or the use of approved time sources for information processing systems. Therefore, it's impossible to assess compliance based on the available documentation.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:49:13.503Z",
+      "clause": "8",
+      "controlId": "8.18",
+      "controlTitle": "Use of privileged utility programs",
+      "evidence_used": "We don't have a formal change management process yet.",
+      "rationale": "The evidence indicates a lack of formal change management practices, with changes being implemented informally and without proper approval, which raises concerns about the control of privileged utility programs. Specifically, the change management approach described does not show tight control or restriction on the use of privileged programs, as evidenced by Craig making changes as needed without a formal process. Additionally, the note about not knowing if the AWS S3 bucket was approved further illustrates a failure to manage privileges properly.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:49:16.689Z",
+      "clause": "8",
+      "controlId": "8.19",
+      "controlTitle": "Installation of software on operational systems",
+      "evidence_used": "I do these as needed. No formal approval.",
+      "rationale": "The evidence indicates that there is no formal change management process for software installations on operational systems. Craig mentions that small changes such as software installations are done as needed without formal approval, which does not align with secure software installation management procedures. Additionally, the IT security policy notes that employees must not install unauthorized software, but there is no evidence of enforcement or monitoring.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:49:21.087Z",
+      "clause": "8",
+      "controlId": "8.20",
+      "controlTitle": "Networks security",
+      "evidence_used": "The keycard system for the server room has been reporting faults since September 2024. The door sometimes doesn't lock after closing.",
+      "rationale": "The organization has established some security measures such as restricted admin access and the requirement for individual login credentials. However, there are significant gaps in security practices, such as the sharing of private keys, incomplete documentation on network device security, and lack of formalized change management processes. The physical security issues, including the faulty keycard system, further contribute to the lack of comprehensive network security management.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:49:30.432Z",
+      "clause": "8",
+      "controlId": "8.21",
+      "controlTitle": "Security of network services",
+      "evidence_used": "Current MFA status: - O365: MFA is enabled as an option. About 40% of staff have it turned on. We sent an email in October 2024 saying everyone should enable it but it's not enforced.",
+      "rationale": "The organization has identified some security measures, such as the multi-factor authentication (MFA) options for certain systems and access request procedures. However, there are inconsistencies in the implementation and monitoring aspects, such as the lack of enforced MFA, outdated IT Security Policy, and the keycard issues in the server room that are not effectively resolved.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:49:36.955Z",
+      "clause": "8",
+      "controlId": "8.22",
+      "controlTitle": "Segregation of networks",
+      "evidence_used": "The IT Security Policy has not been updated to reflect current practices and does not include specific instructions regarding the segregation of networks.",
+      "rationale": "The evidence provided indicates a lack of formal network segregation practices. Notably, the IT Security Policy does not address network segregation, and there are concerns about unmonitored server configurations and unauthorized access methods (e.g., shared private keys), demonstrating a non-compliance with the control requirement.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:49:40.660Z",
+      "clause": "8",
+      "controlId": "8.23",
+      "controlTitle": "Web filtering",
+      "evidence_used": "The staging one has port 22 open for our dev access. Analytics sandbox too I think. Craig: With passwords only? No key pairs? Dev: Uh... I think the original setup used a key pair but Marcus shared the private key with the team in a Teams message.",
+      "rationale": "The evidence indicates a lack of proper web filtering as external websites are accessible without sufficient protection. Notably, there are open ports for development access, a key pair was shared insecurely, and there is no mention of any web filtering solution in place to mitigate exposure to malicious content.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:49:46.104Z",
+      "clause": "8",
+      "controlId": "8.24",
+      "controlTitle": "Use of cryptography",
+      "evidence_used": "Marcus shared the private key with the team in a Teams message.",
+      "rationale": "The evidence clearly shows that cryptographic key management practices are not being followed, particularly with the sharing of private keys via informal channels like Teams messages. Additionally, there is a lack of documented rules for effective cryptography use or key management, as suggested by Craig's remark, 'Actually, do we have one? I'll write one.'",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:49:50.687Z",
+      "clause": "8",
+      "controlId": "8.25",
+      "controlTitle": "Secure development life cycle",
+      "evidence_used": "We don't have a formal change management process yet. Changes to production systems are handled as follows: - Small changes (e.g. software installs, config changes on workstations): I do these as needed. No formal approval.",
+      "rationale": "The evidence indicates that there is no formal secure development life cycle or process in place for managing software and system development. The Change Management notes indicate that changes are made informally without formal approval or documentation. Additionally, there is mention of an audit of vendor system patches that have not been addressed, reflecting a lack of established rules for secure development.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:49:53.968Z",
+      "clause": "8",
+      "controlId": "8.26",
+      "controlTitle": "Application security requirements",
+      "evidence_used": "We don't have a formal change management process yet.",
+      "rationale": "The evidence indicates that there are no formal application security requirements being identified, specified, or approved during the application development or acquisition process. There is no clear process for approving application security measures such as MFA, and Craig has acknowledged the lack of a formal change management process and security testing procedures.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:49:57.116Z",
+      "clause": "8",
+      "controlId": "8.27",
+      "controlTitle": "Secure system architecture and engineering principles",
+      "evidence_used": "We don't have a formal change management process yet.",
+      "rationale": "The security policies do not document the principles for engineering secure systems, indicating a lack of established and formalized secure system architecture practices. Additionally, the organization has not implemented a formal change management process, which is essential for maintaining security during system development activities.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:50:00.665Z",
+      "clause": "8",
+      "controlId": "8.28",
+      "controlTitle": "Secure coding",
+      "evidence_used": "Dev: ...Marcus shared the private key with the team in a Teams message. Craig: Please don't do that.",
+      "rationale": "The evidence reveals significant issues with secure coding practices, particularly regarding the sharing of private keys and lack of a formal change management process. The mention of sharing a private key via a Teams message directly contrasts with secure coding principles and indicates a failure in implementing necessary security measures.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:50:04.348Z",
+      "clause": "8",
+      "controlId": "8.29",
+      "controlTitle": "Security testing in development and acceptance",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided evidence does not contain any references or information related to security testing processes in the development life cycle. There is no mention of security testing requirements or practices that would fulfill control ID 8.29.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:50:09.914Z",
+      "clause": "8",
+      "controlId": "8.30",
+      "controlTitle": "Outsourced development",
+      "evidence_used": "Change Management — Current Approach: 'We don't have a formal change management process yet.'",
+      "rationale": "The evidence provided indicates some level of oversight on system development but lacks a formalized control or documented vendor review process specifically for outsourced development. The change management process is informal, as seen in the 'Current Approach' document, with no formal approvals for larger changes, which could affect outsourced developments.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:50:16.693Z",
+      "clause": "8",
+      "controlId": "8.31",
+      "controlTitle": "Separation of development, test and production environments",
+      "evidence_used": "Craig: 'The staging one has port 22 open for our dev access. Analytics sandbox too I think.'",
+      "rationale": "The evidence provided indicates that there is a lack of formal change management processes and that server room access control has reported faults, which pose significant security risks. Specifically, the control requirement for separation of development, test, and production environments is not met, as the development environments are accessible over the internet and there is no strategy to ensure their isolation.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:50:20.132Z",
+      "clause": "8",
+      "controlId": "8.32",
+      "controlTitle": "Change management",
+      "evidence_used": "We don't have a formal change management process yet.",
+      "rationale": "The evidence shows that Vantage Logistics Group lacks a formal change management process, as documented by Craig Dawson. Small changes are made without formal approval, and bigger changes are communicated informally. Additionally, the change log indicates that changes are made without proper controls or documentation in place.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:50:27.727Z",
+      "clause": "8",
+      "controlId": "8.33",
+      "controlTitle": "Test information",
+      "evidence_used": "This policy sets out the rules for protecting Vantage Logistics Group (VLG) IT systems and data.",
+      "rationale": "The organization has IT security policies that outline acceptable use and data protection practices, indicating a degree of control over test information. However, there are notable gaps, such as the lack of formal change management and assurance on backup testing, which contradicts the full protection and management of test information. Additionally, there are indications of unaddressed vulnerabilities and insufficient employee training on security measures.",
+      "status": "partially_compliant"
+    },
+    {
+      "controlId": "8.34",
+      "controlTitle": "Protection of information systems during audit testing",
+      "clause": "8",
+      "status": "partially_compliant",
+      "rationale": "The evidence indicates that there is an IT Access Request Procedure in place which outlines how to request access to systems, suggesting some level of management agreement for access. However, there is a lack of documented formal audit planning and agreement specifically related to audit tests and assurance activities for operational systems, which is a key aspect of control 8.34.",
+      "evidence_used": "VANTAGE LOGISTICS GROUP IT Access Request Procedure Version: 1.0 outlines how to request system access but lacks mention of planning or agreement specifically for audit tests.",
+      "assessedAt": "2026-05-07T11:50:31.786Z"
+    }
+  ]
+}

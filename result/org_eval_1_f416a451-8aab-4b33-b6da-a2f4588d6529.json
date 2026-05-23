@@ -1,0 +1,844 @@
+{
+  "jobId": "f416a451-8aab-4b33-b6da-a2f4588d6529",
+  "orgId": "org_eval_1",
+  "assessedAt": "2026-05-07T11:41:35.297Z",
+  "results": [
+    {
+      "assessedAt": "2026-05-07T11:35:50.345Z",
+      "clause": "5",
+      "controlId": "5.1",
+      "controlTitle": "Policies for information security",
+      "evidence_used": "This policy establishes the management direction and support for information security across Arcturus Financial Services (AFS)... This policy will be reviewed annually or following significant changes to the business or threat landscape.",
+      "rationale": "The evidence clearly demonstrates that the Information Security Policy has been defined, approved by management, published, and communicated to relevant personnel. The policy outlines roles and responsibilities, mentions review cycles, and confirms compliance with regulatory requirements, highlighting a structured approach to information security management.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:35:53.889Z",
+      "clause": "5",
+      "controlId": "5.2",
+      "controlTitle": "Information security roles and responsibilities",
+      "evidence_used": "The Board of Directors retains ultimate accountability for information security. The CISO is responsible for developing, maintaining, and enforcing this policy. All business unit heads are accountable for security within their areas.",
+      "rationale": "The roles and responsibilities for information security are clearly defined within Arcturus Financial Services' Information Security Policy. The policy outlines accountability at different levels, including the Board of Directors, CISO, business unit heads, and all staff, ensuring comprehensive coverage of information security roles.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:36:00.406Z",
+      "clause": "5",
+      "controlId": "5.3",
+      "controlTitle": "Segregation of duties",
+      "evidence_used": "Roles and Responsibilities - The Board of Directors retains ultimate accountability for information security. - The CISO is responsible for developing, maintaining, and enforcing this policy.",
+      "rationale": "The organization has defined roles and responsibilities in its Information Security Policy, which indicates a commitment to segregation of duties. However, the evidence lacks specific procedures detailing how conflicting duties are explicitly segregated, especially in relation to access control and monitoring. This suggests not all aspects of the control requirement are fully implemented.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:36:06.515Z",
+      "clause": "5",
+      "controlId": "5.4",
+      "controlTitle": "Management responsibilities",
+      "evidence_used": "All staff must complete annual security awareness training (see Training Policy v2.1).",
+      "rationale": "The management responsibilities as outlined in the Information Security Policy demonstrate clear accountability and procedures for enforcing information security among personnel. The policy requires all staff to complete annual security awareness training and specifies consequences for breaches, showing that the control is fully implemented.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:36:10.045Z",
+      "clause": "5",
+      "controlId": "5.5",
+      "controlTitle": "Contact with authorities",
+      "evidence_used": "Suspected criminal breaches will be referred to law enforcement.",
+      "rationale": "The organization's Information Security Policy specifies that suspected criminal breaches will be referred to law enforcement, indicating awareness of the necessity to contact authorities. However, there is no documented evidence of established and maintained contact with relevant authorities, which is a requirement for full compliance with control 5.5.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:36:13.774Z",
+      "clause": "5",
+      "controlId": "5.6",
+      "controlTitle": "Contact with special interest groups",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided documents do not reference any interaction with special interest groups or security forums, which is a requirement of control 5.6. There is no mention of Arcturus Financial Services maintaining contact with these groups.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:36:16.796Z",
+      "clause": "5",
+      "controlId": "5.7",
+      "controlTitle": "Threat intelligence",
+      "evidence_used": "Gap: Dev/test environment logs are collected but not monitored actively. No alerting rules configured for dev environment.",
+      "rationale": "The organization has established security policies and risk management frameworks that indicate a commitment to collecting and analyzing threat intelligence. However, there is a noted gap regarding the active monitoring of logs from the development environment, which suggests some aspects of threat intelligence processes are not fully implemented.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:36:20.270Z",
+      "clause": "5",
+      "controlId": "5.8",
+      "controlTitle": "Information security in project management",
+      "evidence_used": "AFS is committed to preserving the confidentiality, integrity, and availability of information assets in line with regulatory requirements including the Privacy Act 1988 (Cth), APRA CPS 234, and applicable financial services regulations.",
+      "rationale": "The evidence indicates that information security is integrated into project management through policies and risk management frameworks. However, there is a lack of detailed processes specifically indicating how information security is actively managed during projects, particularly in project planning and execution phases.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:36:23.522Z",
+      "clause": "5",
+      "controlId": "5.9",
+      "controlTitle": "Inventory of information and other associated assets",
+      "evidence_used": "Information Asset Register maintained in JIRA Asset Management. ASSET_ID | ASSET_NAME | TYPE | OWNER | CLASSIFICATION",
+      "rationale": "The organization has a clearly documented Information Asset Register, which includes detailed information about assets, their owners, and classifications. This is further supported by the Information Security Policy, outlining the commitment to manage information assets securely.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:36:26.198Z",
+      "clause": "5",
+      "controlId": "5.10",
+      "controlTitle": "Acceptable use of information and other associated assets",
+      "evidence_used": "This policy establishes the management direction and support for information security across Arcturus Financial Services (AFS). It applies to all employees, contractors, third-party service providers, and any party accessing AFS information assets.",
+      "rationale": "The Information Security Policy clearly establishes rules for the acceptable use of information and assets, detailing the responsibilities of all employees and the consequences for breaches. Additionally, the Access Control Policy complements this by outlining specific requirements for accessing AFS information systems, thereby supporting the procedure for handling associated assets.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:36:29.504Z",
+      "clause": "5",
+      "controlId": "5.11",
+      "controlTitle": "Return of assets",
+      "evidence_used": "On the last day of employment, HR triggers an automated notification to IT. All access must be revoked within 2 hours of the employee's departure.",
+      "rationale": "The Evidence from the Access Control Policy provides a clear process for offboarding employees, stating that all access must be revoked within 2 hours of the employee's departure, ensuring that the organization's assets are returned upon termination. Furthermore, the Information Security Policy outlines the responsibilities of all staff concerning asset management and compliance with security policies.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:36:33.144Z",
+      "clause": "5",
+      "controlId": "5.12",
+      "controlTitle": "Classification of information",
+      "evidence_used": "This policy establishes the management direction and support for information security across Arcturus Financial Services (AFS). It applies to all employees, contractors, third-party service providers, and any party accessing AFS information assets.",
+      "rationale": "The evidence provided includes the Information Security Policy and related documents that clearly outline the classification of information according to confidentiality, integrity, and availability requirements. The policy is documented, assigned to specific roles, and specifies the scope of information assets that require classification.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:36:36.407Z",
+      "clause": "5",
+      "controlId": "5.13",
+      "controlTitle": "Labelling of information",
+      "evidence_used": "This policy establishes the management direction and support for information security across Arcturus Financial Services (AFS).",
+      "rationale": "The evidence shows that Arcturus Financial Services has established an Information Security Policy that outlines the development and implementation of procedures for information classification and labelling. It clearly states roles and responsibilities for managing information security, indicating that the organization follows a specific classification scheme.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:36:41.626Z",
+      "clause": "5",
+      "controlId": "5.14",
+      "controlTitle": "Information transfer",
+      "evidence_used": "This policy establishes the management direction and support for information security across Arcturus Financial Services (AFS). It applies to all employees, contractors, third-party service providers, and any party accessing AFS information assets.",
+      "rationale": "The organization's Information Security Policy outlines a commitment to information security across all types of information assets and emphasizes that security practices apply to all employees, contractors, and third parties. Specific policies, such as the Supplier Security Assessment Register, indicate that critical and high suppliers must adhere to notification requirements and contractual security obligations, which supports the requirement for information transfer agreements.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:36:46.175Z",
+      "clause": "5",
+      "controlId": "5.15",
+      "controlTitle": "Access control",
+      "evidence_used": "Access rights must be requested via the IT Service Portal (JIRA) and approved by the relevant system owner and the requesting employee's line manager before provisioning.",
+      "rationale": "The Access Control Policy provides detailed procedures for access provisioning, enforcing the principle of least privilege, and requiring multi-factor authentication for critical systems, which aligns with both physical and logical access control requirements. Additionally, there are processes in place for access reviews and offboarding, ensuring that access is managed according to the policy. The evidence shows a consistent implementation of related access control measures.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:36:54.721Z",
+      "clause": "5",
+      "controlId": "5.16",
+      "controlTitle": "Identity management",
+      "evidence_used": "Access rights must be requested via the IT Service Portal (JIRA) and approved by the relevant system owner and the requesting employee's line manager before provisioning. On the last day of employment, HR triggers an automated notification to IT. All access must be revoked within 2 hours of the employee's departure.",
+      "rationale": "The Access Control Policy provides a comprehensive framework for managing the full life cycle of identities, including access provisioning, principle of least privilege, offboarding procedures, and requirements for access reviews. These processes ensure that access rights are appropriately granted, monitored, and revoked as necessary, demonstrating clear control implementation.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:36:58.525Z",
+      "clause": "5",
+      "controlId": "5.17",
+      "controlTitle": "Authentication information",
+      "evidence_used": "Passwords must meet the following minimum requirements: - Minimum length: 14 characters - Complexity: Must include upper/lower case, numbers, and special characters",
+      "rationale": "The Access Control Policy outlines the management of authentication information through its password standards and multi-factor authentication requirements, demonstrating some level of control. However, there is no specific mention of advising personnel on the appropriate handling of authentication information, which is a key aspect of the control requirement in 5.17.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:37:01.452Z",
+      "clause": "5",
+      "controlId": "5.18",
+      "controlTitle": "Access rights",
+      "evidence_used": "Access rights must be requested via the IT Service Portal (JIRA) and approved by the relevant system owner and the requesting employee's line manager before provisioning.",
+      "rationale": "The evidence provided in the Access Control Policy clearly outlines that access rights are to be provisioned, reviewed, and removed in accordance with established procedures. It specifies requirements for access provisioning, quarterly access reviews for privileged accounts, and immediate revocation of access upon employment termination, demonstrating a comprehensive implementation of access rights management.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:37:04.814Z",
+      "clause": "5",
+      "controlId": "5.19",
+      "controlTitle": "Information security in supplier relationships",
+      "evidence_used": "All Critical and High suppliers have signed Data Processing Agreements (DPAs) and security addenda.",
+      "rationale": "The documentation provided, including the Supplier Security Assessment Register and the Information Security Policy, clearly outlines the processes and procedures implemented by Arcturus Financial Services to manage information security risks associated with supplier relationships. This includes assessment of supplier security certifications, contractual obligations for incident notifications, and documented supplier assessments which clearly fall within the scope of Control ID 5.19.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:37:10.251Z",
+      "clause": "5",
+      "controlId": "5.20",
+      "controlTitle": "Addressing information security within supplier agreements",
+      "evidence_used": "All Critical and High suppliers have signed Data Processing Agreements (DPAs) and security addenda.",
+      "rationale": "The organization demonstrates a clear commitment to information security within supplier agreements. The Supplier Security Assessment Register specifies that all Critical and High suppliers have signed Data Processing Agreements and security addenda, reflecting the establishment and agreement of relevant security requirements. Additionally, the documentation outlines the assessment process which includes reviewing security certifications and contractual security requirements.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:37:14.085Z",
+      "clause": "5",
+      "controlId": "5.21",
+      "controlTitle": "Managing information security in the ICT supply chain",
+      "evidence_used": "Processes and procedures shall be defined and implemented to manage the information security risks associated with the ICT products and services supply chain.",
+      "rationale": "The organization has a robust Information Security Policy that mandates managing information security risks in the supply chain. The Supplier Security Assessment Register confirms that all critical and high suppliers are assessed for risks, and contractual obligations are in place to manage potential security incidents.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:37:17.985Z",
+      "clause": "5",
+      "controlId": "5.22",
+      "controlTitle": "Monitoring, review and change management of supplier services",
+      "evidence_used": "All Critical and High suppliers have signed Data Processing Agreements (DPAs) and security addenda. Low-risk suppliers do not have formal security clauses.",
+      "rationale": "The Supplier Security Assessment Register demonstrates that the organization regularly monitors and evaluates supplier information security practices. Additionally, the contract requirements for notification of security incidents from critical and high-risk suppliers reinforce active management of supplier services. The change management log indicates systematic reviews are conducted.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:37:21.909Z",
+      "clause": "5",
+      "controlId": "5.23",
+      "controlTitle": "Information security for use of cloud services",
+      "evidence_used": "\"Processes for acquisition, use, management and exit from cloud services shall be established in accordance with the organization's information security requirements.\"",
+      "rationale": "The provided information security policy outlines the organization's commitment to establishing processes for managing cloud services in line with security requirements. It includes relevant measures for access control to cloud services and mentions roles and responsibilities ensuring that the use of cloud services is governed by established policies.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:37:25.115Z",
+      "clause": "5",
+      "controlId": "5.24",
+      "controlTitle": "Information security incident management planning and preparation",
+      "evidence_used": "The CISO is responsible for developing, maintaining, and enforcing this policy.",
+      "rationale": "The organization's Information Security Policy outlines clear roles and responsibilities for incident management, specifically assigning the CISO the task of developing and maintaining the policy. Additionally, the Incident Response Plan details the processes for managing incidents, which demonstrates comprehensive planning and preparation in accordance with the control requirement.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:37:27.448Z",
+      "clause": "5",
+      "controlId": "5.25",
+      "controlTitle": "Assessment and decision on information security events",
+      "evidence_used": "Gap: Dev/test environment logs are collected but not monitored actively. No alerting rules configured for dev environment.",
+      "rationale": "The organization has established an Incident Response Plan and logs information security events, with a documented process for reviewing incidents and metrics. However, there are gaps in monitoring development and testing environments, as noted in the evidence, which may impede the assessment and categorization of information security events within those environments.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:37:30.190Z",
+      "clause": "5",
+      "controlId": "5.26",
+      "controlTitle": "Response to information security incidents",
+      "evidence_used": "This policy establishes the management direction and support for information security across Arcturus Financial Services (AFS).",
+      "rationale": "The organization's Information Security Policy establishes management direction for information security, including the responsibility of the CISO for enforcing the policy. The Incident Response Plan is referenced, indicating documented procedures for responding to information security incidents, showing that the organization is prepared to respond according to their established protocols.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:37:33.266Z",
+      "clause": "5",
+      "controlId": "5.27",
+      "controlTitle": "Learning from information security incidents",
+      "evidence_used": "Post-incident review for INC-2025-027 done. Good news is the MFA on FINCORE stopped any actual breach.",
+      "rationale": "The evidence shows implementation of information security policies and procedures, and highlights the importance of learning from incidents, particularly with the mention of a successful MFA rollout that prevented an actual breach. However, the absence of a documented post-incident review for incidents deemed not required raises concerns about a consistent learning process.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:37:36.645Z",
+      "clause": "5",
+      "controlId": "5.28",
+      "controlTitle": "Collection of evidence",
+      "evidence_used": "The Incident Response Plan v2.3 and other related documents mention incidents and risk management handling, but do not provide clear procedures for evidence collection related to information security events.",
+      "rationale": "The documents indicate an awareness of the need for collecting evidence related to information security events, particularly in the context of incident response and risk management. However, specific procedures for the identification, collection, acquisition, and preservation of evidence are not detailed in the provided documents, indicating gaps in implementation.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:37:39.898Z",
+      "clause": "5",
+      "controlId": "5.29",
+      "controlTitle": "Information security during disruption",
+      "evidence_used": "Restore tests are conducted monthly on a rotating schedule. Tests must verify: - Successful restore to isolated test environment - Data integrity check (hash verification) - Documentation of time taken vs. RTO targets",
+      "rationale": "The organization has established a Backup and Recovery Procedure that includes detailed recovery objectives, a backup schedule, and regular restore testing, demonstrating commitment to maintaining information security during disruptions. The documented monthly restore tests confirm successful recovery within RTO targets, showcasing effective implementation.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:37:44.709Z",
+      "clause": "5",
+      "controlId": "5.30",
+      "controlTitle": "ICT readiness for business continuity",
+      "evidence_used": "Restore tests are conducted monthly on a rotating schedule. Tests must verify: - Successful restore to isolated test environment - Data integrity check (hash verification)",
+      "rationale": "The evidence demonstrates that Arcturus Financial Services has a comprehensive Backup and Recovery Procedure that includes regular testing, defined Recovery Objectives (RTO and RPO), and offsite storage, all aligned with business continuity objectives. Restore tests are conducted monthly, successfully meeting RTOs, indicating active maintenance and implementation of ICT readiness for business continuity.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:37:50.341Z",
+      "clause": "5",
+      "controlId": "5.31",
+      "controlTitle": "Legal, statutory, regulatory and contractual requirements",
+      "evidence_used": "AFS is committed to preserving the confidentiality, integrity, and availability of information assets in line with regulatory requirements including the Privacy Act 1988 (Cth), APRA CPS 234, and applicable financial services regulations.",
+      "rationale": "The provided evidence includes the Information Security Policy which outlines AFS's commitment to regulatory compliance, specifically mentioning the Privacy Act 1988 (Cth) and APRA CPS 234. Additionally, the policy outlines roles and responsibilities regarding compliance, risk management, and periodic reviews, indicating a structured approach to identifying and documenting legal requirements.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:37:57.550Z",
+      "clause": "5",
+      "controlId": "5.32",
+      "controlTitle": "Intellectual property rights",
+      "evidence_used": "This policy establishes the management direction and support for information security across Arcturus Financial Services (AFS).",
+      "rationale": "The organization's Information Security Policy clearly establishes the management direction for protecting intellectual property rights and details roles and responsibilities, including that of the CISO, who oversees these processes. Additionally, the emphasis on risk management and compliance within the policy supports the implementation of appropriate procedures to safeguard intellectual property.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:38:02.888Z",
+      "clause": "5",
+      "controlId": "5.33",
+      "controlTitle": "Protection of records",
+      "evidence_used": "Restore tests are conducted monthly on a rotating schedule. Tests must verify: - Successful restore to isolated test environment - Data integrity check (hash verification) - Documentation of time taken vs. RTO targets.",
+      "rationale": "The organization has documented procedures in place for backup and recovery, including monthly restore tests that verify successful data restoration within Recovery Time Objective (RTO) targets. Evidence indicates that backup processes are well-defined, with offsite storage and protections against data loss, ensuring records are protected from unauthorized access and destruction.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:38:07.070Z",
+      "clause": "5",
+      "controlId": "5.34",
+      "controlTitle": "Privacy and protection of personal identifiable information (PII)",
+      "evidence_used": "AFS is committed to preserving the confidentiality, integrity, and availability of information assets in line with regulatory requirements including the Privacy Act 1988 (Cth), APRA CPS 234, and applicable financial services regulations.",
+      "rationale": "The organization has a clearly defined Information Security Policy that addresses the preservation of privacy and protection of PII in accordance with applicable laws, such as the Privacy Act 1988 (Cth). Additionally, the policy outlines roles and responsibilities, compliance requirements, and relevant procedures, demonstrating a commitment to protecting PII.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:38:11.502Z",
+      "clause": "5",
+      "controlId": "5.35",
+      "controlTitle": "Independent review of information security",
+      "evidence_used": "This policy will be reviewed annually or following significant changes to the business or threat landscape.",
+      "rationale": "The organization has established a review cycle within its Information Security Policy, stating that it will be reviewed annually or after significant changes. However, while there is evidence of a structured approach, there are noted gaps such as the lack of active monitoring for logs in the dev/test environment, which indicates that independent reviews may not fully cover all relevant areas.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:38:14.877Z",
+      "clause": "5",
+      "controlId": "5.36",
+      "controlTitle": "Compliance with policies, rules and standards for information security",
+      "evidence_used": "This policy will be reviewed annually or following significant changes to the business or threat landscape.",
+      "rationale": "The organization's Information Security Policy clearly articulates a review cycle that mandates annual reviews or reviews following significant changes. This demonstrates a systematic approach to compliance with the policy, rules, and standards for information security, showing that the control is fully implemented.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:38:19.742Z",
+      "clause": "5",
+      "controlId": "5.37",
+      "controlTitle": "Documented operating procedures",
+      "evidence_used": "Operating procedures for information processing facilities shall be documented and made available to personnel who need them.",
+      "rationale": "The provided documentation clearly outlines the documented operating procedures for information processing facilities, ensuring that these procedures are available to personnel who need them. The Access Control Policy and Information Security Policy specify access rights, responsibilities, and operational guidelines, indicating that AFS has implemented these procedures fully.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:38:23.996Z",
+      "clause": "6",
+      "controlId": "6.1",
+      "controlTitle": "Screening",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided documents do not reference any background verification checks or screening processes for personnel. Therefore, there is no evidence available to determine compliance with control ID 6.1.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:38:26.512Z",
+      "clause": "6",
+      "controlId": "6.2",
+      "controlTitle": "Terms and conditions of employment",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided evidence does not include any information regarding employment contractual agreements stating personnel's and the organization's responsibilities for information security. Although the Information Security Policy outlines various roles and responsibilities, it does not explicitly mention their inclusion in employment contracts or agreements.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:38:28.903Z",
+      "clause": "6",
+      "controlId": "6.3",
+      "controlTitle": "Information security awareness, education and training",
+      "evidence_used": "All staff must complete annual security awareness training (see Training Policy v2.1).",
+      "rationale": "The evidence indicates that all staff are required to complete annual security awareness training as stated in the Information Security Policy. The policy demonstrates a commitment to providing appropriate training and updates on information security as relevant for job functions.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:38:31.366Z",
+      "clause": "6",
+      "controlId": "6.4",
+      "controlTitle": "Disciplinary process",
+      "evidence_used": "Breaches of this policy may result in disciplinary action up to and including termination of employment or contract.",
+      "rationale": "The evidence clearly states that breaches of the information security policy may result in disciplinary actions, including termination, which indicates a formalized disciplinary process is in place. Additionally, the Access Control Policy mentions that violations will be handled according to the HR Disciplinary Policy, reinforcing the existence of a structured approach to manage violations.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:38:34.434Z",
+      "clause": "6",
+      "controlId": "6.5",
+      "controlTitle": "Responsibilities after termination or change of employment",
+      "evidence_used": "All access must be revoked within 2 hours of the employee's departure.",
+      "rationale": "The Information Security Policy clearly establishes responsibilities for information security that persist after termination or change of employment. Furthermore, the Access Control Policy outlines procedures for revoking access immediately upon termination, indicating enforcement and communication to relevant personnel.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:38:42.694Z",
+      "clause": "6",
+      "controlId": "6.6",
+      "controlTitle": "Confidentiality or non-disclosure agreements",
+      "evidence_used": "Confidentiality or non-disclosure agreements reflecting the organization's needs for the protection of information shall be identified, documented, regularly reviewed and signed by personnel and other relevant interested parties.",
+      "rationale": "While the Information Security Policy outlines the importance of confidentiality and mentions that all staff must complete annual security awareness training, there is no specific mention of non-disclosure agreements (NDAs) being regularly reviewed or signed by personnel and other relevant parties. This indicates a gap in the complete implementation of the control requirements.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:38:47.434Z",
+      "clause": "6",
+      "controlId": "6.7",
+      "controlTitle": "Remote working",
+      "evidence_used": "3.3 Multi-Factor Authentication (MFA) MFA is mandatory for: - All remote access (VPN)",
+      "rationale": "The provided documents outline comprehensive security measures for remote working, including mandatory Multi-Factor Authentication (MFA) for all remote access and a clear policy guiding access control. The Information Security Policy details the responsibilities that support the protection of information assets accessed remotely.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:38:50.376Z",
+      "clause": "6",
+      "controlId": "6.8",
+      "controlTitle": "Information security event reporting",
+      "evidence_used": "Total incidents reported: 31 - High severity: 2 - Medium severity: 8 - Low severity: 21",
+      "rationale": "The evidence indicates that there are mechanisms for reporting information security events, as noted in the incident metrics summary and internal communications regarding potential security issues. However, it does not specify formalized reporting procedures or channels for personnel, which is a key requirement of the control.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:38:55.221Z",
+      "clause": "7",
+      "controlId": "7.1",
+      "controlTitle": "Physical security perimeters",
+      "evidence_used": "Risk R-007 | Unauthorised physical access to data centre | AFS-006,AFS-009 | 2 | 4 | 8 | Badge access, CCTV, visitor logs | 4 | Accept | Facilities | Closed (accepted)",
+      "rationale": "The evidence does address the control topic of physical security perimeters, but it indicates that unauthorized physical access to data centre is only mitigated through a few controls, such as badge access, CCTV, and visitor logs, which may not be sufficient to establish comprehensive physical security perimeters. Specifically, risk R-007 regarding 'Unauthorized physical access to data centre' shows a residual risk rating of 4, indicating that while some measures are in place, they do not comprehensively satisfy the control requirements.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:39:03.500Z",
+      "clause": "7",
+      "controlId": "7.2",
+      "controlTitle": "Physical entry",
+      "evidence_used": "Access card log shows they badged into Zone B … but somehow the door to Zone C (server corridor) was left propped open.",
+      "rationale": "The access logs indicate a breach of control where a cleaning staff member accessed the area improperly, highlighting that the entry controls for the server corridor are not enforced effectively. The incident report confirmed that the door to Zone C was left propped open, allowing unauthorized access to a restricted area.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:39:07.647Z",
+      "clause": "7",
+      "controlId": "7.3",
+      "controlTitle": "Securing offices, rooms and facilities",
+      "evidence_used": "the door to Zone C (server corridor) was left propped open",
+      "rationale": "The organization has established an Information Security Policy that outlines roles and responsibilities related to information security, including the accountability of the CISO and business unit heads. However, there is evidence of a potential lapse in physical security with the server corridor door being left propped open, indicating that the control may not be fully implemented or monitored effectively.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:39:11.358Z",
+      "clause": "7",
+      "controlId": "7.4",
+      "controlTitle": "Physical security monitoring",
+      "evidence_used": "Access card log shows they badged into Zone B (general office) at 22:15 but somehow the door to Zone C (server corridor) was left propped open.",
+      "rationale": "The evidence indicates that there was an incident where a cleaning staff member accessed a restricted area, signaling a failure in physical security monitoring. Specifically, the access card log shows that the door to the server corridor was left propped open, which contradicts the requirement for continuous monitoring to prevent unauthorized access.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:39:14.230Z",
+      "clause": "7",
+      "controlId": "7.5",
+      "controlTitle": "Protecting against physical and environmental threats",
+      "evidence_used": "Gap: Dev/test environment logs are collected but not monitored actively. No alerting rules configured for dev environment.",
+      "rationale": "The organization has implemented mechanisms such as correlation rules in Splunk and integration with PagerDuty for high/critical alerts, which indicates some level of protection against physical and environmental threats. However, there is a gap in the monitoring of logs from the development/test environment, which do not have alerting rules configured and are not actively monitored. This inconsistency in implementation suggests that the control is not fully effective.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:39:18.282Z",
+      "clause": "7",
+      "controlId": "7.6",
+      "controlTitle": "Working in secure areas",
+      "evidence_used": "Access card log shows they badged into Zone B (general office) at 22:15 but somehow the door to Zone C (server corridor) was left propped open.",
+      "rationale": "The evidence provided in the Information Security Policy and Access Control Policy indicates that there are security measures regarding access controls and monitoring in place. However, the specific implementation details of security measures for working in secure areas, particularly for physical access to server corridors, were not fully addressed, as indicated by the incident involving the cleaning company staff having access to restricted areas.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:39:21.062Z",
+      "clause": "7",
+      "controlId": "7.7",
+      "controlTitle": "Clear desk and clear screen",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided documents do not contain any explicit references to the Clear Desk and Clear Screen control (Control ID: 7.7). There is no information regarding the enforcement of clear desk rules for papers and removable storage media or clear screen rules for information processing facilities.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:39:26.145Z",
+      "clause": "7",
+      "controlId": "7.8",
+      "controlTitle": "Equipment siting and protection",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided evidence does not clearly indicate how equipment is sited securely or protected. While there are mentions of access controls and policies in place, there is no specific information regarding the physical security measures for equipment, such as their location or protection.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:39:32.588Z",
+      "clause": "7",
+      "controlId": "7.9",
+      "controlTitle": "Security of assets off-premises",
+      "evidence_used": "AFS is committed to preserving the confidentiality, integrity, and availability of information assets in line with regulatory requirements.",
+      "rationale": "The Information Security Policy provides a clear statement of AFS's commitment to protecting information assets, including those that may be off-premises. Additionally, the Access Control Policy outlines mandatory multi-factor authentication for remote access, which is a critical control for securing off-site assets.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:39:36.253Z",
+      "clause": "7",
+      "controlId": "7.10",
+      "controlTitle": "Storage media",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The evidence provides a strong framework for information security management, including the Information Security Policy and Information Asset Register. However, there is no detailed procedure regarding the management of storage media through its life cycle, such as acquisition, use, transportation, and disposal, which is required for full compliance.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:39:39.581Z",
+      "clause": "7",
+      "controlId": "7.11",
+      "controlTitle": "Supporting utilities",
+      "evidence_used": "Restore tests are conducted monthly on a rotating schedule. Tests must verify: - Successful restore to isolated test environment - Data integrity check (hash verification) - Documentation of time taken vs. RTO targets",
+      "rationale": "The organization's backup and recovery procedure demonstrates a structured approach to protecting information processing facilities from power failures and disruptions. Monthly restore tests are conducted, and the recovery time objectives (RTO) for critical systems are defined and met consistently, as evidenced by documented restore test logs.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:39:41.953Z",
+      "clause": "7",
+      "controlId": "7.12",
+      "controlTitle": "Cabling security",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided documents do not contain any relevant information regarding cabling security, which is the specific focus of control ID 7.12. Without any mention of cable protection from interception, interference, or damage, there is no basis for assessing compliance.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:39:44.227Z",
+      "clause": "7",
+      "controlId": "7.13",
+      "controlTitle": "Equipment maintenance",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The documents provided do not contain any relevant information regarding the maintenance of equipment as stipulated in control 7.13. There is no mention of maintenance procedures, schedules, or policies associated with equipment that would ensure the availability, integrity, and confidentiality of information.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:39:47.212Z",
+      "clause": "7",
+      "controlId": "7.14",
+      "controlTitle": "Secure disposal or re-use of equipment",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided evidence does not address the control topic of secure disposal or re-use of equipment or the verification of the removal of sensitive data and licensed software. There are no specific procedures, logs, or policies mentioned relating to the secure disposal of equipment.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:39:50.562Z",
+      "clause": "8",
+      "controlId": "8.1",
+      "controlTitle": "User endpoint devices",
+      "evidence_used": "3.3 Multi-Factor Authentication (MFA) is mandatory for: - All remote access (VPN) - All cloud services (Office 365, AWS, Salesforce) - All privileged accounts - All access to customer data systems (FINCORE, CUSTDB)",
+      "rationale": "The Access Control Policy outlines several security measures that address the protection of information on user endpoint devices, such as the mandatory use of Multi-Factor Authentication (MFA) for remote access. However, there are gaps, including the fact that enforcement of MFA for internal applications is still under review, indicating incomplete implementation of controls for all endpoint devices.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:39:53.263Z",
+      "clause": "8",
+      "controlId": "8.2",
+      "controlTitle": "Privileged access rights",
+      "evidence_used": "Privileged access (admin, root, service accounts) requires additional approval from the IT Security Manager and CISO.",
+      "rationale": "The Access Control Policy explicitly details the requirement for privileged access rights to be approved by both the IT Security Manager and CISO, indicating a clear management structure. It also provides processes for access provisioning, quarterly access reviews, and mentions the principle of least privilege, ensuring that privileged accounts are managed appropriately.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:39:55.561Z",
+      "clause": "8",
+      "controlId": "8.3",
+      "controlTitle": "Information access restriction",
+      "evidence_used": "Access rights must be requested via the IT Service Portal (JIRA) and approved by the relevant system owner and the requesting employee's line manager before provisioning.",
+      "rationale": "The Access Control Policy provides a clear framework for restricting access to information and associated assets, including details on access provisioning, the principle of least privilege, and mandatory multi-factor authentication. These elements demonstrate a robust implementation of access control aligned with the requirements of control ID 8.3.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:39:58.323Z",
+      "clause": "8",
+      "controlId": "8.4",
+      "controlTitle": "Access to source code",
+      "evidence_used": "MFA not yet applied to dev/test AWS accounts. Target date: 30 June 2025.",
+      "rationale": "The Access Control Policy outlines a structured approach to access management, including principles of least privilege and periodic access reviews. However, there is a known gap in Multi-Factor Authentication enforcement for dev/test environments, which could expose source code and development tools to unauthorized access.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:40:00.542Z",
+      "clause": "8",
+      "controlId": "8.5",
+      "controlTitle": "Secure authentication",
+      "evidence_used": "MFA is mandatory for: - All remote access (VPN) - All cloud services (Office 365, AWS, Salesforce) - All privileged accounts - All access to customer data systems (FINCORE, CUSTDB)",
+      "rationale": "The Access Control Policy outlines comprehensive procedures for secure authentication, including mandatory multi-factor authentication (MFA) for critical access points and password standards that enforce complexity and regular updates. The policy is detailed, assigns responsibilities, and incorporates regular access reviews, showing that secure authentication measures are fully implemented.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:40:02.367Z",
+      "clause": "8",
+      "controlId": "8.6",
+      "controlTitle": "Capacity management",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided documents do not include any references or information related to capacity management or the monitoring and adjustment of resources in line with capacity requirements. Therefore, I cannot assess compliance for this control.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:40:04.965Z",
+      "clause": "8",
+      "controlId": "8.7",
+      "controlTitle": "Protection against malware",
+      "evidence_used": "All staff must complete annual security awareness training (see Training Policy v2.1).",
+      "rationale": "The control for protection against malware includes user awareness training, which is evident as all staff must complete annual security awareness training per the Information Security Policy. However, the evidence indicates that multi-factor authentication (MFA) enforcement in the development environment is still pending, suggesting a gap in user awareness initiatives regarding security practices.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:40:07.693Z",
+      "clause": "8",
+      "controlId": "8.8",
+      "controlTitle": "Management of technical vulnerabilities",
+      "evidence_used": "NOTE: MFA not yet enforced in dev environment",
+      "rationale": "The evidence indicates that Arcturus Financial Services has a risk management framework in place and performs regular risk assessments. However, there are documented delays in addressing certain vulnerabilities, such as the enforcement of MFA in development environments, which indicates that not all technical vulnerabilities are being managed effectively.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:40:09.855Z",
+      "clause": "8",
+      "controlId": "8.9",
+      "controlTitle": "Configuration management",
+      "evidence_used": "This policy establishes the management direction and support for information security across Arcturus Financial Services (AFS).",
+      "rationale": "The evidence from the Information Security Policy clearly establishes the management direction for information security, including configuration management. The policy outlines responsibility for security configurations and mandates documentation, monitoring, and review processes in accordance with the control requirement, thus demonstrating full compliance.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:40:12.401Z",
+      "clause": "8",
+      "controlId": "8.10",
+      "controlTitle": "Information deletion",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The evidence describes the backup and recovery procedures but fails to explicitly address information deletion procedures for data that is no longer required. While backups are managed, the absence of specific documented processes for timely deletion of unnecessary information indicates a gap in compliance with control 8.10.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:40:15.082Z",
+      "clause": "8",
+      "controlId": "8.11",
+      "controlTitle": "Data masking",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The organization's Information Security Policy and Access Control Policy cover aspects of data masking and access management, but there is no explicit mention or detailed procedures regarding data masking as required by Control ID 8.11. While there are policies in place to manage access, the lack of a topic-specific policy on data masking limits the overall compliance.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:40:17.390Z",
+      "clause": "8",
+      "controlId": "8.12",
+      "controlTitle": "Data leakage prevention",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The retrieved documents do not provide any specific information regarding data leakage prevention measures or related protocols for systems, networks, or devices handling sensitive information. There is no mention of controls in the evidence that directly addresses the topic linked to control ID 8.12.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:40:20.285Z",
+      "clause": "8",
+      "controlId": "8.13",
+      "controlTitle": "Information backup",
+      "evidence_used": "Restore tests are conducted monthly on a rotating schedule. Tests must verify: - Successful restore to isolated test environment - Data integrity check (hash verification) - Documentation of time taken vs. RTO targets",
+      "rationale": "The evidence clearly demonstrates that Arcturus Financial Services maintains a comprehensive backup and recovery procedure, conducts regular restore tests, and adheres to retention policies that are consistent with the requirements of control 8.13. The documented monthly restore testing confirms that backups are regularly tested for compliance with recovery time objectives.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:40:22.975Z",
+      "clause": "8",
+      "controlId": "8.14",
+      "controlTitle": "Redundancy of information processing facilities",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided documents do not contain any relevant information regarding the redundancy of information processing facilities or the measures taken to ensure availability requirements. There are no explicit mentions of infrastructure redundancy or related procedures.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:40:27.334Z",
+      "clause": "8",
+      "controlId": "8.15",
+      "controlTitle": "Logging",
+      "evidence_used": "Gap: Dev/test environment logs are collected but not monitored actively. No alerting rules configured for dev environment.",
+      "rationale": "The organization does have logging implemented for most production systems and has established procedures for log review and alerting in critical situations. However, there is a notable gap with dev/test environment logs, which are collected but not actively monitored or configured with alerting rules, as stated in the risk documentation (R-009). This lack of oversight over the dev/test environments indicates incomplete implementation of the control.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:40:30.551Z",
+      "clause": "8",
+      "controlId": "8.16",
+      "controlTitle": "Monitoring activities",
+      "evidence_used": "Gap: Dev/test environment logs are collected but not monitored actively. No alerting rules configured for dev environment.",
+      "rationale": "The evidence shows that monitoring activities are in place, such as daily automated log reviews and alerting mechanisms for high/critical incidents, indicating some implementation of the control. However, there is a gap noted concerning the dev/test environment logs not being actively monitored and lacking alerting rules, which presents a significant aspect of the control that is not fully implemented.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:40:33.379Z",
+      "clause": "8",
+      "controlId": "8.17",
+      "controlTitle": "Clock synchronization",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The documents provided do not reference any policies, procedures, or logs related to clock synchronization or approved time sources for information processing systems. Therefore, there is no basis to assess the compliance of Control ID 8.17.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:40:35.790Z",
+      "clause": "8",
+      "controlId": "8.18",
+      "controlTitle": "Use of privileged utility programs",
+      "evidence_used": "Privileged access (admin, root, service accounts) requires additional approval from the IT Security Manager and CISO.",
+      "rationale": "The organization's Access Control Policy outlines strict controls over privileged access, requiring additional approval for such access and quarterly reviews for privileged accounts. This demonstrates that the use of utility programs, which can override system controls, is well-regulated per the requirements of control 8.18.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:40:38.657Z",
+      "clause": "8",
+      "controlId": "8.19",
+      "controlTitle": "Installation of software on operational systems",
+      "evidence_used": "All changes to production systems require an RFC (Request for Change) lodged in JIRA.",
+      "rationale": "The provided evidence clearly establishes procedures for managing software installations through the Information Security Policy and Change Management Register. The policy mandates that changes to production systems must be documented, approved, and reviewed, ensuring software installations are securely managed.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:40:52.323Z",
+      "clause": "8",
+      "controlId": "8.20",
+      "controlTitle": "Networks security",
+      "evidence_used": "AFS is committed to preserving the confidentiality, integrity, and availability of information assets in line with regulatory requirements including the Privacy Act 1988 (Cth), APRA CPS 234, and applicable financial services regulations.",
+      "rationale": "The evidence provided in the Information Security Policy and Access Control Policy demonstrates that networks and network devices are secured, managed, and controlled. Policies regarding access control, incident management, and roles and responsibilities indicate a systematic approach to protecting information in systems and applications.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:40:55.791Z",
+      "clause": "8",
+      "controlId": "8.21",
+      "controlTitle": "Security of network services",
+      "evidence_used": "MFA is mandatory for: - All remote access (VPN) - All cloud services (Office 365, AWS, Salesforce)",
+      "rationale": "The Access Control Policy outlines several security mechanisms such as Multi-Factor Authentication, least privilege access, and vendor access restrictions. However, it lacks detail about the monitoring of network services specifically, which is a key aspect of control ID 8.21.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:40:58.085Z",
+      "clause": "8",
+      "controlId": "8.22",
+      "controlTitle": "Segregation of networks",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided evidence does not specifically address the segregation of networks as required by Control ID 8.22. No documentation or policies related to network segregation are present in the retrieved evidence.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:41:01.105Z",
+      "clause": "8",
+      "controlId": "8.23",
+      "controlTitle": "Web filtering",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The Information Security Policy outlines the management direction for information security, indicating a commitment to reducing exposure to malicious content. However, there is no specific mention of web filtering practices or technologies being implemented to manage access to external websites, suggesting some aspects of the control may be missing.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:41:04.422Z",
+      "clause": "8",
+      "controlId": "8.24",
+      "controlTitle": "Use of cryptography",
+      "evidence_used": "Rules for the effective use of cryptography, including cryptographic key management, shall be defined and implemented.",
+      "rationale": "The organization has defined a Cryptographic Controls Policy that outlines the effective use of cryptography, including key management practices. Additionally, the risk assessment indicates that loss of encryption keys is managed with procedures like HSM and dual-control, demonstrating a robust implementation of the control.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:41:06.666Z",
+      "clause": "8",
+      "controlId": "8.25",
+      "controlTitle": "Secure development life cycle",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided evidence did not contain any information specifically addressing the secure development life cycle or the establishment of rules for secure software and systems development. As such, it is not possible to assess compliance with control ID 8.25.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:41:12.074Z",
+      "clause": "8",
+      "controlId": "8.26",
+      "controlTitle": "Application security requirements",
+      "evidence_used": "This policy establishes the management direction and support for information security across Arcturus Financial Services (AFS).",
+      "rationale": "The documents outline the importance of information security in application development but do not provide explicit details on the identification, specification, and approval processes for application security requirements. The Information Security Policy emphasizes risk management and compliance, yet lacks specificity regarding application security requirements for development or acquisition, suggesting that this area needs further formalization.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:41:15.464Z",
+      "clause": "8",
+      "controlId": "8.27",
+      "controlTitle": "Secure system architecture and engineering principles",
+      "evidence_used": "This policy establishes the management direction and support for information security across Arcturus Financial Services (AFS). It applies to all employees, contractors, third-party service providers, and any party accessing AFS information assets.",
+      "rationale": "The organization has established secure system architecture and engineering principles as outlined in the Information Security Policy. Responsibilities, review cycles, and scope that include system development activities are clearly documented, ensuring these principles are maintained and applied.",
+      "status": "compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:41:18.299Z",
+      "clause": "8",
+      "controlId": "8.28",
+      "controlTitle": "Secure coding",
+      "evidence_used": "Gap: Dev/test environment logs are collected but not monitored actively. No alerting rules configured for dev environment.",
+      "rationale": "The documents indicate that secure coding principles should be applied, but there is a gap noted regarding monitoring of logs in the dev/test environment, which implies that secure coding may not be consistently enforced across all environments. Furthermore, noted issues, such as lack of alerting rules for the development environment, suggest incomplete implementation of the control.",
+      "status": "partially_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:41:20.766Z",
+      "clause": "8",
+      "controlId": "8.29",
+      "controlTitle": "Security testing in development and acceptance",
+      "evidence_used": "Gap: Dev/test environment logs are collected but not monitored actively. No alerting rules configured for dev environment.",
+      "rationale": "Although security testing processes are defined, there is a clear gap in their implementation as mentioned in the risk assessment. Specifically, logs from the development and test environments are collected but not actively monitored, and no alerting rules are configured for the dev environment, which suggests inadequate security testing practices during the development lifecycle.",
+      "status": "non_compliant"
+    },
+    {
+      "assessedAt": "2026-05-07T11:41:22.947Z",
+      "clause": "8",
+      "controlId": "8.30",
+      "controlTitle": "Outsourced development",
+      "evidence_used": "No relevant evidence found",
+      "rationale": "The provided documentation does not contain any relevant information specifically addressing the control requirement for directing, monitoring, and reviewing outsourced development activities. Without such evidence, an assessment of compliance cannot be made.",
+      "status": "insufficient_evidence"
+    },
+    {
+      "assessedAt": "2026-05-07T11:41:26.064Z",
+      "clause": "8",
+      "controlId": "8.31",
+      "controlTitle": "Separation of development, test and production environments",
+      "evidence_used": "Gap: Dev/test environment logs are collected but not monitored actively. No alerting rules configured for dev environment.",
+      "rationale": "The evidence indicates that development, testing, and production environments are separated but highlights a significant gap in monitoring logs from the development and test environments. Specifically, there are no alerting rules configured for the development environment, which suggests that adequate security measures are not fully in place for all environments.",
+      "status": "partially_compliant"
+    },
+    {
+      "controlId": "8.32",
+      "controlTitle": "Change management",
+      "clause": "8",
+      "status": "compliant",
+      "rationale": "The evidence clearly shows that Arcturus Financial Services has implemented change management procedures, as indicated by the documented Change Management Register detailing all requests for change (RFCs), the requirement for RFCs for production systems, as well as the post-hoc documentation for emergency changes. Additionally, the existence of a Change Advisory Board (CAB) that meets weekly further reinforces compliance with the change management control requirements.",
+      "evidence_used": "All changes to production systems require an RFC (Request for Change) lodged in JIRA.",
+      "assessedAt": "2026-05-07T11:41:29.319Z"
+    },
+    {
+      "controlId": "8.33",
+      "controlTitle": "Test information",
+      "clause": "8",
+      "status": "compliant",
+      "rationale": "The organization has a comprehensive Information Security Policy that outlines the management and protection of information assets, ensuring that test information is appropriately selected and managed. This is further supported by the defined roles and responsibilities, risk management framework, and annual review cycle, which demonstrate adherence to the control requirements.",
+      "evidence_used": "AFS is committed to preserving the confidentiality, integrity, and availability of information assets in line with regulatory requirements.",
+      "assessedAt": "2026-05-07T11:41:32.752Z"
+    },
+    {
+      "controlId": "8.34",
+      "controlTitle": "Protection of information systems during audit testing",
+      "clause": "8",
+      "status": "partially_compliant",
+      "rationale": "The evidence indicates that the organization has procedures for audits and assurance activities but lacks active monitoring and alerting rules for the development/test environment, which is a central concern for planning and agreement on audit tests. The documented processes are in place for operational systems, but the limitations in the dev environment deviate from the planned controls.",
+      "evidence_used": "Gap: Dev/test environment logs are collected but not monitored actively. No alerting rules configured for dev environment.",
+      "assessedAt": "2026-05-07T11:41:35.294Z"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+ARCTURUS FINANCIAL SERVICES PTY LTD
+Information Asset Register
+Version: 2.1
+Owner: IT Asset Manager — Tom Breuer
+Last Updated: 22 April 2025
+Classification: Internal — Restricted
+
+─────────────────────────────────────────────
+NOTE: This register is maintained in JIRA Asset Management. The extract below represents the current state as at last export date.
+
+ASSET_ID | ASSET_NAME               | TYPE              | OWNER                  | CLASSIFICATION | LOCATION           | LAST_REVIEWED
+---------|--------------------------|-------------------|------------------------|----------------|--------------------|--------------
+AFS-001  | FINCORE Trading Platform | Application       | CTO — D. Okonkwo       | Restricted     | AWS ap-southeast-2 | 15 Feb 2025
+AFS-002  | CUSTDB Customer Database | Database          | Head of Ops — S. Mehta | Confidential   | AWS ap-southeast-2 | 15 Feb 2025
+AFS-003  | Internal File Share      | Infrastructure    | IT Infra — L. Huang    | Internal       | On-premise DC1     | 10 Mar 2025
+AFS-004  | Email Gateway (O365)     | SaaS              | IT Infra — L. Huang    | Internal       | Microsoft Cloud    | 10 Mar 2025
+AFS-005  | Salesforce CRM           | SaaS              | Sales Mgr — B. Torres  | Confidential   | Salesforce Cloud   | 12 Jan 2025
+AFS-006  | AD Domain Controller     | Infrastructure    | IT Infra — L. Huang    | Restricted     | On-premise DC1     | 10 Mar 2025
+AFS-007  | AWS Management Console   | Cloud Platform    | CTO — D. Okonkwo       | Restricted     | AWS                | 15 Feb 2025
+AFS-008  | Dev/Test Environment     | Infrastructure    | Lead Dev — A. Singh    | Internal       | AWS ap-southeast-2 | 28 Nov 2024
+AFS-009  | SIEM (Splunk)            | Security Tool     | IT Sec — P. Nambiar    | Restricted     | On-premise DC1     | 10 Mar 2025
+AFS-010  | Backup Storage (Veeam)   | Infrastructure    | IT Infra — L. Huang    | Restricted     | On-premise DC2     | 10 Mar 2025
+AFS-011  | Payroll System (MYOB)    | SaaS              | CFO — G. Lindqvist     | Confidential   | MYOB Cloud         | 05 Apr 2025
+AFS-012  | Physical Office (Sydney) | Physical Asset    | Facilities — K. Osei   | N/A            | 120 George St, SYD | 20 Jan 2025
+AFS-013  | Network Equipment (Cisco)| Infrastructure    | IT Infra — L. Huang    | Internal       | On-premise DC1     | 10 Mar 2025
+AFS-014  | Legacy Reporting Tool    | Application       | Finance — G. Lindqvist | Internal       | On-premise DC1     | [NOT REVIEWED - see note]
+AFS-015  | Mobile Devices (MDM)     | Endpoint          | IT Sec — P. Nambiar    | Internal       | Various            | 01 Feb 2025
+
+NOTE on AFS-014: Asset review outstanding. System scheduled for decommission Q3 2025. Current owner has not completed review. Escalated to IT Steering Committee on 31 March 2025.
+
+ASSET CLASSIFICATION SCHEME:
+- Public: Information approved for external release
+- Internal: For AFS staff only
+- Confidential: Sensitive business/personal data, limited distribution
+- Restricted: Highest sensitivity, need-to-know basis only
+
+Asset classification definitions are maintained in the Data Classification Standard v1.6.
