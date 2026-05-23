@@ -42,15 +42,15 @@ export default function AboutPage() {
                   link: "https://www.yikping.com",
                 },
                 {
-                  name: "Name 2",
-                  link: "https://github.com/username",
+                  name: "Sri Aditya Nulu",
+                  link: "https://www.linkedin.com/in/sri-aditya-nulu-3467b2226",
                 },
                 {
-                  name: "Name 3",
-                  link: "https://portfolio.com",
+                  name: "Kasra",
+                  link: "https://www.linkedin.com/in/kasra-janesar-253630376/",
                 },
                 {
-                  name: "Name 4",
+                  name: "Yash",
                   link: "https://linkedin.com",
                 },
               ].map((member) => (

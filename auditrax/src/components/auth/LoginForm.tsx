@@ -142,9 +142,6 @@ export function LoginForm({ onSubmit, onGoogleAuth, notice }: LoginFormProps) {
               Remember me
             </label>
 
-            <Link href="/forgot-password" className="text-base font-medium text-[#67E8F9] hover:text-[#A5F3FC]">
-              Forgot password?
-            </Link>
           </div>
         </fieldset>
 
