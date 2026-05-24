@@ -1,3 +1,120 @@
+# Auditrax — Teaching Team Test Guide
+
+Visit the Auditrax platform here: </br>
+[Auditrax Platform](https://auditrax.vercel.app/?utm_source=chatgpt.com)
+
+
+
+## Test Account Credentials
+
+Use the following administrator account to access the platform:
+
+* **Email:** `admin@gmail.com`
+* **Password:** `admin123`
+
+---
+
+## Getting Started
+
+### 1. Sign In
+
+Log in to the Auditrax platform using the credentials provided above.
+
+### 2. Complete Onboarding
+
+Follow the onboarding workflow to set up the platform:
+
+* Create a new organisation
+* Fill in the required organisation details
+* Complete the initial setup process
+
+---
+
+## Upload Evidence Documents
+
+### 3. Navigate to Evidence Hub
+
+After onboarding is complete:
+
+1. Open the **Evidence Hub**
+2. Upload the provided document set prepared for testing
+3. Wait for all files to finish:
+
+   * Processing
+   * Chunking
+   * Indexing
+
+> **Important:** Do not start the audit until all uploaded documents have completed indexing successfully. 
+
+---
+
+## Run an Audit
+
+### 4. Start Audit
+
+Once all evidence documents are indexed:
+
+1. Return to the **Dashboard**
+2. Click **Start Audit**
+3. Wait for the audit process to complete
+
+The audit engine will analyse uploaded evidence against ISO 27001 controls and generate assessment results automatically.
+
+---
+
+## View Assessment Results
+
+### 5. Inspect ISO 27001 Assessments
+
+After the audit completes:
+
+1. Navigate to the **Assessments** tab
+2. View generated ISO 27001 control assessments
+3. Click **View** on any control to inspect:
+
+   * Assessment reasoning
+   * Supporting evidence
+   * Compliance gaps
+   * Generated recommendations
+
+---
+
+## Additional Features Available for Testing
+
+The following platform functionality is also available for exploration:
+
+* **Organisation Management**
+
+  * Update organisation details
+  * Manage organisation settings
+
+* **User Settings**
+
+  * Update account preferences
+  * Manage profile settings
+
+* **Evidence Hub**
+
+  * Upload and manage evidence files
+  * Review indexed documents
+
+* **Audit Dashboard**
+
+  * Monitor audit progress
+  * Review audit summaries and compliance status
+
+---
+
+## Notes
+
+* Processing time may vary depending on document size and system load.
+* Ensure all evidence files display a completed indexed status before starting the audit.
+* Some assessments may take additional time to fully generate after audit execution begins.
+
+
+
+
+
 # Auditrax — Local Development Setup
 
 ## Prerequisites
