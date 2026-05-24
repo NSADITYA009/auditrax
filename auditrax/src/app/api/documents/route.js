@@ -3,6 +3,8 @@ import { requireApiUser } from '@/lib/requireApiUser.js';
 import { Document, DataSource } from '@/lib/models.js';
 import { inngest } from '@/inngest/client.js';
 
+const allowedFileTypes = ['pdf', 'docx', 'txt'];
+
 export async function GET(request) {
   await ensureDb();
   const { user, error } = await requireApiUser(request);
@@ -25,14 +27,17 @@ export async function POST(request) {
     const form = await request.formData();
     const file = form.get('file');
     const file_name = form.get('file_name') || file?.name;
-    const file_type_input = form.get('file_type') || (file?.type ? getFileTypeFromMime(file.type) : null);
+    const file_type_input = normalizeFileType(form.get('file_type')) || (file?.type ? getFileTypeFromMime(file.type) : null);
+    const file_type_from_name = getFileTypeFromName(file_name);
     
     if (!file_name) return Response.json({ error: { message: 'file_name is required' } }, { status: 400 });
+    if (!file_type_from_name) {
+      return Response.json({ error: { message: `file must be one of: ${allowedFileTypes.join(', ')}` } }, { status: 400 });
+    }
     if (!file_type_input) return Response.json({ error: { message: 'file_type is required' } }, { status: 400 });
 
-    const allowed_types = ['pdf', 'docx', 'txt'];
-    if (!allowed_types.includes(file_type_input)) {
-      return Response.json({ error: { message: `file_type must be one of: ${allowed_types.join(', ')}` } }, { status: 400 });
+    if (!allowedFileTypes.includes(file_type_input) || file_type_input !== file_type_from_name) {
+      return Response.json({ error: { message: `file_type must match one of: ${allowedFileTypes.join(', ')}` } }, { status: 400 });
     }
 
     let uploadSource = await DataSource.findOne({ org_id: user.org_id, type: 'upload' });
@@ -76,4 +81,13 @@ function getFileTypeFromMime(mimeType) {
     'text/plain': 'txt',
   };
   return mimeMap[mimeType] || null;
+}
+
+function getFileTypeFromName(fileName) {
+  const extension = String(fileName ?? '').toLowerCase().split('.').pop();
+  return allowedFileTypes.includes(extension) ? extension : null;
+}
+
+function normalizeFileType(fileType) {
+  return String(fileType ?? '').trim().toLowerCase();
 }

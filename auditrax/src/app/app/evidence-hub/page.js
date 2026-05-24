@@ -34,6 +34,7 @@ import { Input } from "@/components/ui/input";
 import { PageActionBar } from "@/components/layout/PageActionBar";
 import { PageStatsCard } from "@/components/layout/PageStatsCard";
 import { PageTitleCard } from "@/components/layout/PageTitleCard";
+import { EvidenceLoadingState } from "@/components/ui/page-loading-states";
 import { TableShell } from "@/components/ui/table-shell";
 import {
   addEvidenceItem,
@@ -77,6 +78,8 @@ const detailCardClass =
   "rounded-[22px] border-[rgba(148,163,184,0.34)] bg-[rgba(255,255,255,0.82)] shadow-[0_14px_32px_rgba(15,23,42,0.08)] backdrop-blur-[20px]";
 
 const uploadTrustSignals = ["Secure upload"];
+const allowedUploadExtensions = ["pdf", "docx", "txt"];
+const allowedUploadAccept = ".pdf,.docx,.txt";
 
 const connectedSourceFolders = [
   { name: "ISO 27001 Policies", files: 86 },
@@ -96,34 +99,6 @@ function getFileTypeInfo(item) {
       icon: FileText,
       color: "text-blue-600",
       key: "docx",
-    };
-  if (extension === "xlsx" || extension === "xls")
-    return {
-      label: "XLSX",
-      icon: FileSpreadsheet,
-      color: "text-emerald-600",
-      key: "xlsx",
-    };
-  if (extension === "csv")
-    return {
-      label: "CSV",
-      icon: FileSpreadsheet,
-      color: "text-emerald-600",
-      key: "csv",
-    };
-  if (extension === "png")
-    return {
-      label: "PNG",
-      icon: FileImage,
-      color: "text-violet-600",
-      key: "png",
-    };
-  if (extension === "jpg" || extension === "jpeg")
-    return {
-      label: "JPG",
-      icon: FileImage,
-      color: "text-violet-600",
-      key: "jpg",
     };
 
   const normalized = item.type.toLowerCase();
@@ -150,6 +125,16 @@ function getFileTypeInfo(item) {
     };
 
   return { label: "PDF", icon: FileText, color: "text-red-600", key: "pdf" };
+}
+
+function getUploadFileExtension(fileName) {
+  const normalized = String(fileName ?? "").toLowerCase();
+  return normalized.includes(".") ? normalized.split(".").pop() : "";
+}
+
+function getAllowedUploadType(fileName) {
+  const extension = getUploadFileExtension(fileName);
+  return allowedUploadExtensions.includes(extension) ? extension : null;
 }
 
 function statusVariant(status) {
@@ -337,8 +322,18 @@ export default function EvidenceHubPage() {
     const fileArray = Array.from(fileList ?? []);
     if (!fileArray.length) return;
 
+    const supportedFiles = fileArray.filter((file) =>
+      getAllowedUploadType(file.name),
+    );
+    const rejectedCount = fileArray.length - supportedFiles.length;
+
+    if (!supportedFiles.length) {
+      setMessage("Only PDF, DOCX, and TXT files can be uploaded.");
+      return;
+    }
+
     const newFiles = {};
-    const queued = fileArray.map((file, index) => {
+    const queued = supportedFiles.map((file, index) => {
       const queueId = `queue-${Date.now()}-${index}`;
       newFiles[queueId] = file;
       return {
@@ -354,7 +349,11 @@ export default function EvidenceHubPage() {
     setFiles((current) => ({ ...current, ...newFiles }));
     setUploadQueue((current) => [...current, ...queued]);
     setMessage(
-      `${fileArray.length} file${fileArray.length > 1 ? "s" : ""} added to upload queue.`,
+      `${supportedFiles.length} file${supportedFiles.length > 1 ? "s" : ""} added to upload queue.${
+        rejectedCount
+          ? ` ${rejectedCount} unsupported file${rejectedCount > 1 ? "s were" : " was"} skipped.`
+          : ""
+      }`,
     );
   }
 
@@ -393,14 +392,11 @@ export default function EvidenceHubPage() {
           continue;
         }
 
-        const fileExtension = queued.name.split(".").pop().toLowerCase();
-        const fileTypeMap = {
-          pdf: "pdf",
-          docx: "docx",
-          doc: "docx",
-          txt: "txt",
-        };
-        const fileType = fileTypeMap[fileExtension] || "txt";
+        const fileType = getAllowedUploadType(queued.name);
+        if (!fileType) {
+          setMessage(`Only PDF, DOCX, and TXT files can be uploaded.`);
+          continue;
+        }
 
         const formData = new FormData();
         formData.append("file", file);
@@ -523,7 +519,7 @@ export default function EvidenceHubPage() {
             <CardHeader>
               <CardTitle>Upload Evidence</CardTitle>
               <CardDescription>
-                Add policies, screenshots, spreadsheets, and audit documents.
+                Add policies, procedures, and audit documents.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -532,6 +528,7 @@ export default function EvidenceHubPage() {
                 type="file"
                 className="hidden"
                 multiple
+                accept={allowedUploadAccept}
                 onChange={(event) => {
                   queueFiles(event.target.files);
                   event.target.value = "";
@@ -795,9 +792,7 @@ export default function EvidenceHubPage() {
         </div>
 
         {loading ? (
-          <p className="text-sm text-[var(--color-muted)]">
-            Loading evidence library...
-          </p>
+          <EvidenceLoadingState />
         ) : filteredEvidence.length === 0 ? (
           <EmptyState
             title="No evidence matches these filters."

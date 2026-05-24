@@ -583,6 +583,15 @@ button {
   }
 }
 
+@keyframes loading-scan {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(330%);
+  }
+}
+
 @keyframes audit-panel {
   0% {
     opacity: 0;

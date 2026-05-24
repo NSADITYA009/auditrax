@@ -1,5 +1,5 @@
-import { AppPageLoading } from "@/components/ui/app-page-loading";
+import { RoutePageLoading } from "@/components/ui/page-loading-states";
 
 export default function Loading() {
-  return <AppPageLoading />;
+  return <RoutePageLoading variant="assessments" />;
 }

@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
+import { EvidenceDetailLoadingState } from "@/components/ui/page-loading-states";
 import {
   getEvidenceById,
   removeEvidenceItem,
@@ -52,12 +53,7 @@ export default function EvidenceDetailPage() {
     router.push("/app/evidence-hub");
   }
 
-  if (loading)
-    return (
-      <p className="text-sm text-[var(--color-muted)]">
-        Loading evidence detail...
-      </p>
-    );
+  if (loading) return <EvidenceDetailLoadingState />;
   if (!evidence)
     return (
       <EmptyState

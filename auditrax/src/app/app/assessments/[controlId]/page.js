@@ -10,7 +10,33 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
+import { ControlDetailLoadingState } from "@/components/ui/page-loading-states";
 import { getAssessmentByControlId, reEvaluateAssessment } from "@/lib/services";
+
+const clauseToCategory = {
+  "4": "Organization",
+  "5": "People",
+  "6": "Physical",
+  "7": "Technological",
+  "8": "Technological",
+};
+
+function mapAssessmentCategory(assessment) {
+  if (!assessment) return assessment;
+
+  if (assessment.category && !assessment.category.toLowerCase().includes("other")) {
+    return assessment;
+  }
+
+  const clause = assessment.controlId?.split(".")[0] || "";
+  const mappedCategory = clauseToCategory[clause];
+
+  if (mappedCategory) {
+    return { ...assessment, category: mappedCategory };
+  }
+
+  return assessment;
+}
 
 export default function ControlDetailPage() {
   const params = useParams();
@@ -21,34 +47,6 @@ export default function ControlDetailPage() {
   const [isReevaluating, setIsReevaluating] = useState(false);
   const [message, setMessage] = useState("");
 
-  // Map ISO 27001 clause prefixes to categories
-  const clauseToCategory = {
-    "4": "Organization",
-    "5": "People",
-    "6": "Physical",
-    "7": "Technological",
-    "8": "Technological",
-  };
-
-  const mapCategory = (assessment) => {
-    if (!assessment) return assessment;
-    
-    // If category is already mapped, return as is
-    if (assessment.category && !assessment.category.toLowerCase().includes("other")) {
-      return assessment;
-    }
-    
-    // Try to map from control ID
-    const clause = assessment.controlId?.split('.')[0] || '';
-    const mappedCategory = clauseToCategory[clause];
-    
-    if (mappedCategory) {
-      return { ...assessment, category: mappedCategory };
-    }
-    
-    return assessment;
-  };
-
   useEffect(() => {
     let isActive = true;
 
@@ -58,7 +56,7 @@ export default function ControlDetailPage() {
       const assessmentResult = await getAssessmentByControlId(controlId);
       
       if (!isActive) return;
-      setAssessment(mapCategory(assessmentResult));
+      setAssessment(mapAssessmentCategory(assessmentResult));
       setLoading(false);
     }
 
@@ -162,7 +160,7 @@ export default function ControlDetailPage() {
     }
   };
 
-  if (loading) return <p className="text-sm text-[var(--color-muted)]">Loading control detail...</p>;
+  if (loading) return <ControlDetailLoadingState />;
   if (!assessment)
     return (
       <EmptyState

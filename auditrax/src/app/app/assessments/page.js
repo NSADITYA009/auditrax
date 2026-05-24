@@ -11,6 +11,7 @@ import { ProgressBar } from "@/components/ui/progress";
 import { PageActionBar } from "@/components/layout/PageActionBar";
 import { PageStatsCard } from "@/components/layout/PageStatsCard";
 import { PageTitleCard } from "@/components/layout/PageTitleCard";
+import { AssessmentLoadingState } from "@/components/ui/page-loading-states";
 import { TableShell } from "@/components/ui/table-shell";
 import {
   cancelAuditCycle,
@@ -20,6 +21,14 @@ import {
   listAssessments,
   startAuditCycle,
 } from "@/lib/services";
+
+const clauseToCategory = {
+  "4": "Organization",
+  "5": "People",
+  "6": "Physical",
+  "7": "Technological",
+  "8": "Technological",
+};
 
 export default function AssessmentsPage() {
   const [assessments, setAssessments] = useState([]);
@@ -39,15 +48,6 @@ export default function AssessmentsPage() {
   const [message, setMessage] = useState("");
   const [standard, setStandard] = useState("ISO/IEC 27001:2022");
   const [auditJob, setAuditJob] = useState(null);
-
-  // Map ISO 27001 clause prefixes to categories
-  const clauseToCategory = {
-    "4": "Organization",
-    "5": "People",
-    "6": "Physical",
-    "7": "Technological",
-    "8": "Technological",
-  };
 
   useEffect(() => {
     let isActive = true;
@@ -225,11 +225,6 @@ export default function AssessmentsPage() {
     [assessments, filters]
   );
 
-  // Reset to page 1 when filters change
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [filtered]);
-
   const paginatedData = useMemo(() => {
     const itemsPerPage = parseInt(filters.itemsPerPage) || 10;
     const startIndex = (currentPage - 1) * itemsPerPage;
@@ -277,6 +272,7 @@ export default function AssessmentsPage() {
 
   function setFilter(name, value) {
     setFilters((current) => ({ ...current, [name]: value }));
+    setCurrentPage(1);
   }
 
   return (
@@ -405,7 +401,7 @@ export default function AssessmentsPage() {
       </section>
 
       {loading ? (
-        <p className="text-sm text-[var(--color-muted)]">Loading assessments...</p>
+        <AssessmentLoadingState />
       ) : (
         <>
         <TableShell
