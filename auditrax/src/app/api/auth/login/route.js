@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { hashPassword } from "@/lib/auth";
 import ensureDb from "@/lib/db.js";
-import { Organization, User } from "@/lib/models.js";
+import { isEmailWhitelisted } from "@/lib/email-whitelist.js";
+import { User } from "@/lib/models.js";
 import { signupSchema } from "@/lib/validators";
 
 export async function POST(request) {
@@ -27,6 +28,14 @@ export async function POST(request) {
       return NextResponse.json(
         { error: "User already exists" },
         { status: 409 }
+      );
+    }
+
+    const canCreateAccount = await isEmailWhitelisted(cleanEmail);
+    if (!canCreateAccount) {
+      return NextResponse.json(
+        { error: "This email is not authorised to create an account." },
+        { status: 403 }
       );
     }
 

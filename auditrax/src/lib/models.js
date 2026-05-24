@@ -36,6 +36,21 @@ const userSchema = new Schema(
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );
 
+const whitelistedEmailSchema = new Schema(
+  {
+    id: { type: String, unique: true, sparse: true },
+    email: { type: String, required: true, unique: true, lowercase: true, trim: true },
+    note: { type: String },
+    added_at: { type: Date, default: Date.now },
+  },
+  { versionKey: false }
+);
+
+whitelistedEmailSchema.pre('validate', function setWhitelistId(next) {
+  if (!this.id) this.id = this._id.toString();
+  next();
+});
+
 const accountSchema = new Schema(
   {
     user_id: { type: Schema.Types.ObjectId, ref: 'User', required: true },
@@ -225,6 +240,7 @@ const jobSchema = new Schema(
 );
 
 accountSchema.index({ provider: 1, provider_account_id: 1 }, { unique: true });
+whitelistedEmailSchema.index({ email: 1 }, { unique: true });
 documentSchema.index({ org_id: 1, status: 1 });
 documentChunkSchema.index({ document_id: 1, chunk_index: 1 }, { unique: true });
 assessmentSchema.index({ org_id: 1, created_at: -1 });
@@ -239,6 +255,7 @@ jobSchema.index({ org_id: 1, jobId: 1 }, { unique: true });
 export const Organization = models.Organization || model('Organization', organizationSchema, 'organizations');
 export const OrganizationMember = models.OrganizationMember || model('OrganizationMember', organizationMemberSchema, 'organization_members');
 export const User = models.User || model('User', userSchema, 'users');
+export const WhitelistedEmail = models.WhitelistedEmail || model('WhitelistedEmail', whitelistedEmailSchema, 'whitelisted_emails');
 export const Account = models.Account || model('Account', accountSchema, 'accounts');
 export const DataSource = models.DataSource || model('DataSource', dataSourceSchema, 'data_sources');
 export const Document = models.Document || model('Document', documentSchema, 'documents');

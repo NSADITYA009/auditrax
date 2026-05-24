@@ -1,4 +1,5 @@
 import ensureDb from '@/lib/db.js';
+import { isEmailWhitelisted } from '@/lib/email-whitelist.js';
 import { Organization, User, Account } from '@/lib/models.js';
 
 export async function POST(request) {
@@ -24,18 +25,31 @@ export async function POST(request) {
     const domain = cleanEmail.split('@')[1] || 'default';
     const orgName = `${domain} Organization`;
 
-    let org = await Organization.findOne({ name: orgName });
-    if (!org) org = await Organization.create({ name: orgName });
-
     let user = await User.findOne({ email: cleanEmail });
     if (!user) {
+      const canCreateAccount = await isEmailWhitelisted(cleanEmail);
+      if (!canCreateAccount) {
+        return Response.json({ error: { message: 'This account is not authorised.' } }, { status: 403 });
+      }
+
+      let org = await Organization.findOne({ name: orgName });
+      if (!org) org = await Organization.create({ name: orgName });
+
       user = await User.create({ org_id: org._id, email: cleanEmail, name: displayName, image, role: 'admin' });
     } else {
+      let org = null;
+      if (!user.org_id) {
+        org = await Organization.findOne({ name: orgName });
+        if (!org) org = await Organization.create({ name: orgName });
+      }
+
       user.org_id = user.org_id || org._id;
       user.name = displayName;
       user.image = image;
       await user.save();
     }
+
+    const org = user.org_id ? await Organization.findById(user.org_id) : null;
 
     let account = null;
     if (provider && provider_account_id) {
@@ -57,7 +71,7 @@ export async function POST(request) {
       user,
       account,
       user_id: user._id.toString(),
-      org_id: org._id.toString(),
+      org_id: org?._id?.toString() ?? user.org_id?.toString() ?? null,
       email: user.email,
       name: user.name,
       role: user.role,

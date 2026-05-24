@@ -76,7 +76,12 @@ export function SignupForm({ onSubmit, onGoogleAuth }: SignupFormProps) {
         acceptTerms,
       });
     } catch (error) {
-      setErrors({ form: "Unable to create account. Please try again." });
+      setErrors({
+        form:
+          error instanceof Error
+            ? error.message
+            : "Unable to create account. Please try again.",
+      });
     } finally {
       setIsSubmitting(null);
     }

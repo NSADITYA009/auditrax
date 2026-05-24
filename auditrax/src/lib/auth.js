@@ -4,7 +4,8 @@ import { pbkdf2 as pbkdf2Callback, randomBytes, timingSafeEqual } from "crypto";
 import { promisify } from "util";
 
 import ensureDb from "./db.js";
-import { Account, Organization, User } from "./models.js";
+import { isEmailWhitelisted } from "./email-whitelist.js";
+import { Account, User } from "./models.js";
 
 const pbkdf2 = promisify(pbkdf2Callback);
 const GoogleProvider = GoogleProviderModule.default || GoogleProviderModule;
@@ -18,11 +19,6 @@ function normaliseEmail(email) {
   return String(email || "")
     .toLowerCase()
     .trim();
-}
-
-function getDefaultOrgName(email) {
-  const domain = normaliseEmail(email).split("@")[1] || "default";
-  return `${domain} Organization`;
 }
 
 export async function hashPassword(password) {
@@ -84,6 +80,9 @@ export async function findOrCreateAuthUser({ email, name, image, account }) {
 
   let user = await User.findOne({ email: cleanEmail });
   if (!user) {
+    const canCreateAccount = await isEmailWhitelisted(cleanEmail);
+    if (!canCreateAccount) return null;
+
     user = await User.create({
       org_id: null, // No default org - user must create/join during onboarding
       email: cleanEmail,
@@ -169,8 +168,20 @@ export const authOptions = {
   callbacks: {
     async signIn({ user, account, profile }) {
       if (account?.provider === "google") {
+        const email = normaliseEmail(user?.email || profile?.email);
+        if (!email) return "/login?error=google_not_authorised";
+
+        await ensureDb();
+        const existingUser = await User.findOne({ email });
+        if (!existingUser) {
+          const canCreateAccount = await isEmailWhitelisted(email);
+          if (!canCreateAccount) {
+            return "/login?error=google_not_authorised";
+          }
+        }
+
         const syncedUser = await findOrCreateAuthUser({
-          email: user?.email || profile?.email,
+          email,
           name: user?.name || profile?.name,
           image: user?.image || profile?.picture,
           account,

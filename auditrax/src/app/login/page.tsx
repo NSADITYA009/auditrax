@@ -60,11 +60,16 @@ export default function LoginPage() {
     [searchParams]
   );
   const notice = useMemo(
-    () =>
-      searchParams.get("reason") === "dashboard" ||
-      searchParams.get("redirect") === "/app/dashboard"
+    () => {
+      if (searchParams.get("error") === "google_not_authorised") {
+        return "This Google account is not authorised.";
+      }
+
+      return searchParams.get("reason") === "dashboard" ||
+        searchParams.get("redirect") === "/app/dashboard"
         ? "Please log in or create an account to access your dashboard."
-        : "",
+        : "";
+    },
     [searchParams]
   );
 

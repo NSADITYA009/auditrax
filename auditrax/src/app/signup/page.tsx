@@ -44,7 +44,8 @@ export default function SignupPage() {
     });
 
     if (!response.ok) {
-      throw new Error("Unable to create account");
+      const body = await response.json().catch(() => null);
+      throw new Error(body?.error || "Unable to create account");
     }
 
     const result = await signIn("credentials", {
