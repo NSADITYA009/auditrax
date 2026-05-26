@@ -37,7 +37,7 @@ describe("SignupForm", () => {
 
     expect(await screen.findByText(/full name is required/i)).toBeInTheDocument();
     expect(screen.getByText(/work email is required/i)).toBeInTheDocument();
-    expect(screen.getByText(/password is required/i)).toBeInTheDocument();
+    expect(screen.getByText(/^password is required\.$/i)).toBeInTheDocument();
     expect(screen.getByText(/confirm password is required/i)).toBeInTheDocument();
     expect(screen.getByText(/you must accept/i)).toBeInTheDocument();
     expect(onSubmit).not.toHaveBeenCalled();

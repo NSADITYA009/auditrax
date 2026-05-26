@@ -19,8 +19,8 @@ describe("EvidenceDetailPage", () => {
   it("renders document metadata and extracted text from the mocked service", async () => {
     render(<EvidenceDetailPage />);
 
-    expect(await screen.findByText(/evidence detail/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/access-control-policy\.pdf/i)[0]).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /evidence detail/i })).toBeInTheDocument();
+    expect((await screen.findAllByText(/access-control-policy\.pdf/i))[0]).toBeInTheDocument();
     expect(screen.getByText(/file metadata/i)).toBeInTheDocument();
     expect(screen.getByText(/extracted text/i)).toBeInTheDocument();
     expect(screen.getByText(/requires mfa/i)).toBeInTheDocument();
@@ -30,8 +30,7 @@ describe("EvidenceDetailPage", () => {
     const user = createUser();
     render(<EvidenceDetailPage />);
 
-    await screen.findByText(/evidence detail/i);
-    await user.click(screen.getByRole("button", { name: /remove evidence/i }));
+    await user.click(await screen.findByRole("button", { name: /remove evidence/i }));
     expect(screen.getByText(/remove or unlink this evidence/i)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /confirm remove/i }));
 

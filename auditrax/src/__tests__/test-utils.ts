@@ -475,7 +475,17 @@ export function resetTestMocks() {
 
   localStorage.clear();
   sessionStorage.clear();
-  (navigator.clipboard.writeText as jest.Mock).mockClear();
+  if (!navigator.clipboard || !jest.isMockFunction(navigator.clipboard.writeText)) {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      writable: true,
+      value: {
+        writeText: jest.fn(),
+      },
+    });
+  } else {
+    (navigator.clipboard.writeText as jest.Mock).mockClear();
+  }
   if (typeof window.location.assign === "function" && "mockClear" in window.location.assign) {
     (window.location.assign as jest.Mock).mockClear();
   }

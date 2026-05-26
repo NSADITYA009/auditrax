@@ -54,8 +54,9 @@ function ChangePasswordForm({ onMessage }) {
   return (
     <form className="space-y-3" onSubmit={handleSubmit}>
       <div>
-        <label className="mb-1.5 block text-xs font-semibold text-[var(--color-label)]">Current password</label>
+        <label htmlFor="current-password" className="mb-1.5 block text-xs font-semibold text-[var(--color-label)]">Current password</label>
         <Input
+          id="current-password"
           type="password"
           value={currentPassword}
           onChange={(e) => setCurrentPassword(e.target.value)}
@@ -65,8 +66,9 @@ function ChangePasswordForm({ onMessage }) {
       </div>
 
       <div>
-        <label className="mb-1.5 block text-xs font-semibold text-[var(--color-label)]">New password</label>
+        <label htmlFor="new-password" className="mb-1.5 block text-xs font-semibold text-[var(--color-label)]">New password</label>
         <Input
+          id="new-password"
           type="password"
           value={newPassword}
           onChange={(e) => setNewPassword(e.target.value)}

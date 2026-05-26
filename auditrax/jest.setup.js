@@ -235,6 +235,7 @@ window.cancelAnimationFrame = (id) => window.clearTimeout(id);
 
 Object.defineProperty(navigator, "clipboard", {
   configurable: true,
+  writable: true,
   value: {
     writeText: jest.fn(),
   },

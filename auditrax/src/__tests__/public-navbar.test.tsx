@@ -41,7 +41,7 @@ describe("PublicNavbar", () => {
     render(<PublicNavbar />);
 
     expect(screen.getByLabelText(/go to dashboard/i)).toHaveAttribute("href", "/dashboard");
-    expect(screen.getByRole("button", { name: /sign out/i })).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /sign out/i }).length).toBeGreaterThan(0);
   });
 
   it("clears the local session and calls NextAuth signOut", async () => {
@@ -49,7 +49,7 @@ describe("PublicNavbar", () => {
     setMockSession(mockSessionOwner);
 
     render(<PublicNavbar />);
-    await user.click(screen.getByRole("button", { name: /sign out/i }));
+    await user.click(screen.getAllByRole("button", { name: /sign out/i })[0]);
 
     await waitFor(() => {
       expect(mockSessionState().signOutSession).toHaveBeenCalled();

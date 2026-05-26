@@ -20,23 +20,24 @@ describe("OrganisationPage", () => {
   it("renders organisation details, invite code, and members", async () => {
     render(<OrganisationPage />);
 
-    expect(await screen.findByText(/^organisation$/i)).toBeInTheDocument();
-    expect(screen.getByText(/organisation details/i)).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /^organisation$/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /organisation details/i })).toBeInTheDocument();
     expect(screen.getByText(/audit sandbox/i)).toBeInTheDocument();
     expect(screen.getByText(/AUDIT-1234/i)).toBeInTheDocument();
-    expect(screen.getByText(/team members/i)).toBeInTheDocument();
-    expect(screen.getByText(/ari admin/i)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /team members/i })).toBeInTheDocument();
+    expect(screen.getAllByText(/ari admin/i).length).toBeGreaterThan(0);
   });
 
   it("copies and regenerates the invite code", async () => {
     const user = createUser();
+    const writeText = jest.spyOn(navigator.clipboard, "writeText").mockResolvedValue(undefined);
     render(<OrganisationPage />);
 
     const inviteCode = await screen.findByText(/AUDIT-1234/i);
     const copyButton = inviteCode.parentElement?.querySelector("button") as HTMLButtonElement;
 
     await user.click(copyButton);
-    expect(navigator.clipboard.writeText).toHaveBeenCalledWith("AUDIT-1234");
+    expect(writeText).toHaveBeenCalledWith("AUDIT-1234");
 
     await user.click(screen.getByRole("button", { name: /regenerate code/i }));
     await waitFor(() => {
@@ -48,7 +49,7 @@ describe("OrganisationPage", () => {
     const user = createUser();
     render(<OrganisationPage />);
 
-    await screen.findByText(/ari admin/i);
+    await screen.findAllByText(/ari admin/i);
     await user.click(screen.getAllByRole("button", { name: /remove/i })[0]);
 
     await waitFor(() => {

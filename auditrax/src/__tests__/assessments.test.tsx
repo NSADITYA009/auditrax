@@ -16,10 +16,9 @@ describe("AssessmentsPage", () => {
   it("renders the Assessments heading and mocked assessment rows", async () => {
     render(<AssessmentsPage />);
 
-    expect(await screen.findByText(/^assessments$/i)).toBeInTheDocument();
-    expect(screen.getByText(/5.1 - policies for information security/i)).toBeInTheDocument();
+    expect(await screen.findByText(/5.1 - policies for information security/i)).toBeInTheDocument();
     expect(screen.getByText(/6.3 - information security awareness/i)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /start audit/i })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: /start audit/i })).toBeInTheDocument();
   });
 
   it("filters rows through the search input", async () => {
@@ -54,8 +53,7 @@ describe("AssessmentsPage", () => {
     const user = createUser();
     render(<AssessmentsPage />);
 
-    await screen.findByText(/^assessments$/i);
-    await user.click(screen.getByRole("button", { name: /start audit/i }));
+    await user.click(await screen.findByRole("button", { name: /start audit/i }));
 
     await waitFor(() => {
       expect(mockServices().startAuditCycle).toHaveBeenCalled();

@@ -176,6 +176,7 @@ export default function EvidenceHubPage() {
     search: "",
     type: "all",
     status: "all",
+    linked: "all",
     source: "all",
     uploadedBy: "all",
     date: "all",

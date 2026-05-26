@@ -10,6 +10,9 @@ import LoaderOne from "@/components/ui/loader-one";
 import { AppPageLoading } from "@/components/ui/app-page-loading";
 import { BackButton } from "@/components/ui/back-button";
 import { PageHeader } from "@/components/ui/page-header";
+import { RouteLoading } from "@/components/ui/route-loading";
+import RootLoading from "@/app/loading";
+import AppSectionLoading from "@/app/app/loading";
 import {
   AssessmentLoadingState,
   EvidenceLoadingState,
@@ -231,6 +234,18 @@ describe("reusable UI components", () => {
     expect(container.firstChild).toBeInTheDocument();
 
     rerender(<LoaderOne />);
+    expect(container.firstChild).toBeInTheDocument();
+
+    rerender(<RouteLoading />);
+    expect(container.firstChild).toBeInTheDocument();
+  });
+
+  it("Next.js loading entrypoints render their loader UI", () => {
+    const { container, rerender } = render(<RootLoading />);
+
+    expect(container.firstChild).toBeInTheDocument();
+
+    rerender(<AppSectionLoading />);
     expect(container.firstChild).toBeInTheDocument();
   });
 

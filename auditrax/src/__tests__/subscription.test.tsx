@@ -52,9 +52,9 @@ describe("app SubscriptionPage", () => {
   it("renders app plan cards from mocked services", async () => {
     render(<AppSubscriptionPage />);
 
-    expect(await screen.findByText(/^subscription$/i)).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /^subscription$/i })).toBeInTheDocument();
     expect(screen.getAllByText(/current plan/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/standard/i).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText(/standard/i)).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/enterprise/i).length).toBeGreaterThan(0);
   });
 
@@ -62,7 +62,7 @@ describe("app SubscriptionPage", () => {
     const user = createUser();
     render(<AppSubscriptionPage />);
 
-    await screen.findByText(/^subscription$/i);
+    await screen.findAllByText(/standard/i);
     await user.click(screen.getAllByRole("button", { name: /manage plan/i })[0]);
 
     await waitFor(() => {

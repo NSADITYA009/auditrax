@@ -18,7 +18,7 @@ describe("EvidenceHubPage", () => {
   it("renders the Evidence Hub title, upload area, metrics, and evidence rows", async () => {
     render(<EvidenceHubPage />);
 
-    expect(await screen.findByText(/evidence hub/i)).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /evidence hub/i })).toBeInTheDocument();
     expect(screen.getByText(/drag and drop files here/i)).toBeInTheDocument();
     expect(screen.getByText(/supports pdf, docx, txt/i)).toBeInTheDocument();
     expect(await screen.findByText(/access-control-policy\.pdf/i)).toBeInTheDocument();
@@ -68,7 +68,7 @@ describe("EvidenceHubPage", () => {
 
     expect((await screen.findAllByText(/google drive/i)).length).toBeGreaterThan(0);
     expect(screen.getByText(/sync now/i)).toBeInTheDocument();
-    expect(screen.getByText(/manage/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^manage$/i })).toBeInTheDocument();
     expect(mockServices().syncEvidenceSource).not.toHaveBeenCalled();
   });
 });

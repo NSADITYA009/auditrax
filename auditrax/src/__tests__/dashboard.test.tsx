@@ -17,9 +17,9 @@ describe("DashboardPage", () => {
   it("renders the dashboard heading, compliance overview, and Start Audit button", async () => {
     render(<DashboardPage />);
 
-    expect(await screen.findByText(/^dashboard$/i)).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /^dashboard$/i })).toBeInTheDocument();
     expect(screen.getByText(/compliance overview/i)).toBeInTheDocument();
-    expect(screen.getByText(/42%/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/42%/i).length).toBeGreaterThan(0);
     expect(screen.getByRole("button", { name: /start audit/i })).toBeInTheDocument();
   });
 
@@ -73,7 +73,7 @@ describe("DashboardPage", () => {
 
     render(<DashboardPage />);
 
-    expect(await screen.findByText(/^dashboard$/i)).toBeInTheDocument();
-    expect(screen.getByText(/overall compliance/i)).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /^dashboard$/i })).toBeInTheDocument();
+    expect(screen.getAllByText(/overall compliance/i).length).toBeGreaterThan(0);
   });
 });
