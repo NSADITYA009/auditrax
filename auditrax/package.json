@@ -9,6 +9,8 @@
     "start": "next start",
     "lint": "eslint",
     "setup:api": "node setup-api-routes.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
     "test:e2e": "node e2e-test.js"
   },
   "dependencies": {
@@ -31,6 +33,10 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/jest": "^29.5.14",
     "@types/node": "^25.7.0",
     "@types/pdf-parse": "^1.1.5",
     "@types/react": "^19.2.14",
@@ -38,6 +44,8 @@
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.2.3",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
     "tailwindcss": "^4.3.0",
     "typescript": "^6.0.3"
   }
