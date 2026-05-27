@@ -37,7 +37,8 @@ Follow the onboarding workflow to set up the platform:
 After onboarding is complete:
 
 1. Open the **Evidence Hub**
-2. Upload the provided document set prepared for testing
+2. Upload the provided document set prepared for testing </br>
+  Test Documents: [Google Drive Folder](https://drive.google.com/drive/folders/1DESWxK59ss6el3VJZMvPTNwwR_YHYAsz?usp=sharing&utm_source=chatgpt.com)
 3. Wait for all files to finish:
 
    * Processing
